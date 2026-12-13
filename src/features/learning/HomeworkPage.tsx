@@ -6,7 +6,7 @@ import { EmptyState, PageHeader, Pagination, QueryError, Spinner } from "@/compo
 import { OptionSelect } from "@/components/pickers";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useIsStudent } from "@/lib/auth/context";
 import { useUrlState } from "@/lib/useUrlState";
 
@@ -52,51 +52,53 @@ export function HomeworkPage() {
           )
         }
       />
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <Tabs value={past ? "past" : "next"} onValueChange={(show) => setFilters({ show })}>
+      <Tabs value={past ? "past" : "next"} onValueChange={(show) => setFilters({ show })} className="gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <TabsList>
             <TabsTrigger value="next">{t("learning.homeworkPage.next")}</TabsTrigger>
             <TabsTrigger value="past">{t("learning.homeworkPage.past")}</TabsTrigger>
           </TabsList>
-        </Tabs>
-        <OptionSelect
-          className="w-full sm:w-64"
-          aria-label={t("learning.course")}
-          value={filters.course || null}
-          onChange={(v) => setFilters({ course: v ?? "" })}
-          allLabel={t("learning.allCourses")}
-          options={(courses.data ?? []).map((c) => ({
-            value: String(c.id),
-            label: student ? c.subject_name : `${c.subject_name} · ${c.class_name}`,
-          }))}
-        />
-      </div>
-      <Card className="gap-0 overflow-hidden py-0">
-        {homework.isError ? (
-          <div className="p-4">
-            <QueryError error={homework.error} onRetry={() => void homework.refetch()} />
-          </div>
-        ) : homework.isPending ? (
-          <Spinner className="mx-auto my-10 size-6" />
-        ) : homework.data.results.length === 0 ? (
-          <EmptyState
-            icon={<ClipboardPen className="size-8" />}
-            title={t(past ? "learning.homeworkPage.nonePast" : "learning.homeworkPage.none")}
+          <OptionSelect
+            className="w-full sm:w-64"
+            aria-label={t("learning.course")}
+            value={filters.course || null}
+            onChange={(v) => setFilters({ course: v ?? "" })}
+            allLabel={t("learning.allCourses")}
+            options={(courses.data ?? []).map((c) => ({
+              value: String(c.id),
+              label: student ? c.subject_name : `${c.subject_name} · ${c.class_name}`,
+            }))}
           />
-        ) : (
-          <>
-            <HomeworkList items={homework.data.results} />
-            {homework.data.count > PAGE_SIZE && (
-              <Pagination
-                page={page}
-                pageSize={PAGE_SIZE}
-                count={homework.data.count}
-                onPageChange={(next) => setFilters({ page: String(next) })}
+        </div>
+        <TabsContent value={past ? "past" : "next"}>
+          <Card className="gap-0 overflow-hidden py-0">
+            {homework.isError ? (
+              <div className="p-4">
+                <QueryError error={homework.error} onRetry={() => void homework.refetch()} />
+              </div>
+            ) : homework.isPending ? (
+              <Spinner className="mx-auto my-10 size-6" />
+            ) : homework.data.results.length === 0 ? (
+              <EmptyState
+                icon={<ClipboardPen className="size-8" />}
+                title={t(past ? "learning.homeworkPage.nonePast" : "learning.homeworkPage.none")}
               />
+            ) : (
+              <>
+                <HomeworkList items={homework.data.results} />
+                {homework.data.count > PAGE_SIZE && (
+                  <Pagination
+                    page={page}
+                    pageSize={PAGE_SIZE}
+                    count={homework.data.count}
+                    onPageChange={(next) => setFilters({ page: String(next) })}
+                  />
+                )}
+              </>
             )}
-          </>
-        )}
-      </Card>
+          </Card>
+        </TabsContent>
+      </Tabs>
       {adding && <HomeworkDialog courses={managed} onClose={() => setAdding(false)} />}
     </>
   );

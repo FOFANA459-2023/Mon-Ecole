@@ -136,7 +136,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               {heading && (
                 <p
                   id={heading}
-                  className="text-sidebar-foreground/50 px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider uppercase"
+                  className="text-sidebar-foreground/65 px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider uppercase"
                 >
                   {t(`nav.groups.${group}`)}
                 </p>

@@ -43,7 +43,7 @@ export function CourseCard({ course }: { course: Course }) {
         </div>
         {student ? (
           <p className="shrink-0 text-right leading-none">
-            <span className={cn("text-2xl font-semibold tabular-nums", course.mark === null && "text-muted-foreground/50")}>
+            <span className={cn("text-2xl font-semibold tabular-nums", course.mark === null && "text-muted-foreground")}>
               {course.mark === null ? "—" : formatMark(course.mark, 1)}
             </span>
             {course.mark_out_of && <span className="text-muted-foreground text-sm">{outOf(course.mark_out_of)}</span>}

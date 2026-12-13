@@ -136,7 +136,7 @@ export function MonthCalendar({ large = false }: { large?: boolean }) {
                   ? cn("hover:bg-muted/50 min-h-14 p-1 sm:min-h-24 sm:items-start sm:p-1.5", index % 7 < 6 && "border-r", index < days.length - 7 && "border-b")
                   : "hover:bg-muted rounded-md py-1",
                 iso === selected && (large ? "bg-accent" : "bg-accent font-semibold"),
-                outside && "text-muted-foreground/60",
+                outside && "text-muted-foreground",
               )}
             >
               <span

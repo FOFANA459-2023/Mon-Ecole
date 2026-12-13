@@ -11,7 +11,7 @@ import { SearchInput } from "@/components/display";
 import { AttachmentButton, FileField } from "@/components/FileField";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useFormatDateTime } from "@/features/cash/api";
 import { Author } from "@/features/learning/People";
@@ -229,8 +229,8 @@ export function MessagesPage() {
       />
       <div className="grid items-start gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
         <Card className={cn("gap-0 overflow-hidden py-0", openId !== null && "hidden lg:flex")}>
-          <div className="grid gap-3 border-b p-3">
-            <Tabs value={sentBox ? "sent" : "inbox"} onValueChange={(box) => setFilters({ box })}>
+          <Tabs value={sentBox ? "sent" : "inbox"} onValueChange={(box) => setFilters({ box })} className="gap-0">
+            <div className="grid gap-3 border-b p-3">
               <TabsList className="w-full">
                 <TabsTrigger value="inbox">
                   <Inbox /> {t("messages.inbox")}
@@ -239,34 +239,36 @@ export function MessagesPage() {
                   <Send /> {t("messages.sentBox")}
                 </TabsTrigger>
               </TabsList>
-            </Tabs>
-            <SearchInput value={search} onChange={setSearch} placeholder={t("messages.search")} />
-          </div>
-          {list.isError ? (
-            <div className="p-4">
-              <QueryError error={list.error} onRetry={() => void list.refetch()} />
+              <SearchInput value={search} onChange={setSearch} placeholder={t("messages.search")} />
             </div>
-          ) : list.isPending ? (
-            <Spinner className="mx-auto my-10 size-6" />
-          ) : list.data.results.length === 0 ? (
-            <EmptyState icon={<MailOpen className="size-7" />} title={t(sentBox ? "messages.noneSent" : "messages.none")} />
-          ) : (
-            <>
-              <ul className="divide-y lg:max-h-[calc(100svh-20rem)] lg:overflow-y-auto">
-                {list.data.results.map((item) => (
-                  <MessageRow key={item.id} item={item} box={filters.box} active={item.id === openId} />
-                ))}
-              </ul>
-              {list.data.count > PAGE_SIZE && (
-                <Pagination
-                  page={page}
-                  pageSize={PAGE_SIZE}
-                  count={list.data.count}
-                  onPageChange={(next) => setFilters({ page: String(next) })}
-                />
+            <TabsContent value={sentBox ? "sent" : "inbox"}>
+              {list.isError ? (
+                <div className="p-4">
+                  <QueryError error={list.error} onRetry={() => void list.refetch()} />
+                </div>
+              ) : list.isPending ? (
+                <Spinner className="mx-auto my-10 size-6" />
+              ) : list.data.results.length === 0 ? (
+                <EmptyState icon={<MailOpen className="size-7" />} title={t(sentBox ? "messages.noneSent" : "messages.none")} />
+              ) : (
+                <>
+                  <ul className="divide-y lg:max-h-[calc(100svh-20rem)] lg:overflow-y-auto">
+                    {list.data.results.map((item) => (
+                      <MessageRow key={item.id} item={item} box={filters.box} active={item.id === openId} />
+                    ))}
+                  </ul>
+                  {list.data.count > PAGE_SIZE && (
+                    <Pagination
+                      page={page}
+                      pageSize={PAGE_SIZE}
+                      count={list.data.count}
+                      onPageChange={(next) => setFilters({ page: String(next) })}
+                    />
+                  )}
+                </>
               )}
-            </>
-          )}
+            </TabsContent>
+          </Tabs>
         </Card>
         <Card className={cn("gap-0 overflow-hidden py-0", openId === null && "hidden lg:flex")}>
           {openId === null ? (
