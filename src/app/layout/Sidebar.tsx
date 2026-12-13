@@ -103,8 +103,9 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col">
+      <div aria-hidden="true" className="brand-line h-1 shrink-0" />
       <div className="flex items-center gap-2.5 px-5 pt-5 pb-4">
-        <BrandMark className="size-8" />
+        <BrandMark className="size-9" />
         <span className="text-lg font-semibold tracking-tight text-white">{t("app.name")}</span>
       </div>
       {user?.is_platform_admin && (
