@@ -31,6 +31,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useCurrentYear, useSchoolId } from "@/features/academics/api";
 import { StudentHome } from "@/features/learning/StudentHome";
 import { TeachingPanel } from "@/features/learning/TeachingPanel";
+import { SupportHome } from "@/features/signins/SupportHome";
 import { api, type Query } from "@/lib/api/client";
 import type { DashboardSummary } from "@/lib/api/types";
 import { useAuth, useIsStudent } from "@/lib/auth/context";
@@ -112,7 +113,10 @@ function AlertRow({
 
 /** Students land in their own space, everyone else on the school's figures. */
 export function DashboardPage() {
-  return useIsStudent() ? <StudentHome /> : <StaffDashboard />;
+  const { can } = useAuth();
+  if (useIsStudent()) return <StudentHome />;
+  if (can("users.support") && !can("dashboard.view")) return <SupportHome />;
+  return <StaffDashboard />;
 }
 
 function StaffDashboard() {

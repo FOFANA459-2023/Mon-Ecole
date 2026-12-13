@@ -15,7 +15,17 @@ import { LoginTable } from "./LoginTable";
 import { printLogins } from "./printLogins";
 
 /** Sign-ins for every student of a class who has none yet, then the list to print and hand out. */
-export function ClassLoginsDialog({ classId, className, onClose }: { classId: number; className: string; onClose: () => void }) {
+export function ClassLoginsDialog({
+  classId,
+  className,
+  endpoint = "/students/class-logins/",
+  onClose,
+}: {
+  classId: number;
+  className: string;
+  endpoint?: string;
+  onClose: () => void;
+}) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [logins, setLogins] = useState<NewLogin[]>([]);
@@ -27,7 +37,7 @@ export function ClassLoginsDialog({ classId, className, onClose }: { classId: nu
     setBusy(true);
     try {
       for (;;) {
-        const step = await api.post<{ logins: NewLogin[]; remaining: number }>("/students/class-logins/", {
+        const step = await api.post<{ logins: NewLogin[]; remaining: number }>(endpoint, {
           class_group: classId,
         });
         setLogins((current) => [...current, ...step.logins]);

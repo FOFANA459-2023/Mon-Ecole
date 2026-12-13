@@ -258,6 +258,9 @@ const learningRoutes: RouteObject[] = [
       ],
     },
   ]),
+  gated(access("signIns"), [
+    { path: "sign-ins", lazy: () => import("@/features/signins/SignInsPage").then((m) => ({ Component: m.SignInsPage })) },
+  ]),
   gated(access("messages"), [
     { path: "messages", lazy: () => import("@/features/messages/MessagesPage").then((m) => ({ Component: m.MessagesPage })) },
     {

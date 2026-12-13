@@ -58,6 +58,7 @@ import { errorMessage } from "@/lib/forms";
 
 import { GuardianFields } from "./GuardianFields";
 import { StudentLoginCard } from "./StudentLoginCard";
+import { useLastSignIn } from "./useLastSignIn";
 import { emptyGuardian, guardianErrors, guardianPayload, type GuardianDraft } from "./guardianDraft";
 import { StudentFields } from "./StudentFields";
 import { emptyStudent, studentPayload, validateStudent, type StudentDraft } from "./studentDraft";
@@ -308,6 +309,7 @@ export function StudentDetailPage() {
   const studentId = Number(id);
   const [params] = useSearchParams();
   const queryClient = useQueryClient();
+  const lastSignIn = useLastSignIn();
   const { can } = useAuth();
   const formatDate = useFormatDate();
   const studentQuery = useStudent(studentId);
@@ -469,6 +471,10 @@ export function StudentDetailPage() {
                   { label: t("students.email"), value: s.email },
                   { label: t("students.address"), value: s.address },
                   { label: t("students.notes"), value: s.notes },
+                  // Those who hand out the sign-ins have the card below; a teacher only gets the date.
+                  ...(s.activity && !can("students.access")
+                    ? [{ label: t("students.lastSignIn"), value: lastSignIn(s.activity) }]
+                    : []),
                 ]}
               />
             </CardContent>

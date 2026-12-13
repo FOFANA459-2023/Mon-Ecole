@@ -2763,6 +2763,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sign-ins/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["sign_ins_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sign-ins/{id}/new-password/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description A temporary password made by the system, shown only in this answer. The person is signed out
+         *     everywhere and chooses their own password at the next sign-in.
+         */
+        post: operations["sign_ins_new_password_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sign-ins/class-logins/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Sign-ins for the students of a class who have none: call again while `remaining` is above zero. */
+        post: operations["sign_ins_class_logins_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sign-ins/classes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The current year's classes, with how many students still have no sign-in. */
+        get: operations["sign_ins_classes_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/": {
         parameters: {
             query?: never;
@@ -3755,6 +3825,17 @@ export interface components {
         BackupStatusEnum: "running" | "done" | "failed" | "expired";
         /** @enum {unknown} */
         BlankEnum: "";
+        /**
+         * @description * `` -
+         *     * `self` - self
+         *     * `platform` - platform
+         *     * `director` - director
+         *     * `manager` - manager
+         *     * `other_school` - other_school
+         *     * `suspended` - suspended
+         * @enum {string}
+         */
+        BlockedEnum: "self" | "platform" | "director" | "manager" | "other_school" | "suspended";
         CalendarEvent: {
             readonly id: number;
             title: string;
@@ -5066,6 +5147,12 @@ export interface components {
             username: string;
             temporary_password: string;
         };
+        /** @description Shown once: the temporary password is not stored anywhere readable. */
+        NewPassword: {
+            name: string;
+            login: string;
+            temporary_password: string;
+        };
         NewStudentRequest: {
             student_number?: string;
             first_name: string;
@@ -5472,6 +5559,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Refund"][];
+        };
+        PaginatedSignInList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["SignIn"][];
         };
         PaginatedStaffList: {
             /** @example 123 */
@@ -6404,6 +6506,56 @@ export interface components {
             passed: boolean | null;
             missing: number;
         };
+        SignIn: {
+            id: number;
+            name: string;
+            is_student: boolean;
+            roles: string[];
+            /** @description A student's class. */
+            class_name: string;
+            /** @description What the person types to sign in: a username or an email. */
+            login: string;
+            /**
+             * @description temporary: a temporary password they have not replaced yet; expired: it is no longer valid; unconfirmed: the invitation email was never opened.
+             *
+             *     * `active` - active
+             *     * `temporary` - temporary
+             *     * `expired` - expired
+             *     * `unconfirmed` - unconfirmed
+             *     * `suspended` - suspended
+             */
+            status: components["schemas"]["SignInStatusEnum"];
+            /** Format: date-time */
+            last_login: string | null;
+            /**
+             * @description Why this person's password cannot be reset here; empty when it can.
+             *
+             *     * `` -
+             *     * `self` - self
+             *     * `platform` - platform
+             *     * `director` - director
+             *     * `manager` - manager
+             *     * `other_school` - other_school
+             *     * `suspended` - suspended
+             */
+            blocked: components["schemas"]["BlockedEnum"] | components["schemas"]["BlankEnum"];
+        };
+        SignInClass: {
+            id: number;
+            name: string;
+            students: number;
+            /** @description Students of the class without a sign-in. */
+            missing: number;
+        };
+        /**
+         * @description * `active` - active
+         *     * `temporary` - temporary
+         *     * `expired` - expired
+         *     * `unconfirmed` - unconfirmed
+         *     * `suspended` - suspended
+         * @enum {string}
+         */
+        SignInStatusEnum: "active" | "temporary" | "expired" | "unconfirmed" | "suspended";
         SourceTotal: {
             source: components["schemas"]["CashSourceEnum"];
             direction: components["schemas"]["CashDirectionEnum"];
@@ -6542,6 +6694,7 @@ export interface components {
             readonly photo_url: string | null;
             readonly current_enrollment: components["schemas"]["EnrollmentBrief"] | null;
             readonly primary_guardian: components["schemas"]["PrimaryGuardian"] | null;
+            readonly activity: components["schemas"]["StudentActivity"] | null;
             place_of_birth?: string;
             nationality?: string;
             email?: string;
@@ -6579,6 +6732,11 @@ export interface components {
              */
             credit: string;
             open_lines: components["schemas"]["OpenLine"][];
+        };
+        StudentActivity: {
+            has_login: boolean;
+            /** Format: date-time */
+            last_login: string | null;
         };
         StudentAttendance: {
             present: number;
@@ -6640,6 +6798,7 @@ export interface components {
             readonly photo_url: string | null;
             readonly current_enrollment: components["schemas"]["EnrollmentBrief"] | null;
             readonly primary_guardian: components["schemas"]["PrimaryGuardian"] | null;
+            readonly activity: components["schemas"]["StudentActivity"] | null;
         };
         /** @description The student's sign-in, as the school sees it. */
         StudentLogin: {
@@ -12279,6 +12438,106 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    sign_ins_list: {
+        parameters: {
+            query?: {
+                /** @description Quel champ utiliser pour classer les résultats. */
+                ordering?: string;
+                /** @description Un numéro de page de l'ensemble des résultats. */
+                page?: number;
+                /** @description Nombre de résultats à retourner par page. */
+                page_size?: number;
+                /** @description Un terme de recherche. */
+                search?: string;
+                who?: "staff" | "students";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSignInList"];
+                };
+            };
+        };
+    };
+    sign_ins_new_password_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) membership. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewPassword"];
+                };
+            };
+        };
+    };
+    sign_ins_class_logins_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassLoginsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassLoginsRequest"];
+                "multipart/form-data": components["schemas"]["ClassLoginsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassLoginsResult"];
+                };
+            };
+        };
+    };
+    sign_ins_classes_list: {
+        parameters: {
+            query?: {
+                /** @description Quel champ utiliser pour classer les résultats. */
+                ordering?: string;
+                /** @description Un terme de recherche. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignInClass"][];
                 };
             };
         };

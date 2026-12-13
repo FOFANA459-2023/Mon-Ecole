@@ -137,7 +137,7 @@ describe("Forgotten passwords: reset by hand, never by email", () => {
   it("tells someone who forgot their password who to ask, without any email link", async () => {
     renderPage(<LoginPage />, { auth: authValue(null) });
     await userEvent.click(await screen.findByText("Forgot your password?"));
-    expect(screen.getByText(/Ask your school's principal for a temporary password/)).toBeVisible();
+    expect(screen.getByText(/Ask your school's IT staff or principal for a temporary password/)).toBeVisible();
     expect(screen.queryByRole("link", { name: /Forgot/ })).not.toBeInTheDocument();
   });
 });

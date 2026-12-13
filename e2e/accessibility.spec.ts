@@ -22,6 +22,13 @@ test.describe("accessibility (WCAG 2.1 AA, serious and critical issues)", () => 
     });
   }
 
+  test("sign-in desk", async ({ page }) => {
+    await signIn(page, USERS.it);
+    await page.goto("/sign-ins");
+    await expect(page.getByRole("table")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
   for (const path of ["/", "/courses", "/homework", "/forum", "/calendar", "/my-results", "/messages?compose=new"]) {
     test(`student space ${path}`, async ({ page }) => {
       await signIn(page, USERS.student);

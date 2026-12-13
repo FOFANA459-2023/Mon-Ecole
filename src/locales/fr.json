@@ -93,7 +93,8 @@
     "homework": "Devoirs",
     "forum": "Forum",
     "agenda": "Calendrier",
-    "myResults": "Mes résultats"
+    "myResults": "Mes résultats",
+    "signIns": "Accès et mots de passe"
   },
   "auth": {
     "signInTitle": "Connexion",
@@ -124,7 +125,7 @@
     "invitationExpired": "Votre mot de passe temporaire a expiré. Demandez à votre établissement de renvoyer l'invitation.",
     "verifyTitle": "Confirmez votre e-mail",
     "verifyDone": "{{email}} est confirmé. Connectez-vous maintenant avec cet e-mail et le mot de passe temporaire de l'invitation ; vous choisirez ensuite votre propre mot de passe.",
-    "forgotHelp": "Demandez un mot de passe temporaire au directeur de votre école. Directeurs : demandez-le à l'administrateur de la plateforme Mon École. Vous choisirez un nouveau mot de passe juste après la connexion."
+    "forgotHelp": "Demandez un mot de passe temporaire au service informatique ou au directeur de votre école. Directeurs : demandez-le à l'administrateur de la plateforme Mon École. Vous choisirez un nouveau mot de passe juste après la connexion."
   },
   "validation": {
     "required": "Ce champ est obligatoire.",
@@ -722,7 +723,9 @@
     "printForm": "Fiche d'inscription",
     "moreActions": "Plus d'actions",
     "availableIn": "Disponible en phase {{phase}}.",
-    "currentClass": "Classe actuelle"
+    "currentClass": "Classe actuelle",
+    "lastSignIn": "Dernière connexion",
+    "noSignIn": "Pas encore d'accès"
   },
   "guardians": {
     "add": "Ajouter un parent / tuteur",
@@ -1879,7 +1882,9 @@
       "noExam": "Aucun prévu",
       "waiting_one": "{{count}} question en attente",
       "waiting_other": "{{count}} questions en attente",
-      "noQuestion": "Aucune question en attente"
+      "noQuestion": "Aucune question en attente",
+      "hours": "{{value}} h par semaine",
+      "shortcuts": "Aller dans {{name}}"
     },
     "home": {
       "spaces": "Mes espaces",
@@ -2115,5 +2120,38 @@
     "allHave": "Tous les élèves de cette classe ont déjà un accès.",
     "create": "Créer les accès",
     "creating": "Création…"
+  },
+  "signIns": {
+    "title": "Accès et mots de passe",
+    "hint": "Aidez les élèves, les enseignants et le personnel qui n'arrivent pas à se connecter.",
+    "students": "Élèves",
+    "staff": "Enseignants et personnel",
+    "search": "Chercher un nom, un identifiant ou un e-mail",
+    "none": "Personne ne correspond à votre recherche",
+    "login": "Identifiant ou e-mail",
+    "status": {
+      "active": "Fonctionne",
+      "temporary": "Mot de passe temporaire",
+      "unconfirmed": "Invitation non ouverte",
+      "expired": "Mot de passe temporaire expiré",
+      "suspended": "Suspendu"
+    },
+    "blocked": {
+      "self": "Le vôtre : changez-le dans Mon compte",
+      "platform": "Administrateur de la plateforme",
+      "director": "Seulement l'administrateur de la plateforme",
+      "manager": "Seulement le directeur",
+      "other_school": "Travaille aussi dans un autre établissement : seulement l'administrateur de la plateforme",
+      "suspended": "Le directeur doit d'abord rétablir l'accès"
+    },
+    "newPasswordFor": "Nouveau mot de passe pour {{name}}",
+    "confirmTitle": "Nouveau mot de passe pour {{name}} ?",
+    "confirmHint": "Assurez-vous d'abord de parler à cette personne. Son ancien mot de passe ne fonctionnera plus et elle sera déconnectée partout.",
+    "readyTitle": "{{name}} peut se connecter",
+    "readyHint": "Remettez-le en main propre. Il n'est affiché que maintenant ; la personne choisit le sien dès la connexion.",
+    "slipNote": "Personnel : vous choisirez votre propre mot de passe à la connexion.",
+    "classesTitle": "Élèves sans accès",
+    "classesHint": "Choisissez une classe pour créer les accès manquants et imprimer la liste.",
+    "missing": "{{count}} sur {{total}}"
   }
 }

@@ -28,6 +28,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useClass, useClassSubjects, useSubjects } from "@/features/academics/api";
 import { useStudents } from "@/features/people/api";
+import { useLastSignIn } from "@/features/students/useLastSignIn";
 import { ClassLoginsDialog } from "@/features/students/ClassLoginsDialog";
 import { api } from "@/lib/api/client";
 import type { ClassGroup, ClassSubject } from "@/lib/api/types";
@@ -179,6 +180,8 @@ export function ClassDetailPage() {
   const [deleting, setDeleting] = useState(false);
   const [givingLogins, setGivingLogins] = useState(false);
   const manage = can("classes.manage");
+  const lastSignIn = useLastSignIn();
+  const showActivity = (students.data?.results ?? []).some((s) => s.activity);
 
   if (classQuery.isPending) return <Spinner className="mx-auto my-10 size-6" />;
   if (classQuery.isError) return <QueryError error={classQuery.error} onRetry={() => void classQuery.refetch()} />;
@@ -277,6 +280,7 @@ export function ClassDetailPage() {
                     <TableHead className="hidden sm:table-cell">{t("students.gender")}</TableHead>
                     <TableHead className="hidden md:table-cell">{t("students.dateOfBirth")}</TableHead>
                     <TableHead className="hidden lg:table-cell">{t("students.guardian")}</TableHead>
+                    {showActivity && <TableHead className="hidden md:table-cell">{t("students.lastSignIn")}</TableHead>}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -301,6 +305,11 @@ export function ClassDetailPage() {
                       <TableCell className="text-muted-foreground hidden text-sm lg:table-cell">
                         {s.primary_guardian ? `${s.primary_guardian.full_name} · ${s.primary_guardian.phone}` : "—"}
                       </TableCell>
+                      {showActivity && (
+                        <TableCell className="text-muted-foreground hidden text-sm md:table-cell">
+                          {s.activity && lastSignIn(s.activity)}
+                        </TableCell>
+                      )}
                     </TableRow>
                   ))}
                 </TableBody>

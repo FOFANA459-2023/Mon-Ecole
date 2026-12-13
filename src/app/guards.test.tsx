@@ -41,6 +41,12 @@ describe("RequireAuth", () => {
     expect(router.state.location.search).toBe(`?next=${encodeURIComponent("/students?q=awa")}`);
   });
 
+  it("does not send the next person to the page of someone who signed out", async () => {
+    const router = renderAt("/students?q=awa", authValue(null, { status: "signed_out" }));
+    expect(await screen.findByText("Login page")).toBeInTheDocument();
+    expect(router.state.location.search).toBe("");
+  });
+
   it("shows the page to signed-in users", async () => {
     renderAt("/students", authValue(makeUser(["students.view"])));
     expect(await screen.findByText("Students")).toBeInTheDocument();

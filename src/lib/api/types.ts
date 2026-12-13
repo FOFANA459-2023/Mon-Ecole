@@ -260,3 +260,6 @@ export type ThreadMessage = Schemas["ThreadMessage"];
 export type AudienceKind = Schemas["AudienceKindEnum"];
 export type AudienceOption = Schemas["AudienceOption"];
 export type NewLogin = Schemas["NewLogin"];
+export type SignIn = Schemas["SignIn"];
+export type SignInClass = Schemas["SignInClass"];
+export type NewPassword = Schemas["NewPassword"];

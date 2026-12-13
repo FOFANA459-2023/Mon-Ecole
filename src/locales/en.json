@@ -93,7 +93,8 @@
     "homework": "Homework",
     "forum": "Forum",
     "agenda": "Calendar",
-    "myResults": "My results"
+    "myResults": "My results",
+    "signIns": "Sign-ins"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -124,7 +125,7 @@
     "invitationExpired": "Your temporary password has expired. Ask your school to send the invitation again.",
     "verifyTitle": "Confirm your email",
     "verifyDone": "{{email}} is confirmed. Now sign in with this email and the temporary password from the invitation; you will then choose your own password.",
-    "forgotHelp": "Ask your school's principal for a temporary password. Principals: ask the Mon École platform administrator. You will choose a new password right after signing in."
+    "forgotHelp": "Ask your school's IT staff or principal for a temporary password. Principals: ask the Mon École platform administrator. You will choose a new password right after signing in."
   },
   "validation": {
     "required": "This field is required.",
@@ -722,7 +723,9 @@
     "printForm": "Enrolment form",
     "moreActions": "More actions",
     "availableIn": "Available in phase {{phase}}.",
-    "currentClass": "Current class"
+    "currentClass": "Current class",
+    "lastSignIn": "Last signed in",
+    "noSignIn": "No sign-in yet"
   },
   "guardians": {
     "add": "Add parent / guardian",
@@ -1879,7 +1882,9 @@
       "noExam": "None planned",
       "waiting_one": "{{count}} question waiting",
       "waiting_other": "{{count}} questions waiting",
-      "noQuestion": "No question waiting"
+      "noQuestion": "No question waiting",
+      "hours": "{{value}} h a week",
+      "shortcuts": "Go to a part of {{name}}"
     },
     "home": {
       "spaces": "My spaces",
@@ -2115,5 +2120,38 @@
     "allHave": "Every student of this class already has a sign-in.",
     "create": "Create the sign-ins",
     "creating": "Creating…"
+  },
+  "signIns": {
+    "title": "Sign-ins and passwords",
+    "hint": "Help students, teachers and staff who cannot sign in.",
+    "students": "Students",
+    "staff": "Teachers & staff",
+    "search": "Search by name, username or email",
+    "none": "Nobody matches your search",
+    "login": "Username or email",
+    "status": {
+      "active": "Works",
+      "temporary": "Temporary password",
+      "unconfirmed": "Invitation not opened",
+      "expired": "Temporary password expired",
+      "suspended": "Suspended"
+    },
+    "blocked": {
+      "self": "Your own: change it in My account",
+      "platform": "Platform administrator",
+      "director": "Only the platform administrator",
+      "manager": "Only the Director",
+      "other_school": "Works at another school too: only the platform administrator",
+      "suspended": "The Director must restore the access"
+    },
+    "newPasswordFor": "New password for {{name}}",
+    "confirmTitle": "New password for {{name}}?",
+    "confirmHint": "First make sure you are talking to this person. Their old password stops working at once and they are signed out everywhere.",
+    "readyTitle": "{{name}} can sign in",
+    "readyHint": "Give this to them in person. It is shown only now; they choose their own password as soon as they sign in.",
+    "slipNote": "Personal: you will choose your own password when you sign in.",
+    "classesTitle": "Students without a sign-in",
+    "classesHint": "Choose a class to create the missing ones and print the list.",
+    "missing": "{{count}} of {{total}}"
   }
 }

@@ -1,6 +1,6 @@
 import { Check, Languages, LogOut, Menu, Monitor, Moon, Sun, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -88,10 +88,7 @@ function UserMenu() {
   const { resolvedTheme, setTheme } = useTheme();
   const changeLanguage = useChangeLanguage();
   const student = useIsStudent();
-  const navigate = useNavigate();
   if (!user) return null;
-  // Whoever signs in next on this computer starts from their own dashboard, not from this person's page.
-  const signOut = () => logout().then(() => navigate("/login", { replace: true }));
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -126,7 +123,7 @@ function UserMenu() {
           {t(resolvedTheme === "dark" ? "common.themeLight" : "common.themeDark")}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => void signOut()}>
+        <DropdownMenuItem onSelect={() => void logout()}>
           <LogOut /> {t("nav.logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -137,16 +134,17 @@ function UserMenu() {
 export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { t } = useTranslation();
   // School members get notifications; the platform owner, who is not a member, has none.
-  const { membership } = useAuth();
-  // The year switcher and the search look through the school's records: not for students.
+  const { membership, canAny } = useAuth();
+  // The year switcher and the search look through the school's records: not for students, nor the IT staff.
   const student = useIsStudent();
+  const records = !student && canAny(["students.view", "classes.view", "staff.view", "finance.view", "settings.manage"]);
   return (
     <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-4 backdrop-blur sm:px-6 lg:px-8">
       <Button variant="ghost" size="icon" className="lg:hidden" onClick={onOpenMenu} aria-label={t("nav.menu")}>
         <Menu />
       </Button>
-      {membership && !student && <YearSwitcher />}
-      {!student && <SearchCommand />}
+      {membership && records && <YearSwitcher />}
+      {records && <SearchCommand />}
       <div className="flex-1" />
       {membership && <NotificationsBell />}
       <div className="hidden items-center gap-2 sm:flex">

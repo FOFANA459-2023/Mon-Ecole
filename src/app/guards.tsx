@@ -14,8 +14,9 @@ export function RequireAuth() {
   const location = useLocation();
 
   if (status === "loading") return <FullPageSpinner />;
-  if (status === "anonymous" || !user) {
-    const next = location.pathname + location.search;
+  if (status !== "authenticated" || !user) {
+    // Whoever signs in next on this computer starts from their own dashboard, not from this person's page.
+    const next = status === "signed_out" ? "/" : location.pathname + location.search;
     return <Navigate to={next === "/" ? "/login" : `/login?next=${encodeURIComponent(next)}`} replace />;
   }
   if (user.must_change_password && location.pathname !== "/change-password") {

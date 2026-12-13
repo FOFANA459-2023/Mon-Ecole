@@ -9,6 +9,7 @@ export const USERS = {
   secretary: "secretariat@monecole.test",
   accountant: "comptable@monecole.test",
   teacher: "enseignant@monecole.test",
+  it: "informatique@monecole.test",
   student: "eleve", // signs in with a username: students have no e-mail
 } as const;
 

@@ -7,6 +7,7 @@ import {
   CalendarDays,
   ClipboardPen,
   GraduationCap,
+  KeyRound,
   Landmark,
   LayoutDashboard,
   Mail,
@@ -37,7 +38,8 @@ export type ModuleKey =
   | "homework"
   | "forum"
   | "agenda"
-  | "myResults";
+  | "myResults"
+  | "signIns";
 
 /** Menu sections, in order: the menu reads as the school's day rather than a list of modules. */
 export const NAV_GROUPS = ["overview", "learning", "schoolLife", "teaching", "money", "office"] as const;
@@ -82,6 +84,7 @@ export const NAV_ITEMS: NavItem[] = [
   { key: "finance", group: "money", to: "/finance", icon: Wallet, anyOf: ["finance.view"] },
   { key: "cashRegister", group: "money", to: "/cash-register", icon: Landmark, anyOf: ["cash.view"] },
   { key: "administration", group: "office", to: "/administration", icon: Building2, anyOf: ["administration.view"] },
+  { key: "signIns", group: "office", to: "/sign-ins", icon: KeyRound, anyOf: ["users.support"] },
   {
     key: "settings",
     group: "office",
