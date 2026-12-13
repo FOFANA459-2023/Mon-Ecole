@@ -31,13 +31,15 @@ describe("StudentHome", () => {
 
     const card = (await screen.findByRole("link", { name: "Français" })).closest("article")!;
     expect(within(card).getByText("Mariama Condé")).toBeInTheDocument();
-    expect(within(card).getByText("12.0")).toBeInTheDocument();
+    // Marks are behind "Grades", never on the card itself.
+    expect(card).not.toHaveTextContent("12");
+    expect(within(card).getByRole("link", { name: "Grades" })).toHaveAttribute("href", "/courses/2?tab=grades");
     expect(within(card).getByText("1 question waiting")).toBeInTheDocument();
 
     expect(await screen.findByRole("link", { name: /^Exercices 4 à 9/ })).toHaveAttribute("href", "/courses/2/homework/1");
     expect(screen.queryByText("Déjà rendu")).not.toBeInTheDocument();
     const spaces = screen.getByRole("navigation", { name: "My spaces" });
-    expect(await within(spaces).findByRole("link", { name: /Messages.*3/ })).toHaveAttribute("href", "/messages");
+    expect(await within(spaces).findByRole("link", { name: /Mail.*3/ })).toHaveAttribute("href", "/messages");
     expect(within(spaces).getByRole("link", { name: /Homework.*1/ })).toBeInTheDocument();
   });
 });

@@ -111,12 +111,12 @@ export const STATUS_STYLES: Record<string, { on: string; soft: string }> = {
   present: { on: "bg-success text-white border-success", soft: "bg-success/15 text-success" },
   absent: { on: "bg-destructive text-white border-destructive", soft: "bg-destructive/10 text-destructive" },
   late: {
-    on: "bg-amber-500 text-white border-amber-500",
-    soft: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+    on: "bg-warning text-warning-foreground border-warning",
+    soft: "bg-warning/25 text-foreground",
   },
-  excused: { on: "bg-sky-600 text-white border-sky-600", soft: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300" },
+  excused: { on: "bg-primary text-primary-foreground border-primary", soft: "bg-primary/10 text-primary" },
   leave: {
-    on: "bg-violet-600 text-white border-violet-600",
-    soft: "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300",
+    on: "bg-muted-foreground text-background border-muted-foreground",
+    soft: "bg-muted text-muted-foreground",
   },
 };

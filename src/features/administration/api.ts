@@ -13,9 +13,9 @@ export const EVENT_KINDS: CalendarEventKind[] = ["exam", "holiday", "meeting", "
 export const KIND_STYLES: Record<CalendarEventKind, string> = {
   exam: "bg-destructive/10 text-destructive",
   holiday: "bg-success/15 text-success",
-  meeting: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
-  event: "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300",
-  deadline: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+  meeting: "bg-primary/10 text-primary",
+  event: "bg-secondary text-secondary-foreground",
+  deadline: "bg-warning/25 text-foreground",
 };
 
 export function useDepartments(enabled = true) {

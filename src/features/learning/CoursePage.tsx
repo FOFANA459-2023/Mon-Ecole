@@ -1,4 +1,4 @@
-import { ArrowLeft, ClipboardPen, Mail, MessagesSquare, Plus, SquarePen } from "lucide-react";
+import { ArrowLeft, Award, ClipboardPen, Mail, MessagesSquare, Plus, SquarePen } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
@@ -22,7 +22,7 @@ import { HomeworkList } from "./HomeworkList";
 import { TopicDialog } from "./TopicDialog";
 import { TopicList } from "./TopicList";
 
-const TABS = ["homework", "exams", "forum"] as const;
+const TABS = ["homework", "exams", "grades", "forum"] as const;
 const DEFAULTS = { tab: "homework" };
 
 function HomeworkTab({ course }: { course: CourseDetail }) {
@@ -54,15 +54,66 @@ function HomeworkTab({ course }: { course: CourseDetail }) {
   );
 }
 
-/** Tests and exams of the year: the student's own marks once published, the state of each for the teacher. */
+type Assessment = CourseDetail["assessments"][number];
+
+/** Tests and exams of the year. No mark here: the student's are under "Grades". */
 function ExamsTab({ course }: { course: CourseDetail }) {
   const { t } = useTranslation();
   const { can } = useAuth();
   const student = useIsStudent();
   const due = useDueDate();
+  return (
+    <Card className="gap-0 overflow-hidden py-0">
+      {course.assessments.length === 0 ? (
+        <EmptyState title={t("learning.coursePage.noExam")} />
+      ) : (
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t("learning.exam")}</TableHead>
+              <TableHead>{t("common.date")}</TableHead>
+              <TableHead className="hidden sm:table-cell">{t("grades.term")}</TableHead>
+              {!student && <TableHead className="text-right">{t("common.status")}</TableHead>}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {course.assessments.map((a) => (
+              <TableRow key={a.id}>
+                <TableCell>
+                  {a.gradebook && can("grades.view") ? (
+                    <Link to={`/assessments/${a.gradebook}`} className="font-medium hover:underline">
+                      {a.name}
+                    </Link>
+                  ) : (
+                    <span className="font-medium">{a.name}</span>
+                  )}
+                  <span className="text-muted-foreground block text-xs">{a.category}</span>
+                </TableCell>
+                <TableCell className="whitespace-nowrap">{a.date ? due.day(a.date) : "—"}</TableCell>
+                <TableCell className="text-muted-foreground hidden sm:table-cell">{a.term_name}</TableCell>
+                {!student && (
+                  <TableCell className="text-right">
+                    <Badge variant={a.published ? "secondary" : "outline"}>
+                      {t(a.published ? "learning.coursePage.published" : "learning.coursePage.notPublished")}
+                    </Badge>
+                  </TableCell>
+                )}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </Card>
+  );
+}
+
+/** Every mark the student has in this course, in one place: each term's, then test by test. */
+function GradesTab({ course }: { course: CourseDetail }) {
+  const { t } = useTranslation();
+  const due = useDueDate();
   const formatMark = useFormatMark();
 
-  const mark = (a: CourseDetail["assessments"][number]) => {
+  const mark = (a: Assessment) => {
     if (a.excused) return t("learning.coursePage.excused");
     if (a.score === null) {
       return (
@@ -79,16 +130,23 @@ function ExamsTab({ course }: { course: CourseDetail }) {
     );
   };
 
+  if (course.marks.length === 0 && course.assessments.length === 0) {
+    return (
+      <Card>
+        <EmptyState icon={<Award className="size-8" />} title={t("learning.noMark")} />
+      </Card>
+    );
+  }
   return (
     <div className="grid gap-4">
-      {student && course.marks.length > 0 && (
+      {course.marks.length > 0 && (
         <Card>
           <CardContent>
             <DetailGrid
               items={course.marks.map((m) => ({
                 label: m.term_name,
                 value: m.mark !== null && (
-                  <span className="text-base font-semibold tabular-nums">
+                  <span className="text-xl font-semibold tabular-nums">
                     {formatMark(m.mark)}
                     {course.mark_out_of && (
                       <span className="text-muted-foreground text-sm font-normal">{outOf(course.mark_out_of)}</span>
@@ -100,50 +158,34 @@ function ExamsTab({ course }: { course: CourseDetail }) {
           </CardContent>
         </Card>
       )}
-      <Card className="gap-0 overflow-hidden py-0">
-        {course.assessments.length === 0 ? (
-          <EmptyState title={t("learning.coursePage.noExam")} />
-        ) : (
+      {course.assessments.length > 0 && (
+        <Card className="gap-0 overflow-hidden py-0">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>{t("learning.exam")}</TableHead>
-                <TableHead>{t("common.date")}</TableHead>
-                <TableHead className="hidden sm:table-cell">{t("grades.term")}</TableHead>
-                <TableHead className="text-right">{t(student ? "learning.coursePage.myMark" : "common.status")}</TableHead>
+                <TableHead className="hidden sm:table-cell">{t("common.date")}</TableHead>
+                <TableHead className="text-right">{t("learning.coursePage.myMark")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {course.assessments.map((a) => (
                 <TableRow key={a.id}>
-                  <TableCell>
-                    {a.gradebook && can("grades.view") ? (
-                      <Link to={`/assessments/${a.gradebook}`} className="font-medium hover:underline">
-                        {a.name}
-                      </Link>
-                    ) : (
-                      <span className="font-medium">{a.name}</span>
-                    )}
-                    <span className="text-muted-foreground block text-xs">{a.category}</span>
+                  <TableCell className="whitespace-normal">
+                    <span className="font-medium">{a.name}</span>
+                    <span className="text-muted-foreground block text-xs">
+                      {a.category} · {a.term_name}
+                    </span>
                     {a.comment && <span className="text-muted-foreground block text-xs">{a.comment}</span>}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap">{a.date ? due.day(a.date) : "—"}</TableCell>
-                  <TableCell className="text-muted-foreground hidden sm:table-cell">{a.term_name}</TableCell>
-                  <TableCell className="text-right whitespace-nowrap">
-                    {student ? (
-                      mark(a)
-                    ) : (
-                      <Badge variant={a.published ? "secondary" : "outline"}>
-                        {t(a.published ? "learning.coursePage.published" : "learning.coursePage.notPublished")}
-                      </Badge>
-                    )}
-                  </TableCell>
+                  <TableCell className="hidden whitespace-nowrap sm:table-cell">{a.date ? due.day(a.date) : "—"}</TableCell>
+                  <TableCell className="text-right whitespace-nowrap">{mark(a)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        )}
-      </Card>
+        </Card>
+      )}
     </div>
   );
 }
@@ -176,13 +218,12 @@ function ForumTab({ course }: { course: CourseDetail }) {
   );
 }
 
-/** One course: its teacher, the mark, what comes next, then homework, exams and the forum. */
+/** One course: its teacher, what comes next, then homework, exams, the student's grades and the forum. */
 export function CoursePage() {
   const { t } = useTranslation();
   const { courseId } = useParams();
   const { user, can } = useAuth();
   const student = useIsStudent();
-  const formatMark = useFormatMark();
   const due = useDueDate();
   const [state, setState] = useUrlState(DEFAULTS);
   const query = useCourse(Number(courseId));
@@ -190,20 +231,8 @@ export function CoursePage() {
   if (query.isPending) return <Spinner className="mx-auto my-10 size-6" />;
   if (query.isError) return <QueryError error={query.error} onRetry={() => void query.refetch()} />;
   const course = query.data;
-  const tab = TABS.find((name) => name === state.tab) ?? "homework";
+  const tab = TABS.find((name) => name === state.tab && (student || name !== "grades")) ?? "homework";
   const canWrite = course.teacher_user !== null && course.teacher_user !== user?.id && can("messages.send");
-  const first = student
-    ? {
-        label: t("learning.coursePage.myMark"),
-        value: course.mark !== null && (
-          <>
-            <span className="text-lg leading-none font-semibold tabular-nums">{formatMark(course.mark)}</span>
-            {course.mark_out_of && <span className="text-muted-foreground">{outOf(course.mark_out_of)}</span>}
-            <span className="text-muted-foreground text-xs"> · {course.mark_term}</span>
-          </>
-        ),
-      }
-    : { label: t("classes.students"), value: String(course.students) };
 
   return (
     <>
@@ -238,9 +267,9 @@ export function CoursePage() {
       <Card className="mb-6">
         <CardContent>
           <DetailGrid
-            className="sm:grid-cols-2 lg:grid-cols-4"
+            className={student ? "sm:grid-cols-3 lg:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4"}
             items={[
-              first,
+              ...(student ? [] : [{ label: t("classes.students"), value: String(course.students) }]),
               { label: t("learning.coursePage.coefficient"), value: plainScore(course.coefficient) },
               {
                 label: t("learning.coursePage.nextHomework"),
@@ -262,7 +291,8 @@ export function CoursePage() {
       <Tabs value={tab} onValueChange={(value) => setState({ tab: value })}>
         <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden">
           <TabsTrigger value="homework">{t("learning.homework")}</TabsTrigger>
-          <TabsTrigger value="exams">{t("learning.coursePage.exams")}</TabsTrigger>
+          <TabsTrigger value="exams">{t("learning.exams")}</TabsTrigger>
+          {student && <TabsTrigger value="grades">{t("learning.grades")}</TabsTrigger>}
           <TabsTrigger value="forum">
             {t("learning.forum")}
             {course.unanswered > 0 && <span className="text-muted-foreground tabular-nums">({course.unanswered})</span>}
@@ -274,6 +304,11 @@ export function CoursePage() {
         <TabsContent value="exams">
           <ExamsTab course={course} />
         </TabsContent>
+        {student && (
+          <TabsContent value="grades">
+            <GradesTab course={course} />
+          </TabsContent>
+        )}
         <TabsContent value="forum">
           <ForumTab course={course} />
         </TabsContent>

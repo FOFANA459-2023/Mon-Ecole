@@ -115,7 +115,7 @@ export function MarksGrid({ gradebook, sheet }: { gradebook: GradebookDetail; sh
           <p className="text-muted-foreground text-sm">{t("grades.gridHelp", { code: EXCUSED_CODE })}</p>
           <div className="flex items-center gap-2">
             {changes.length > 0 && (
-              <span className="text-sm text-amber-700 dark:text-amber-400" role="status">
+              <span className="text-sm font-medium" role="status">
                 {t("grades.unsaved", { count: changes.length })}
               </span>
             )}
@@ -231,7 +231,7 @@ export function MarksGrid({ gradebook, sheet }: { gradebook: GradebookDetail; sh
                               onFocus={(e) => e.target.select()}
                               className={cn(
                                 "border-input focus-visible:ring-ring/50 h-8 w-16 rounded-md border bg-transparent text-center tabular-nums outline-none focus-visible:ring-[3px]",
-                                changed && "border-amber-500 bg-amber-50 dark:bg-amber-950/40",
+                                changed && "border-warning bg-warning/15",
                                 parsed.kind === "invalid" && "border-destructive bg-destructive/10",
                                 parsed.kind === "excused" && "text-muted-foreground",
                               )}

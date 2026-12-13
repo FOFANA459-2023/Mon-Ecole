@@ -18,7 +18,7 @@ import { errorMessage } from "@/lib/forms";
 import { cn } from "@/lib/utils";
 
 const STATUS_STYLES: Record<string, string> = {
-  running: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
+  running: "bg-primary/10 text-primary",
   done: "bg-success/15 text-success",
   failed: "bg-destructive/10 text-destructive",
   expired: "bg-muted text-muted-foreground",

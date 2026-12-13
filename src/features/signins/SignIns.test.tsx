@@ -28,7 +28,7 @@ describe("The IT staff", () => {
     server.use(http.get(api("/messages/unread-count/"), () => HttpResponse.json({ unread: 0 })));
     renderPage(<SidebarContent />, { permissions: IT });
     const links = within(screen.getByRole("navigation")).getAllByRole("link").map((a) => a.textContent);
-    expect(links).toEqual(["Dashboard", "Messages", "Sign-ins"]);
+    expect(links).toEqual(["Dashboard", "Mail", "Sign-ins"]);
   });
 
   it("give a new password from their dashboard, but never to the Director", async () => {

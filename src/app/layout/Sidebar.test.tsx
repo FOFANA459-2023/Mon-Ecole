@@ -29,7 +29,7 @@ describe("Sidebar", () => {
     renderPage(<SidebarContent />, { auth: studentAuth() });
     expect(await screen.findByText("2")).toBeInTheDocument();
     const items = menu().join(" | ");
-    for (const name of ["Dashboard", "Messages", "Courses", "Homework", "Forum", "Calendar", "My results"])
+    for (const name of ["Dashboard", "Mail", "Courses", "Homework", "Forum", "Calendar", "My results"])
       expect(items).toContain(name);
     expect(items).not.toMatch(/Students|Classes|Assessments|Finance|Settings/);
   });

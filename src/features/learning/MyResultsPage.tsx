@@ -82,7 +82,7 @@ export function MyResultsPage() {
             {courses.map((course) => (
               <TableRow key={course.id}>
                 <TableCell>
-                  <Link to={`/courses/${course.id}?tab=exams`} className="font-medium hover:underline">
+                  <Link to={`/courses/${course.id}?tab=grades`} className="font-medium hover:underline">
                     {course.subject_name}
                   </Link>
                   <span className="text-muted-foreground block text-xs">{course.teacher_name}</span>

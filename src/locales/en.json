@@ -88,7 +88,7 @@
     },
     "ownerView": "You are in {{school}} as the platform administrator: you can do everything its Director can, and also manage its Directors.",
     "backToPlatform": "All schools",
-    "messages": "Messages",
+    "messages": "Mail",
     "courses": "Courses",
     "homework": "Homework",
     "forum": "Forum",
@@ -1884,7 +1884,8 @@
       "waiting_other": "{{count}} questions waiting",
       "noQuestion": "No question waiting",
       "hours": "{{value}} h a week",
-      "shortcuts": "Go to a part of {{name}}"
+      "shortcuts": "Go to a part of {{name}}",
+      "write": "Write"
     },
     "home": {
       "spaces": "My spaces",
@@ -1914,7 +1915,6 @@
       "noneStaff": "A course appears here when a subject is added to a class and given to a teacher."
     },
     "coursePage": {
-      "exams": "Exams and marks",
       "myMark": "My mark",
       "coefficient": "Coefficient",
       "nextHomework": "Next homework",
@@ -2051,18 +2051,14 @@
       "none": "You are not enrolled in a class this year",
       "notYet": "Nothing published yet",
       "subject": "Subject"
-    }
+    },
+    "exams": "Exams",
+    "grades": "Grades"
   },
   "messages": {
-    "title": "Messages",
-    "hint": "Mail between the people of your school. Nobody outside can write here or read it.",
-    "new": "New message",
-    "newHint": "Choose one or more groups, or look people up by name.",
-    "inbox": "Inbox",
-    "sentBox": "Sent",
-    "search": "Search the messages",
-    "none": "No message yet",
-    "noneSent": "You have not sent anything yet",
+    "title": "Mail",
+    "new": "New mail",
+    "search": "Search mail",
     "choose": "Choose a message to read it",
     "unread": "Unread",
     "unreadCount_one": "{{count}} unread message",
@@ -2074,16 +2070,11 @@
     "send": "Send",
     "sending": "Sending…",
     "sent": "Message sent",
-    "replyTo": "Reply to {{name}}",
     "opened_one": "read by {{read}} of {{count}} person",
     "opened_other": "read by {{read}} of {{count}} people",
-    "searchPeople": "Look up a name",
+    "searchPeople": "Type a name or a group",
     "nobody": "Nobody you can write to has this name.",
-    "addClass": "Add a class",
     "removeRecipient": "Remove {{name}}",
-    "delete": "Delete the conversation",
-    "deleteTitle": "Delete this conversation?",
-    "deleteHint": "It leaves your mailbox only: the others keep their copy.",
     "groups": {
       "everyone": "Everyone",
       "students": "All students",
@@ -2093,7 +2084,91 @@
       "my_teachers": "My teachers",
       "office": "School office",
       "their_teachers": "Their teachers"
-    }
+    },
+    "folders": "Folders",
+    "boxes": {
+      "inbox": "Inbox",
+      "flagged": "Flagged",
+      "drafts": "Drafts",
+      "sent": "Sent",
+      "archive": "Archive",
+      "deleted": "Deleted"
+    },
+    "scope": {
+      "label": "Where to search",
+      "box": "This folder",
+      "all": "All folders"
+    },
+    "show": {
+      "label": "Filter",
+      "all": "All",
+      "unread": "Unread",
+      "flagged": "Flagged",
+      "files": "With a file"
+    },
+    "empty": {
+      "inbox": "Your inbox is empty",
+      "flagged": "Flag a message to find it here",
+      "drafts": "No unfinished message",
+      "sent": "You have not sent anything yet",
+      "archive": "Nothing archived",
+      "deleted": "Nothing here",
+      "search": "No message matches"
+    },
+    "periods": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "Last 7 days",
+      "month": "Last 30 days",
+      "older": "Older"
+    },
+    "select": "Select “{{subject}}”",
+    "selectAll": "Select all",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "from": "From",
+    "cc": "Cc",
+    "me": "Me",
+    "attachment": "Attached file",
+    "reply": "Reply",
+    "replyAll": "Reply all",
+    "forward": "Forward",
+    "prefix": {
+      "reply": "Re:",
+      "forward": "Fw:"
+    },
+    "forwarded": "---------- Forwarded message ----------",
+    "flag": "Flag",
+    "unflag": "Remove flag",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "archive": "Archive",
+    "toInbox": "Move to inbox",
+    "restore": "Restore",
+    "purge": "Delete for good",
+    "emptyFolder": "Empty folder",
+    "deleteOne": "Delete “{{subject}}”",
+    "moved_one": "Moved to Deleted",
+    "moved_other": "{{count}} messages moved to Deleted",
+    "archived_one": "Archived",
+    "archived_other": "{{count}} messages archived",
+    "undo": "Undo",
+    "purgeTitle_one": "Delete this message for good?",
+    "purgeTitle_other": "Delete {{count}} messages for good?",
+    "emptyTitle": "Empty the Deleted folder?",
+    "purgeHint": "This cannot be undone. The others keep their copy.",
+    "draft": "[Draft]",
+    "noSubject": "(no subject)",
+    "draftSaved": "Draft saved",
+    "discard": "Discard",
+    "discardTitle": "Discard this message?",
+    "discardHint": "What you wrote is deleted, also from Drafts.",
+    "chooseSomeone": "Choose who to write to.",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "thread_one": "{{count}} other message in this conversation",
+    "thread_other": "{{count}} other messages in this conversation",
+    "gone": "This message no longer exists"
   },
   "studentLogin": {
     "title": "Student's sign-in",

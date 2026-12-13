@@ -222,7 +222,7 @@ function GuardiansTab({ studentId, canEdit }: { studentId: number; canEdit: bool
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-1.5 font-semibold">
                         {link.guardian.full_name}
-                        {link.is_primary && <Star className="size-4 fill-amber-400 text-amber-400" aria-label={t("guardians.primary")} />}
+                        {link.is_primary && <Star className="size-4 fill-warning text-warning" aria-label={t("guardians.primary")} />}
                       </p>
                       <p className="text-muted-foreground text-sm">
                         {t(`relationship.${link.relationship}`)}

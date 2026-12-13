@@ -32,22 +32,34 @@ test.describe("student space", () => {
     await expect(page.getByText("Seulement le chapitre 3.")).toBeVisible();
   });
 
-  test("mail goes from the teacher to the class", async ({ page }) => {
+  test("mail goes from the teacher to the class, and can be searched, deleted and restored", async ({ page }) => {
     const subject = `Sortie de vendredi ${Date.now()}`;
     await signIn(page, USERS.teacher);
     await page.goto("/messages?compose=new");
-    const dialog = page.getByRole("dialog");
-    await dialog.getByRole("combobox").click();
+    await page.getByRole("combobox", { name: "À", exact: true }).click();
     await page.getByRole("option", { name: /7ème A/ }).click();
-    await dialog.getByLabel("Objet").fill(subject);
-    await dialog.getByLabel("Message", { exact: true }).fill("Rendez-vous à 8 h.");
-    await dialog.getByRole("button", { name: "Envoyer" }).click();
-    await expect(page.getByRole("heading", { name: subject })).toBeVisible();
+    await page.getByLabel("Objet").fill(subject);
+    await page.getByLabel("Message", { exact: true }).fill("Rendez-vous à 8 h.");
+    await page.getByRole("button", { name: "Envoyer" }).click();
+    const folders = page.getByRole("navigation", { name: "Dossiers" });
+    await folders.getByRole("button", { name: /Envoyés/ }).click();
+    await expect(page.getByRole("link", { name: new RegExp(subject) })).toBeVisible();
 
     await page.context().clearCookies();
     await signIn(page, USERS.student);
     await page.goto("/messages");
-    await page.getByRole("link", { name: new RegExp(subject) }).click();
-    await expect(page.getByText("Rendez-vous à 8 h.").last()).toBeVisible();
+    const mail = page.getByRole("link", { name: new RegExp(subject) });
+    await mail.click();
+    await expect(page.getByRole("article").getByText("Rendez-vous à 8 h.")).toBeVisible();
+    await page.getByRole("toolbar").getByRole("button", { name: "Supprimer" }).click();
+    await expect(mail).toHaveCount(0);
+
+    await folders.getByRole("button", { name: /Supprimés/ }).click();
+    await mail.click();
+    await page.getByRole("toolbar").getByRole("button", { name: "Restaurer" }).click();
+    await expect(mail).toHaveCount(0);
+    await folders.getByRole("button", { name: /Réception/ }).click();
+    await page.getByPlaceholder("Rechercher dans la messagerie").fill(subject);
+    await expect(mail).toBeVisible();
   });
 });

@@ -121,7 +121,7 @@ export function CloseSessionDialog({
           </Field>
           {hasCount && (
             <p
-              className={cn("text-sm font-medium", difference < 0 && "text-destructive", difference > 0 && "text-amber-700")}
+              className={cn("text-sm font-medium", difference < 0 && "text-destructive", difference > 0 && "text-primary")}
               role="status"
             >
               {difference === 0

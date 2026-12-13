@@ -2071,11 +2071,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description The conversation this message belongs to. Opening it marks it as read. */
+        /** @description The message and its conversation. Reading it here does not mark it as read: `actions/` does. */
         get: operations["messages_retrieve"];
         put?: never;
         post?: never;
-        /** @description Remove it from one's own mailbox. The other side keeps its copy. */
+        /** @description Move it to one's own "Deleted" folder. The other side keeps its copy. */
         delete: operations["messages_destroy"];
         options?: never;
         head?: never;
@@ -2099,6 +2099,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/messages/{id}/reply-all/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Who "Reply all" would go to. */
+        get: operations["messages_reply_all_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/actions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Sort messages of one's own mailbox: ids that are not in it are left alone. */
+        post: operations["messages_actions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/messages/audiences/": {
         parameters: {
             query?: never;
@@ -2108,6 +2142,76 @@ export interface paths {
         };
         /** @description The groups one may write to. */
         get: operations["messages_audiences_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/drafts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Messages being written. Only their author ever sees them. */
+        get: operations["messages_drafts_list"];
+        put?: never;
+        /** @description Messages being written. Only their author ever sees them. */
+        post: operations["messages_drafts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/drafts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Messages being written. Only their author ever sees them. */
+        delete: operations["messages_drafts_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Messages being written. Only their author ever sees them. */
+        patch: operations["messages_drafts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/messages/empty-deleted/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        post: operations["messages_empty_deleted_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/folders/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        get: operations["messages_folders_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3629,13 +3733,6 @@ export interface components {
          * @enum {string}
          */
         AccountStatusEnum: "active" | "pending" | "expired";
-        /**
-         * @description * `suspend` - suspend
-         *     * `restore` - restore
-         *     * `remove` - remove
-         * @enum {string}
-         */
-        ActionEnum: "suspend" | "restore" | "remove";
         AgendaItem: {
             type: components["schemas"]["TypeEnum"];
             id: number;
@@ -4105,7 +4202,10 @@ export interface components {
         };
         ComposeRequest: {
             to?: components["schemas"]["AudienceRequest"][];
+            cc?: components["schemas"]["AudienceRequest"][];
             reply_to?: number | null;
+            forward_of?: number | null;
+            draft?: number | null;
             subject: string;
             body: string;
             /** Format: binary */
@@ -4254,10 +4354,17 @@ export interface components {
             /** @description False: suspended by the platform owner. */
             is_active: boolean;
         };
+        /**
+         * @description * `suspend` - suspend
+         *     * `restore` - restore
+         *     * `remove` - remove
+         * @enum {string}
+         */
+        DirectorActionActionEnum: "suspend" | "restore" | "remove";
         DirectorActionRequest: {
             /** @description The Director's id, as listed in `directors`. */
             user_id: number;
-            action: components["schemas"]["ActionEnum"];
+            action: components["schemas"]["DirectorActionActionEnum"];
         };
         DirectorPasswordRequest: {
             /** @description The Director's id, as listed in `directors`. */
@@ -4316,6 +4423,39 @@ export interface components {
             title?: string;
             /** Format: binary */
             file: string;
+        };
+        Draft: {
+            readonly id: number;
+            mode?: components["schemas"]["ModeEnum"];
+            origin?: number | null;
+            to?: components["schemas"]["DraftAudience"][];
+            cc?: components["schemas"]["DraftAudience"][];
+            subject?: string;
+            body?: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        /** @description As the author picked it. Sending checks it again: a draft gives no right to write to anyone. */
+        DraftAudience: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+            /** @default  */
+            label: string;
+        };
+        /** @description As the author picked it. Sending checks it again: a draft gives no right to write to anyone. */
+        DraftAudienceRequest: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+            /** @default  */
+            label: string;
+        };
+        DraftRequest: {
+            mode?: components["schemas"]["ModeEnum"];
+            origin?: number | null;
+            to?: components["schemas"]["DraftAudienceRequest"][];
+            cc?: components["schemas"]["DraftAudienceRequest"][];
+            subject?: string;
+            body?: string;
         };
         EnrollExistingRequest: {
             student: number;
@@ -4490,6 +4630,18 @@ export interface components {
         FeedbackRequest: {
             feedback: string;
         };
+        FolderCounts: {
+            unread: number;
+            drafts: number;
+        };
+        /**
+         * @description * `inbox` - inbox
+         *     * `sent` - sent
+         *     * `archive` - archive
+         *     * `deleted` - deleted
+         * @enum {string}
+         */
+        FolderEnum: "inbox" | "sent" | "archive" | "deleted";
         FollowUpRequest: {
             /** @description What was done: call to the family, meeting... */
             note: string;
@@ -5002,6 +5154,23 @@ export interface components {
             login: string;
             password: string;
         };
+        /**
+         * @description * `read` - read
+         *     * `unread` - unread
+         *     * `flag` - flag
+         *     * `unflag` - unflag
+         *     * `archive` - archive
+         *     * `inbox` - inbox
+         *     * `delete` - delete
+         *     * `restore` - restore
+         *     * `purge` - purge
+         * @enum {string}
+         */
+        MailActionActionEnum: "read" | "unread" | "flag" | "unflag" | "archive" | "inbox" | "delete" | "restore" | "purge";
+        MailActionRequest: {
+            ids: number[];
+            action: components["schemas"]["MailActionActionEnum"];
+        };
         ManualInvoiceLineRequest: {
             category: number;
             description: string;
@@ -5087,15 +5256,18 @@ export interface components {
             readonly excerpt: string;
             readonly sender: components["schemas"]["Person"];
             readonly audiences: components["schemas"]["Audience"][];
+            readonly cc: components["schemas"]["Audience"][];
             readonly is_mine: boolean;
+            readonly folder: components["schemas"]["FolderEnum"];
             readonly read: boolean;
+            readonly flagged: boolean;
             readonly recipients_count: number | null;
             readonly read_count: number | null;
             attachment_name?: string;
             /** Format: date-time */
             readonly created_at: string;
         };
-        /** @description The whole conversation, oldest first. */
+        /** @description The message, and the conversation it belongs to, oldest first. */
         MessageDetail: {
             id: number;
             subject: string;
@@ -5107,6 +5279,13 @@ export interface components {
          * @enum {string}
          */
         MissingPolicyEnum: "exclude" | "zero";
+        /**
+         * @description * `new` - New
+         *     * `reply` - Reply
+         *     * `forward` - Forward
+         * @enum {string}
+         */
+        ModeEnum: "new" | "reply" | "forward";
         MonthStudent: {
             present: number;
             absent: number;
@@ -5349,6 +5528,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["ClassGroup"][];
+        };
+        PaginatedDraftList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Draft"][];
         };
         PaginatedEnrollmentList: {
             /** @example 123 */
@@ -5729,6 +5923,14 @@ export interface components {
             name?: string;
             description?: string;
             head?: number | null;
+        };
+        PatchedDraftRequest: {
+            mode?: components["schemas"]["ModeEnum"];
+            origin?: number | null;
+            to?: components["schemas"]["DraftAudienceRequest"][];
+            cc?: components["schemas"]["DraftAudienceRequest"][];
+            subject?: string;
+            body?: string;
         };
         PatchedEnrollmentRequest: {
             /** Format: date */
@@ -6286,6 +6488,10 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             can_delete: boolean;
+        };
+        ReplyAll: {
+            to: components["schemas"]["Audience"][];
+            cc: components["schemas"]["Audience"][];
         };
         ReplyInputRequest: {
             body: string;
@@ -6915,8 +7121,11 @@ export interface components {
             readonly excerpt: string;
             readonly sender: components["schemas"]["Person"];
             readonly audiences: components["schemas"]["Audience"][];
+            readonly cc: components["schemas"]["Audience"][];
             readonly is_mine: boolean;
+            readonly folder: components["schemas"]["FolderEnum"];
             readonly read: boolean;
+            readonly flagged: boolean;
             readonly recipients_count: number | null;
             readonly read_count: number | null;
             attachment_name?: string;
@@ -11078,15 +11287,13 @@ export interface operations {
     messages_list: {
         parameters: {
             query?: {
-                box?: "inbox" | "sent";
-                /** @description Quel champ utiliser pour classer les résultats. */
-                ordering?: string;
+                box?: "all" | "archive" | "deleted" | "flagged" | "inbox" | "sent";
                 /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
                 /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description Un terme de recherche. */
                 search?: string;
+                show?: "files" | "flagged" | "unread";
             };
             header?: never;
             path?: never;
@@ -11193,6 +11400,52 @@ export interface operations {
             };
         };
     };
+    messages_reply_all_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) message. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReplyAll"];
+                };
+            };
+        };
+    };
+    messages_actions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MailActionRequest"];
+                "multipart/form-data": components["schemas"]["MailActionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MailActionRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     messages_audiences_list: {
         parameters: {
             query?: never;
@@ -11208,6 +11461,141 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AudienceOption"][];
+                };
+            };
+        };
+    };
+    messages_drafts_list: {
+        parameters: {
+            query?: {
+                /** @description Un numéro de page de l'ensemble des résultats. */
+                page?: number;
+                /** @description Nombre de résultats à retourner par page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDraftList"];
+                };
+            };
+        };
+    };
+    messages_drafts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DraftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DraftRequest"];
+                "multipart/form-data": components["schemas"]["DraftRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Draft"];
+                };
+            };
+        };
+    };
+    messages_drafts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) message draft. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messages_drafts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) message draft. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDraftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedDraftRequest"];
+                "multipart/form-data": components["schemas"]["PatchedDraftRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Draft"];
+                };
+            };
+        };
+    };
+    messages_empty_deleted_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messages_folders_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolderCounts"];
                 };
             };
         };

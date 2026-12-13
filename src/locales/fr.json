@@ -1884,7 +1884,8 @@
       "waiting_other": "{{count}} questions en attente",
       "noQuestion": "Aucune question en attente",
       "hours": "{{value}} h par semaine",
-      "shortcuts": "Aller dans {{name}}"
+      "shortcuts": "Aller dans {{name}}",
+      "write": "Écrire"
     },
     "home": {
       "spaces": "Mes espaces",
@@ -1914,7 +1915,6 @@
       "noneStaff": "Un cours apparaît ici quand une matière est ajoutée à une classe et confiée à un enseignant."
     },
     "coursePage": {
-      "exams": "Contrôles et notes",
       "myMark": "Ma note",
       "coefficient": "Coefficient",
       "nextHomework": "Prochain devoir",
@@ -2051,18 +2051,14 @@
       "none": "Vous n'êtes inscrit dans aucune classe cette année",
       "notYet": "Rien de publié pour l'instant",
       "subject": "Matière"
-    }
+    },
+    "exams": "Examens",
+    "grades": "Notes"
   },
   "messages": {
     "title": "Messagerie",
-    "hint": "Le courrier entre les personnes de votre établissement. Personne d'extérieur ne peut y écrire ni le lire.",
     "new": "Nouveau message",
-    "newHint": "Choisissez un ou plusieurs groupes, ou cherchez des personnes par leur nom.",
-    "inbox": "Reçus",
-    "sentBox": "Envoyés",
-    "search": "Rechercher un message",
-    "none": "Aucun message pour l'instant",
-    "noneSent": "Vous n'avez encore rien envoyé",
+    "search": "Rechercher dans la messagerie",
     "choose": "Choisissez un message pour le lire",
     "unread": "Non lu",
     "unreadCount_one": "{{count}} message non lu",
@@ -2074,16 +2070,11 @@
     "send": "Envoyer",
     "sending": "Envoi…",
     "sent": "Message envoyé",
-    "replyTo": "Répondre à {{name}}",
     "opened_one": "lu par {{read}} personne sur {{count}}",
     "opened_other": "lu par {{read}} personnes sur {{count}}",
-    "searchPeople": "Chercher un nom",
+    "searchPeople": "Tapez un nom ou un groupe",
     "nobody": "Aucune personne à qui vous pouvez écrire ne porte ce nom.",
-    "addClass": "Ajouter une classe",
     "removeRecipient": "Retirer {{name}}",
-    "delete": "Supprimer la conversation",
-    "deleteTitle": "Supprimer cette conversation ?",
-    "deleteHint": "Elle quitte seulement votre messagerie : les autres gardent leur copie.",
     "groups": {
       "everyone": "Tout le monde",
       "students": "Tous les élèves",
@@ -2093,7 +2084,91 @@
       "my_teachers": "Mes enseignants",
       "office": "Administration",
       "their_teachers": "Ses enseignants"
-    }
+    },
+    "folders": "Dossiers",
+    "boxes": {
+      "inbox": "Réception",
+      "flagged": "Suivis",
+      "drafts": "Brouillons",
+      "sent": "Envoyés",
+      "archive": "Archives",
+      "deleted": "Supprimés"
+    },
+    "scope": {
+      "label": "Où chercher",
+      "box": "Ce dossier",
+      "all": "Tous les dossiers"
+    },
+    "show": {
+      "label": "Filtrer",
+      "all": "Tous",
+      "unread": "Non lus",
+      "flagged": "Suivis",
+      "files": "Avec fichier"
+    },
+    "empty": {
+      "inbox": "Votre boîte de réception est vide",
+      "flagged": "Marquez un message pour le retrouver ici",
+      "drafts": "Aucun message en cours",
+      "sent": "Vous n'avez encore rien envoyé",
+      "archive": "Rien dans les archives",
+      "deleted": "Rien ici",
+      "search": "Aucun message ne correspond"
+    },
+    "periods": {
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "week": "7 derniers jours",
+      "month": "30 derniers jours",
+      "older": "Plus anciens"
+    },
+    "select": "Sélectionner « {{subject}} »",
+    "selectAll": "Tout sélectionner",
+    "selected_one": "{{count}} sélectionné",
+    "selected_other": "{{count}} sélectionnés",
+    "from": "De",
+    "cc": "Cc",
+    "me": "Moi",
+    "attachment": "Pièce jointe",
+    "reply": "Répondre",
+    "replyAll": "Répondre à tous",
+    "forward": "Transférer",
+    "prefix": {
+      "reply": "Re :",
+      "forward": "Tr :"
+    },
+    "forwarded": "---------- Message transféré ----------",
+    "flag": "Suivre",
+    "unflag": "Ne plus suivre",
+    "markRead": "Marquer comme lu",
+    "markUnread": "Marquer comme non lu",
+    "archive": "Archiver",
+    "toInbox": "Remettre en réception",
+    "restore": "Restaurer",
+    "purge": "Supprimer définitivement",
+    "emptyFolder": "Vider le dossier",
+    "deleteOne": "Supprimer « {{subject}} »",
+    "moved_one": "Message déplacé dans Supprimés",
+    "moved_other": "{{count}} messages déplacés dans Supprimés",
+    "archived_one": "Message archivé",
+    "archived_other": "{{count}} messages archivés",
+    "undo": "Annuler",
+    "purgeTitle_one": "Supprimer définitivement ce message ?",
+    "purgeTitle_other": "Supprimer définitivement {{count}} messages ?",
+    "emptyTitle": "Vider le dossier Supprimés ?",
+    "purgeHint": "Cette action est définitive. Les autres gardent leur copie.",
+    "draft": "[Brouillon]",
+    "noSubject": "(sans objet)",
+    "draftSaved": "Brouillon enregistré",
+    "discard": "Abandonner",
+    "discardTitle": "Abandonner ce message ?",
+    "discardHint": "Ce que vous avez écrit est supprimé, y compris des brouillons.",
+    "chooseSomeone": "Choisissez à qui écrire.",
+    "people_one": "{{count}} personne",
+    "people_other": "{{count}} personnes",
+    "thread_one": "{{count}} autre message dans cette conversation",
+    "thread_other": "{{count}} autres messages dans cette conversation",
+    "gone": "Ce message n'existe plus"
   },
   "studentLogin": {
     "title": "Accès de l'élève",
