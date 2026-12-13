@@ -29,9 +29,11 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCurrentYear, useSchoolId } from "@/features/academics/api";
+import { StudentHome } from "@/features/learning/StudentHome";
+import { TeachingPanel } from "@/features/learning/TeachingPanel";
 import { api, type Query } from "@/lib/api/client";
 import type { DashboardSummary } from "@/lib/api/types";
-import { useAuth } from "@/lib/auth/context";
+import { useAuth, useIsStudent } from "@/lib/auth/context";
 import { useFormatDate } from "@/lib/dates";
 import { localeFor } from "@/lib/format";
 import { toNumberOrNull, useUrlState } from "@/lib/useUrlState";
@@ -108,7 +110,12 @@ function AlertRow({
   );
 }
 
+/** Students land in their own space, everyone else on the school's figures. */
 export function DashboardPage() {
+  return useIsStudent() ? <StudentHome /> : <StaffDashboard />;
+}
+
+function StaffDashboard() {
   const { t, i18n } = useTranslation();
   const { user, membership, can } = useAuth();
   const schoolId = useSchoolId();
@@ -241,6 +248,8 @@ export function DashboardPage() {
       />
 
       <QuickActions />
+
+      <TeachingPanel />
 
       {noYear && (
         <Card className="mb-4 border-dashed">

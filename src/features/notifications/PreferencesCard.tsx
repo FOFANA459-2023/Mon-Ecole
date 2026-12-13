@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { api } from "@/lib/api/client";
 import type { NotificationPreference } from "@/lib/api/types";
+import { useIsStudent } from "@/lib/auth/context";
 import { errorMessage } from "@/lib/forms";
 
 import { NOTIFICATIONS_KEY, usePreferences } from "./api";
@@ -17,6 +18,8 @@ export function PreferencesCard() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const preferences = usePreferences();
+
+  const student = useIsStudent(); // students have no email address here
 
   const change = async (row: NotificationPreference, field: "in_app" | "email", value: boolean) => {
     try {
@@ -46,7 +49,7 @@ export function PreferencesCard() {
               <TableRow>
                 <TableHead className="pl-6">{t("notifications.preferences.kind")}</TableHead>
                 <TableHead className="w-24 text-center">{t("notifications.preferences.inApp")}</TableHead>
-                <TableHead className="w-24 pr-6 text-center">{t("notifications.preferences.email")}</TableHead>
+                {!student && <TableHead className="w-24 pr-6 text-center">{t("notifications.preferences.email")}</TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -62,13 +65,15 @@ export function PreferencesCard() {
                         onCheckedChange={(value) => void change(row, "in_app", value)}
                       />
                     </TableCell>
-                    <TableCell className="pr-6 text-center">
-                      <Switch
-                        checked={row.email}
-                        aria-label={t("notifications.preferences.emailOf", { kind: label })}
-                        onCheckedChange={(value) => void change(row, "email", value)}
-                      />
-                    </TableCell>
+                    {!student && (
+                      <TableCell className="pr-6 text-center">
+                        <Switch
+                          checked={row.email}
+                          aria-label={t("notifications.preferences.emailOf", { kind: label })}
+                          onCheckedChange={(value) => void change(row, "email", value)}
+                        />
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })}

@@ -16,11 +16,7 @@ import { useAuth } from "@/lib/auth/context";
 import { errorMessage } from "@/lib/forms";
 
 import { AuthLayout } from "./AuthLayout";
-
-/** Only follow same-app paths after sign-in (no open redirects). */
-function safeNext(value: string | null): string {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
-}
+import { safeNext } from "./next";
 
 export function LoginPage() {
   const { t } = useTranslation();

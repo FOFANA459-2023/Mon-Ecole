@@ -5,7 +5,8 @@ import { Navigate, Outlet, useLocation } from "react-router";
 
 import { BrandMark, FullPageSpinner } from "@/components/common";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/lib/auth/context";
+import { safeNext } from "@/features/auth/next";
+import { useAuth, useIsStudent } from "@/lib/auth/context";
 
 /** Signed-in area: sends visitors to /login and enforces a pending password change. */
 export function RequireAuth() {
@@ -40,8 +41,9 @@ export function RequirePlatformOwner() {
 /** Pages like /login that make no sense once signed in. */
 export function PublicOnly({ children }: { children: ReactNode }) {
   const { status } = useAuth();
+  const { search } = useLocation();
   if (status === "loading") return <FullPageSpinner />;
-  if (status === "authenticated") return <Navigate to="/" replace />;
+  if (status === "authenticated") return <Navigate to={safeNext(new URLSearchParams(search).get("next"))} replace />;
   return <>{children}</>;
 }
 
@@ -50,6 +52,11 @@ export function RequirePermission({ anyOf }: { anyOf: string[] }) {
   const { canAny } = useAuth();
   if (anyOf.length > 0 && !canAny(anyOf)) return <Navigate to="/" replace />;
   return <Outlet />;
+}
+
+/** Pages about oneself as a student (my results). */
+export function RequireStudent() {
+  return useIsStudent() ? <Outlet /> : <Navigate to="/" replace />;
 }
 
 function NoSchoolAccess() {

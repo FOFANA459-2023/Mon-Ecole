@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, IdCard, MoreHorizontal, Pencil, Plus, RefreshCcw, Trash2 } from "lucide-react";
+import { ArrowLeft, IdCard, KeyRound, MoreHorizontal, Pencil, Plus, RefreshCcw, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -28,6 +28,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useClass, useClassSubjects, useSubjects } from "@/features/academics/api";
 import { useStudents } from "@/features/people/api";
+import { ClassLoginsDialog } from "@/features/students/ClassLoginsDialog";
 import { api } from "@/lib/api/client";
 import type { ClassGroup, ClassSubject } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
@@ -176,6 +177,7 @@ export function ClassDetailPage() {
   const [subjectDialog, setSubjectDialog] = useState<{ item?: ClassSubject } | null>(null);
   const [removing, setRemoving] = useState<ClassSubject | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [givingLogins, setGivingLogins] = useState(false);
   const manage = can("classes.manage");
 
   if (classQuery.isPending) return <Spinner className="mx-auto my-10 size-6" />;
@@ -203,6 +205,11 @@ export function ClassDetailPage() {
           {can("students.view") && (
             <Button variant="outline" onClick={() => void printCards()} disabled={c.enrolled_count === 0}>
               <IdCard /> {t("classes.printCards")}
+            </Button>
+          )}
+          {can("students.access") && (
+            <Button variant="outline" onClick={() => setGivingLogins(true)} disabled={c.enrolled_count === 0}>
+              <KeyRound /> {t("studentLogin.classButton")}
             </Button>
           )}
           {can("enrollments.create") && (
@@ -397,6 +404,7 @@ export function ClassDetailPage() {
           }
         }}
       />
+      {givingLogins && <ClassLoginsDialog classId={c.id} className={c.name} onClose={() => setGivingLogins(false)} />}
       <ConfirmDialog
         open={deleting}
         onOpenChange={setDeleting}

@@ -27,3 +27,8 @@ export function useAuth(): AuthContextValue {
   if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
   return ctx;
 }
+
+/** Students get their own space: their courses, not the school's management screens. */
+export function useIsStudent(): boolean {
+  return useAuth().membership?.roles.some((role) => role.key === "student") ?? false;
+}

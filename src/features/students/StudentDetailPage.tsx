@@ -57,6 +57,7 @@ import { openPdf } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 
 import { GuardianFields } from "./GuardianFields";
+import { StudentLoginCard } from "./StudentLoginCard";
 import { emptyGuardian, guardianErrors, guardianPayload, type GuardianDraft } from "./guardianDraft";
 import { StudentFields } from "./StudentFields";
 import { emptyStudent, studentPayload, validateStudent, type StudentDraft } from "./studentDraft";
@@ -443,7 +444,7 @@ export function StudentDetailPage() {
             : (params.get("tab") ?? "profile")
         }
       >
-        <TabsList className="max-w-full justify-start overflow-x-auto">
+        <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden">
           <TabsTrigger value="profile">{t("students.profile")}</TabsTrigger>
           <TabsTrigger value="guardians">{t("students.guardians")}</TabsTrigger>
           <TabsTrigger value="schooling">{t("students.schooling")}</TabsTrigger>
@@ -472,6 +473,7 @@ export function StudentDetailPage() {
               />
             </CardContent>
           </Card>
+          {can("students.access") && <StudentLoginCard student={s} />}
         </TabsContent>
 
         <TabsContent value="guardians">

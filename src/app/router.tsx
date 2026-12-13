@@ -6,7 +6,7 @@ import { ComingSoonPage } from "@/features/modules/ComingSoonPage";
 import { NotFoundPage } from "@/features/modules/NotFoundPage";
 import { RouteErrorPage } from "@/features/modules/RouteErrorPage";
 
-import { PublicOnly, RequireAuth, RequirePermission, RequirePlatformOwner } from "./guards";
+import { PublicOnly, RequireAuth, RequirePermission, RequirePlatformOwner, RequireStudent } from "./guards";
 import { AppLayout } from "./layout/AppLayout";
 import { NAV_ITEMS, SETTINGS_TABS } from "./nav";
 
@@ -233,6 +233,40 @@ const phase4Routes: RouteObject[] = [
   ]),
 ];
 
+const learningRoutes: RouteObject[] = [
+  gated(access("courses"), [
+    { path: "courses", lazy: () => import("@/features/learning/CoursesPage").then((m) => ({ Component: m.CoursesPage })) },
+    {
+      path: "courses/:courseId",
+      lazy: () => import("@/features/learning/CoursePage").then((m) => ({ Component: m.CoursePage })),
+    },
+    {
+      path: "courses/:courseId/homework/:id",
+      lazy: () => import("@/features/learning/HomeworkDetailPage").then((m) => ({ Component: m.HomeworkDetailPage })),
+    },
+    { path: "homework", lazy: () => import("@/features/learning/HomeworkPage").then((m) => ({ Component: m.HomeworkPage })) },
+    { path: "forum", lazy: () => import("@/features/learning/ForumPage").then((m) => ({ Component: m.ForumPage })) },
+    { path: "forum/:id", lazy: () => import("@/features/learning/TopicPage").then((m) => ({ Component: m.TopicPage })) },
+    { path: "calendar", lazy: () => import("@/features/learning/AgendaPage").then((m) => ({ Component: m.AgendaPage })) },
+    {
+      element: <RequireStudent />,
+      children: [
+        {
+          path: "my-results",
+          lazy: () => import("@/features/learning/MyResultsPage").then((m) => ({ Component: m.MyResultsPage })),
+        },
+      ],
+    },
+  ]),
+  gated(access("messages"), [
+    { path: "messages", lazy: () => import("@/features/messages/MessagesPage").then((m) => ({ Component: m.MessagesPage })) },
+    {
+      path: "messages/:id",
+      lazy: () => import("@/features/messages/MessagesPage").then((m) => ({ Component: m.MessagesPage })),
+    },
+  ]),
+];
+
 const pages: RouteObject[] = [
   {
     path: "/login",
@@ -262,6 +296,7 @@ const pages: RouteObject[] = [
           ...phase3Routes,
           ...phase4Routes,
           ...phase5Routes,
+          ...learningRoutes,
           {
             element: <RequirePlatformOwner />,
             children: [

@@ -73,9 +73,10 @@ describe("AnnouncementsPage", () => {
     await userEvent.type(within(dialog).getByLabelText("Title"), "Conseil pédagogique");
     await userEvent.type(within(dialog).getByLabelText("Message"), "Jeudi à 15 h.");
     await userEvent.click(await within(dialog).findByRole("checkbox", { name: "Teacher" }));
+    await userEvent.click(within(dialog).getByRole("switch", { name: "Also show it to students" }));
     await userEvent.click(within(dialog).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(body).not.toBeNull());
-    expect(body).toMatchObject({ title: "Conseil pédagogique", body: "Jeudi à 15 h.", roles: [4], expires_on: null });
+    expect(body).toMatchObject({ title: "Conseil pédagogique", body: "Jeudi à 15 h.", roles: [4], for_students: true, expires_on: null });
   });
 });
 

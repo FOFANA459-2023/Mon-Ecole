@@ -81,6 +81,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agenda/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The signed-in person's calendar: school events, homework, tests and exams. */
+        get: operations["agenda_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/announcements/": {
         parameters: {
             query?: never;
@@ -770,6 +787,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Courses: the subjects of a class. A student sees theirs, a teacher those they teach or lead. */
+        get: operations["courses_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Courses: the subjects of a class. A student sees theirs, a teacher those they teach or lead. */
+        get: operations["courses_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/dashboard/summary/": {
         parameters: {
             query?: never;
@@ -1247,6 +1298,94 @@ export interface paths {
         patch: operations["fee_schedules_partial_update"];
         trace?: never;
     };
+    "/api/v1/forum/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        get: operations["forum_list"];
+        put?: never;
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        post: operations["forum_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forum/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        get: operations["forum_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description A moderator, or the author as long as nobody has replied. */
+        delete: operations["forum_destroy"];
+        options?: never;
+        head?: never;
+        /** @description The author corrects their words; a moderator pins or closes. A topic never moves. */
+        patch: operations["forum_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/forum/{id}/answer/{link_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Mark the reply that answers the question: whoever asked decides, or the teacher. */
+        post: operations["forum_answer_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forum/{id}/replies/{link_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        delete: operations["forum_replies_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forum/{id}/reply/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        post: operations["forum_reply_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/grade-categories/": {
         parameters: {
             query?: never;
@@ -1557,6 +1696,95 @@ export interface paths {
         patch: operations["guardians_partial_update"];
         trace?: never;
     };
+    "/api/v1/homework/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        get: operations["homework_list"];
+        put?: never;
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        post: operations["homework_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homework/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        get: operations["homework_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        delete: operations["homework_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        patch: operations["homework_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/homework/{id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        get: operations["homework_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homework/{id}/submissions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Every student of the class with what they handed in (and whoever left but had). */
+        get: operations["homework_submissions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homework/{id}/submit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Hand in one's work, or tick it as done when it is handed in class. */
+        post: operations["homework_submit_create"];
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        delete: operations["homework_submit_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/{kind}/": {
         parameters: {
             query?: never;
@@ -1816,6 +2044,127 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["me_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/messages/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        get: operations["messages_list"];
+        put?: never;
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        post: operations["messages_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The conversation this message belongs to. Opening it marks it as read. */
+        get: operations["messages_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description Remove it from one's own mailbox. The other side keeps its copy. */
+        delete: operations["messages_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/{id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        get: operations["messages_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/audiences/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The groups one may write to. */
+        get: operations["messages_audiences_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/people/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Find someone to write to, by name, or by id (`ids=3,8`: a "write to the teacher" button). */
+        get: operations["messages_people_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/unread-count/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        get: operations["messages_unread_count_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/my-results/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The signed-in student's published results: averages term by term, and their mark in each course. */
+        get: operations["my_results_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/notifications/": {
@@ -2809,6 +3158,28 @@ export interface paths {
         patch: operations["students_guardians_partial_update"];
         trace?: never;
     };
+    "/api/v1/students/{id}/login/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create the student's sign-in, or give them a new temporary password (shown only in this answer). */
+        post: operations["students_login_create"];
+        /**
+         * @description CRUD for school-owned records: scoped to the current school, audited on every write.
+         *
+         *     Subclasses set `queryset`, `serializer_class`, `required_permissions` and `audit_module`.
+         */
+        delete: operations["students_login_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/students/{id}/photo/": {
         parameters: {
             query?: never;
@@ -2845,6 +3216,26 @@ export interface paths {
          *     Subclasses set `queryset`, `serializer_class`, `required_permissions` and `audit_module`.
          */
         post: operations["students_restore_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students/class-logins/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Sign-ins for the students of a class who have none, a few at a time (hashing passwords is slow on
+         *     purpose): call again while `remaining` is above zero.
+         */
+        post: operations["students_class_logins_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2927,6 +3318,40 @@ export interface paths {
          *     Subclasses set `queryset`, `serializer_class`, `required_permissions` and `audit_module`.
          */
         patch: operations["subjects_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One student's work: its file (for them and for whoever runs the course) and the teacher's comment. */
+        get: operations["submissions_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description One student's work: its file (for them and for whoever runs the course) and the teacher's comment. */
+        post: operations["submissions_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/terms/": {
@@ -3141,6 +3566,22 @@ export interface components {
          * @enum {string}
          */
         ActionEnum: "suspend" | "restore" | "remove";
+        AgendaItem: {
+            type: components["schemas"]["TypeEnum"];
+            id: number;
+            kind: string;
+            title: string;
+            /** Format: date */
+            date: string;
+            /** Format: date */
+            end_date: string;
+            /** Format: time */
+            time: string | null;
+            done: boolean;
+            course: number | null;
+            subject_name: string;
+            class_name: string;
+        };
         Announcement: {
             readonly id: number;
             title: string;
@@ -3148,6 +3589,8 @@ export interface components {
             priority?: components["schemas"]["PriorityEnum"];
             roles?: number[];
             readonly role_names: string[];
+            /** @description Students read it too. */
+            for_students?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -3165,6 +3608,8 @@ export interface components {
             body: string;
             priority?: components["schemas"]["PriorityEnum"];
             roles?: number[];
+            /** @description Students read it too. */
+            for_students?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -3225,6 +3670,33 @@ export interface components {
          * @enum {string}
          */
         AttendanceStatusEnum: "present" | "absent" | "late" | "excused";
+        Audience: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+            readonly label: string;
+        };
+        /**
+         * @description * `everyone` - everyone
+         *     * `students` - students
+         *     * `teachers` - teachers
+         *     * `staff` - staff
+         *     * `class` - class
+         *     * `my_teachers` - my_teachers
+         *     * `office` - office
+         *     * `user` - user
+         * @enum {string}
+         */
+        AudienceKindEnum: "everyone" | "students" | "teachers" | "staff" | "class" | "my_teachers" | "office" | "user";
+        AudienceOption: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+            readonly label: string;
+            count: number;
+        };
+        AudienceRequest: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+        };
         AuditLog: {
             readonly id: number;
             readonly action: string;
@@ -3495,6 +3967,14 @@ export interface components {
             capacity?: number | null;
             status?: components["schemas"]["ArchiveStatusEnum"];
         };
+        ClassLoginsRequest: {
+            class_group: number;
+        };
+        ClassLoginsResult: {
+            logins: components["schemas"]["NewLogin"][];
+            /** @description Students of the class still without a sign-in. */
+            remaining: number;
+        };
         ClassMonth: {
             class_group: number;
             class_name: string;
@@ -3542,10 +4022,100 @@ export interface components {
             enrollment: number;
             comment: string;
         };
+        ComposeRequest: {
+            to?: components["schemas"]["AudienceRequest"][];
+            reply_to?: number | null;
+            subject: string;
+            body: string;
+            /** Format: binary */
+            file?: string | null;
+        };
         CopySetupRequest: {
             source: number;
             /** @default false */
             with_assessments: boolean;
+        };
+        Course: {
+            id: number;
+            subject_name: string;
+            subject_code: string;
+            class_group: number;
+            class_name: string;
+            level_name: string;
+            /** Format: decimal */
+            coefficient: string;
+            /** Format: decimal */
+            weekly_hours: string | null;
+            teacher_name: string;
+            /** @description To write to them; null = no account. */
+            teacher_user: number | null;
+            students: number;
+            homework_this_week: number;
+            next_homework: components["schemas"]["NextHomework"] | null;
+            next_exam: components["schemas"]["NextExam"] | null;
+            /** @description Open forum questions nobody has replied to. */
+            unanswered: number;
+            /** Format: decimal */
+            mark: string | null;
+            mark_term: string;
+            /** Format: decimal */
+            mark_out_of: string | null;
+            marks: components["schemas"]["TermMark"][];
+            can_manage: boolean;
+        };
+        CourseAssessment: {
+            id: number;
+            name: string;
+            category: string;
+            /** Format: date */
+            date: string | null;
+            /** Format: decimal */
+            max_score: string;
+            term: number;
+            term_name: string;
+            published: boolean;
+            gradebook: number | null;
+            /** Format: decimal */
+            score: string | null;
+            excused: boolean;
+            comment: string;
+        };
+        CourseDetail: {
+            id: number;
+            subject_name: string;
+            subject_code: string;
+            class_group: number;
+            class_name: string;
+            level_name: string;
+            /** Format: decimal */
+            coefficient: string;
+            /** Format: decimal */
+            weekly_hours: string | null;
+            teacher_name: string;
+            /** @description To write to them; null = no account. */
+            teacher_user: number | null;
+            students: number;
+            homework_this_week: number;
+            next_homework: components["schemas"]["NextHomework"] | null;
+            next_exam: components["schemas"]["NextExam"] | null;
+            /** @description Open forum questions nobody has replied to. */
+            unanswered: number;
+            /** Format: decimal */
+            mark: string | null;
+            mark_term: string;
+            /** Format: decimal */
+            mark_out_of: string | null;
+            marks: components["schemas"]["TermMark"][];
+            can_manage: boolean;
+            assessments: components["schemas"]["CourseAssessment"][];
+        };
+        CourseMarks: {
+            id: number;
+            subject_name: string;
+            teacher_name: string;
+            /** Format: decimal */
+            coefficient: string;
+            marks: components["schemas"]["TermMark"][];
         };
         /**
          * @description * `preschool` - Preschool
@@ -3836,6 +4406,9 @@ export interface components {
             amount: string;
             installments?: components["schemas"]["InstallmentRequest"][];
         };
+        FeedbackRequest: {
+            feedback: string;
+        };
         FollowUpRequest: {
             /** @description What was done: call to the family, meeting... */
             note: string;
@@ -4068,6 +4641,55 @@ export interface components {
             id: number;
             name: string;
         };
+        Homework: {
+            readonly id: number;
+            class_subject: number;
+            readonly subject_name: string;
+            readonly class_name: string;
+            readonly teacher_name: string;
+            title: string;
+            instructions?: string;
+            /** Format: date-time */
+            due_at: string;
+            /** @description Handed in here. Otherwise students hand it in class and only tick it as done. */
+            online?: boolean;
+            readonly attachment_name: string;
+            readonly can_manage: boolean;
+            /**
+             * @description For the signed-in student.
+             *
+             *     * `todo` - todo
+             *     * `late` - late
+             *     * `done` - done
+             */
+            readonly status: (components["schemas"]["HomeworkStatusEnum"] | components["schemas"]["NullEnum"]) | null;
+            readonly submission: components["schemas"]["MySubmission"] | null;
+            readonly handed_in: number | null;
+            readonly reviewed: number | null;
+            readonly expected: number | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        HomeworkRequest: {
+            class_subject: number;
+            title: string;
+            instructions?: string;
+            /** Format: date-time */
+            due_at: string;
+            /** @description Handed in here. Otherwise students hand it in class and only tick it as done. */
+            online?: boolean;
+            /** Format: binary */
+            file?: string | null;
+            /** @default false */
+            remove_file: boolean;
+        };
+        /**
+         * @description * `todo` - todo
+         *     * `late` - late
+         *     * `done` - done
+         * @enum {string}
+         */
+        HomeworkStatusEnum: "todo" | "late" | "done";
         ImportUploadRequest: {
             /** Format: binary */
             file: string;
@@ -4268,8 +4890,8 @@ export interface components {
          */
         KindEnum: "new" | "re_enrolment" | "transfer_in";
         /**
-         * @description * `fr` - French
-         *     * `en` - English
+         * @description * `fr` - Français
+         *     * `en` - Anglais
          * @enum {string}
          */
         LanguageEnum: "fr" | "en";
@@ -4346,19 +4968,27 @@ export interface components {
         };
         MemberUser: {
             readonly id: number;
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            /**
+             * Nom d’utilisateur
+             * @description Requis. 150 caractères maximum. Uniquement des lettres, nombres et les caractères « @ », « . », « + », « - » et « _ ».
+             */
             username: string;
             /**
-             * Email address
+             * Adresse électronique
              * Format: email
              */
             email: string;
+            /** Prénom */
             first_name?: string;
+            /** Nom */
             last_name?: string;
             readonly full_name: string;
             phone?: string;
             language?: components["schemas"]["LanguageEnum"];
-            /** Format: date-time */
+            /**
+             * Dernière connexion
+             * Format: date-time
+             */
             last_login?: string | null;
             readonly has_password: boolean;
             readonly account_status: components["schemas"]["AccountStatusEnum"];
@@ -4369,6 +4999,26 @@ export interface components {
             /** Format: decimal */
             min: string;
             label: string;
+        };
+        Message: {
+            readonly id: number;
+            subject: string;
+            readonly excerpt: string;
+            readonly sender: components["schemas"]["Person"];
+            readonly audiences: components["schemas"]["Audience"][];
+            readonly is_mine: boolean;
+            readonly read: boolean;
+            readonly recipients_count: number | null;
+            readonly read_count: number | null;
+            attachment_name?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /** @description The whole conversation, oldest first. */
+        MessageDetail: {
+            id: number;
+            subject: string;
+            messages: components["schemas"]["ThreadMessage"][];
         };
         /**
          * @description * `exclude` - Leave missing marks out of the average
@@ -4386,6 +5036,21 @@ export interface components {
             student_name: string;
             days: components["schemas"]["DayStatus"][];
         };
+        MyResults: {
+            results: components["schemas"]["StudentResults"] | null;
+            courses: components["schemas"]["CourseMarks"][];
+        };
+        MySubmission: {
+            readonly id: number;
+            text?: string;
+            attachment_name?: string;
+            /** Format: date-time */
+            submitted_at?: string;
+            readonly late: boolean;
+            feedback?: string;
+            /** Format: date-time */
+            reviewed_at?: string | null;
+        };
         NewDirectorRequest: {
             first_name: string;
             last_name: string;
@@ -4393,6 +5058,13 @@ export interface components {
             email: string;
             /** @default  */
             phone: string;
+        };
+        /** @description Shown once: the temporary password is not stored anywhere readable. */
+        NewLogin: {
+            student: number;
+            full_name: string;
+            username: string;
+            temporary_password: string;
         };
         NewStudentRequest: {
             student_number?: string;
@@ -4407,6 +5079,18 @@ export interface components {
             email?: string;
             address?: string;
             notes?: string;
+        };
+        NextExam: {
+            id: number;
+            name: string;
+            /** Format: date */
+            date: string;
+        };
+        NextHomework: {
+            id: number;
+            title: string;
+            /** Format: date-time */
+            due_at: string;
         };
         Notification: {
             readonly id: number;
@@ -4429,9 +5113,11 @@ export interface components {
          *     * `absence_alert` - Students absent too often
          *     * `payments_overdue` - Payments overdue
          *     * `exam_soon` - Upcoming exams
+         *     * `homework` - Homework: new, handed in, commented
+         *     * `forum` - Forum: questions and answers
          * @enum {string}
          */
-        NotificationKindEnum: "announcement" | "announcement_important" | "grades_submitted" | "grades_sent_back" | "grades_published" | "absence_alert" | "payments_overdue" | "exam_soon";
+        NotificationKindEnum: "announcement" | "announcement_important" | "grades_submitted" | "grades_sent_back" | "grades_published" | "absence_alert" | "payments_overdue" | "exam_soon" | "homework" | "forum";
         /** @enum {unknown} */
         NullEnum: null;
         /**
@@ -4652,6 +5338,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Guardian"][];
         };
+        PaginatedHomeworkList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Homework"][];
+        };
         PaginatedInvoiceListList: {
             /** @example 123 */
             count: number;
@@ -4681,6 +5382,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Member"][];
+        };
+        PaginatedMessageList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Message"][];
         };
         PaginatedNotificationList: {
             /** @example 123 */
@@ -4817,6 +5533,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Subject"][];
         };
+        PaginatedTopicList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Topic"][];
+        };
         PatchedAcademicYearRequest: {
             /** @description e.g. 2026-2027 */
             name?: string;
@@ -4832,6 +5563,8 @@ export interface components {
             body?: string;
             priority?: components["schemas"]["PriorityEnum"];
             roles?: number[];
+            /** @description Students read it too. */
+            for_students?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -4969,6 +5702,19 @@ export interface components {
             address?: string;
             occupation?: string;
         };
+        PatchedHomeworkRequest: {
+            class_subject?: number;
+            title?: string;
+            instructions?: string;
+            /** Format: date-time */
+            due_at?: string;
+            /** @description Handed in here. Otherwise students hand it in class and only tick it as done. */
+            online?: boolean;
+            /** Format: binary */
+            file?: string | null;
+            /** @default false */
+            remove_file: boolean;
+        };
         PatchedLevelRequest: {
             name?: string;
             /**
@@ -4980,7 +5726,9 @@ export interface components {
             is_active?: boolean;
         };
         PatchedMeUpdateRequest: {
+            /** Prénom */
             first_name?: string;
+            /** Nom */
             last_name?: string;
             phone?: string;
             language?: components["schemas"]["LanguageEnum"];
@@ -5075,6 +5823,14 @@ export interface components {
             start_date?: string;
             /** Format: date */
             end_date?: string;
+        };
+        PatchedTopicRequest: {
+            class_subject?: number | null;
+            title?: string;
+            body?: string;
+            pinned?: boolean;
+            /** @description No more replies. */
+            closed?: boolean;
         };
         /** @description A payment with how much of it paid invoices (the queryset is annotated by selectors.with_allocated). */
         Payment: {
@@ -5186,6 +5942,12 @@ export interface components {
          * @enum {string}
          */
         PaymentStatusEnum: "paid" | "partial" | "unpaid" | "overdue" | "cancelled";
+        Person: {
+            id: number | null;
+            name: string;
+            role: components["schemas"]["RoleEnum"];
+            detail: string;
+        };
         PhotoRequest: {
             /** Format: binary */
             file: string;
@@ -5414,6 +6176,18 @@ export interface components {
          * @enum {string}
          */
         RelationshipEnum: "father" | "mother" | "guardian" | "other";
+        Reply: {
+            id: number;
+            author: components["schemas"]["Person"];
+            body: string;
+            is_answer: boolean;
+            /** Format: date-time */
+            created_at: string;
+            can_delete: boolean;
+        };
+        ReplyInputRequest: {
+            body: string;
+        };
         /** @description Report cards for many classes at once: one class, a level or (neither) the whole school year. */
         ReportCardJobRequest: {
             academic_year: number;
@@ -5479,6 +6253,16 @@ export interface components {
             key?: string;
             name: string;
         };
+        /**
+         * @description * `student` - student
+         *     * `teacher` - teacher
+         *     * `staff` - staff
+         *     * `director` - director
+         *     * `platform` - platform
+         *     * `former` - former
+         * @enum {string}
+         */
+        RoleEnum: "student" | "teacher" | "staff" | "director" | "platform" | "former";
         RoleRequest: {
             name: string;
             description?: string;
@@ -5769,6 +6553,7 @@ export interface components {
             readonly created_at: string;
             readonly guardians: components["schemas"]["GuardianLink"][];
             readonly enrollments: components["schemas"]["EnrollmentBrief"][];
+            readonly login: components["schemas"]["StudentLogin"] | null;
         };
         StudentAccount: {
             student: number;
@@ -5856,6 +6641,14 @@ export interface components {
             readonly current_enrollment: components["schemas"]["EnrollmentBrief"] | null;
             readonly primary_guardian: components["schemas"]["PrimaryGuardian"] | null;
         };
+        /** @description The student's sign-in, as the school sees it. */
+        StudentLogin: {
+            username: string;
+            is_active: boolean;
+            /** Format: date-time */
+            last_login: string | null;
+            must_change_password: boolean;
+        };
         StudentRequest: {
             student_number?: string;
             first_name: string;
@@ -5908,6 +6701,18 @@ export interface components {
             default_coefficient?: string;
             is_active?: boolean;
         };
+        /** @description One student of the class, whether or not they handed something in. */
+        SubmissionRow: {
+            student: number;
+            student_name: string;
+            submission: components["schemas"]["MySubmission"] | null;
+        };
+        SubmitRequest: {
+            /** @default  */
+            text: string;
+            /** Format: binary */
+            file?: string | null;
+        };
         TeachingItemRequest: {
             class_group: number;
             subject: number;
@@ -5928,6 +6733,13 @@ export interface components {
             /** Format: date */
             end_date: string;
         };
+        TermMark: {
+            term: number;
+            term_name: string;
+            /** Format: decimal */
+            mark: string | null;
+            rank: number | null;
+        };
         TermRequest: {
             academic_year: number;
             name: string;
@@ -5938,13 +6750,87 @@ export interface components {
             /** Format: date */
             end_date: string;
         };
+        ThreadMessage: {
+            readonly id: number;
+            subject: string;
+            readonly excerpt: string;
+            readonly sender: components["schemas"]["Person"];
+            readonly audiences: components["schemas"]["Audience"][];
+            readonly is_mine: boolean;
+            readonly read: boolean;
+            readonly recipients_count: number | null;
+            readonly read_count: number | null;
+            attachment_name?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            body: string;
+        };
+        Topic: {
+            readonly id: number;
+            class_subject?: number | null;
+            readonly subject_name: string;
+            readonly class_name: string;
+            title: string;
+            body: string;
+            readonly author: components["schemas"]["Person"];
+            pinned?: boolean;
+            /** @description No more replies. */
+            closed?: boolean;
+            readonly replies_count: number;
+            readonly answered: boolean;
+            readonly can_moderate: boolean;
+            readonly is_mine: boolean;
+            /** Format: date-time */
+            readonly last_activity_at: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        TopicDetail: {
+            readonly id: number;
+            class_subject?: number | null;
+            readonly subject_name: string;
+            readonly class_name: string;
+            title: string;
+            body: string;
+            readonly author: components["schemas"]["Person"];
+            pinned?: boolean;
+            /** @description No more replies. */
+            closed?: boolean;
+            readonly replies_count: number;
+            readonly answered: boolean;
+            readonly can_moderate: boolean;
+            readonly is_mine: boolean;
+            /** Format: date-time */
+            readonly last_activity_at: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly replies: components["schemas"]["Reply"][];
+        };
+        TopicRequest: {
+            class_subject?: number | null;
+            title: string;
+            body: string;
+            pinned?: boolean;
+            /** @description No more replies. */
+            closed?: boolean;
+        };
         Totals: {
             present: number;
             absent: number;
             late: number;
             excused: number;
         };
+        /**
+         * @description * `event` - event
+         *     * `homework` - homework
+         *     * `assessment` - assessment
+         * @enum {string}
+         */
+        TypeEnum: "event" | "homework" | "assessment";
         UnreadCount: {
+            unread: number;
+        };
+        UnreadMessages: {
             unread: number;
         };
         VerifyEmailRequest: {
@@ -5969,9 +6855,9 @@ export interface operations {
     academic_years_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -6020,7 +6906,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this academic year. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) academic year. */
                 id: number;
             };
             cookie?: never;
@@ -6042,7 +6928,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this academic year. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) academic year. */
                 id: number;
             };
             cookie?: never;
@@ -6063,7 +6949,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this academic year. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) academic year. */
                 id: number;
             };
             cookie?: never;
@@ -6091,7 +6977,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this academic year. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) academic year. */
                 id: number;
             };
             cookie?: never;
@@ -6114,18 +7000,40 @@ export interface operations {
             };
         };
     };
+    agenda_list: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgendaItem"][];
+                };
+            };
+        };
+    };
     announcements_list: {
         parameters: {
             query?: {
                 /** @description Every announcement, scheduled and expired too (administration.manage). */
                 manage?: boolean;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -6174,7 +7082,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this announcement. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) announcement. */
                 id: number;
             };
             cookie?: never;
@@ -6196,7 +7104,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this announcement. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) announcement. */
                 id: number;
             };
             cookie?: never;
@@ -6217,7 +7125,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this announcement. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) announcement. */
                 id: number;
             };
             cookie?: never;
@@ -6244,9 +7152,9 @@ export interface operations {
         parameters: {
             query?: {
                 gradebook?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -6295,7 +7203,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this assessment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) assessment. */
                 id: number;
             };
             cookie?: never;
@@ -6317,7 +7225,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this assessment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) assessment. */
                 id: number;
             };
             cookie?: never;
@@ -6338,7 +7246,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this assessment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) assessment. */
                 id: number;
             };
             cookie?: never;
@@ -6391,13 +7299,13 @@ export interface operations {
         parameters: {
             query?: {
                 class_group?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 status?: "cleared" | "followed_up" | "open";
             };
@@ -6422,7 +7330,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this absence alert. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) absence alert. */
                 id: number;
             };
             cookie?: never;
@@ -6618,13 +7526,13 @@ export interface operations {
                 entity_id?: string;
                 entity_type?: string;
                 module?: string;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 user?: number;
             };
@@ -6649,7 +7557,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this audit log. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) audit log. */
                 id: number;
             };
             cookie?: never;
@@ -6815,9 +7723,9 @@ export interface operations {
                 kind?: "deadline" | "event" | "exam" | "holiday" | "meeting";
                 /** @description Whole-school events and this level's. */
                 level?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -6866,7 +7774,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this calendar event. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) calendar event. */
                 id: number;
             };
             cookie?: never;
@@ -6888,7 +7796,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this calendar event. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) calendar event. */
                 id: number;
             };
             cookie?: never;
@@ -6909,7 +7817,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this calendar event. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) calendar event. */
                 id: number;
             };
             cookie?: never;
@@ -6935,9 +7843,9 @@ export interface operations {
     cash_registers_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -6986,7 +7894,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this cash register. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) cash register. */
                 id: number;
             };
             cookie?: never;
@@ -7008,7 +7916,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this cash register. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) cash register. */
                 id: number;
             };
             cookie?: never;
@@ -7029,7 +7937,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this cash register. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) cash register. */
                 id: number;
             };
             cookie?: never;
@@ -7057,14 +7965,14 @@ export interface operations {
             query?: {
                 opened_at__date__gte?: string;
                 opened_at__date__lte?: string;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
                 register?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `open` - Open
@@ -7118,7 +8026,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this cash session. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) cash session. */
                 id: number;
             };
             cookie?: never;
@@ -7140,7 +8048,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this cash session. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) cash session. */
                 id: number;
             };
             cookie?: never;
@@ -7168,7 +8076,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this cash session. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) cash session. */
                 id: number;
             };
             cookie?: never;
@@ -7190,7 +8098,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this cash session. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) cash session. */
                 id: number;
             };
             cookie?: never;
@@ -7240,9 +8148,9 @@ export interface operations {
             query?: {
                 class_group?: number;
                 class_group__academic_year?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 subject?: number;
                 teacher?: number;
@@ -7293,7 +8201,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this class subject. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) class subject. */
                 id: number;
             };
             cookie?: never;
@@ -7315,7 +8223,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this class subject. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) class subject. */
                 id: number;
             };
             cookie?: never;
@@ -7336,7 +8244,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this class subject. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) class subject. */
                 id: number;
             };
             cookie?: never;
@@ -7365,13 +8273,13 @@ export interface operations {
                 academic_year?: number;
                 class_teacher?: number;
                 level?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `active` - Active
@@ -7425,7 +8333,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this class. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) class. */
                 id: number;
             };
             cookie?: never;
@@ -7447,7 +8355,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this class. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) class. */
                 id: number;
             };
             cookie?: never;
@@ -7468,7 +8376,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this class. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) class. */
                 id: number;
             };
             cookie?: never;
@@ -7496,7 +8404,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this class. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) class. */
                 id: number;
             };
             cookie?: never;
@@ -7509,6 +8417,54 @@ export interface operations {
                 };
                 content: {
                     "application/pdf": string;
+                };
+            };
+        };
+    };
+    courses_list: {
+        parameters: {
+            query?: {
+                /** @description Staff only (default: current). */
+                academic_year?: number;
+                /** @description Quel champ utiliser pour classer les résultats. */
+                ordering?: string;
+                /** @description Un terme de recherche. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Course"][];
+                };
+            };
+        };
+    };
+    courses_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) class subject. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
                 };
             };
         };
@@ -7550,9 +8506,9 @@ export interface operations {
     departments_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -7601,7 +8557,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this department. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) department. */
                 id: number;
             };
             cookie?: never;
@@ -7623,7 +8579,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this department. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) department. */
                 id: number;
             };
             cookie?: never;
@@ -7644,7 +8600,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this department. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) department. */
                 id: number;
             };
             cookie?: never;
@@ -7670,11 +8626,11 @@ export interface operations {
     documents_list: {
         parameters: {
             query: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
                 owner_id: number;
                 owner_type: "school" | "staff" | "student";
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -7721,7 +8677,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this document. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) document. */
                 id: number;
             };
             cookie?: never;
@@ -7743,7 +8699,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this document. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) document. */
                 id: number;
             };
             cookie?: never;
@@ -7764,7 +8720,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this document. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) document. */
                 id: number;
             };
             cookie?: never;
@@ -7795,13 +8751,13 @@ export interface operations {
                  *     * `transfer_in` - Transfer from another school
                  */
                 kind?: "new" | "re_enrolment" | "transfer_in";
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `active` - Active
@@ -7811,7 +8767,7 @@ export interface operations {
                  *     * `cancelled` - Cancelled
                  */
                 status?: "active" | "cancelled" | "class_changed" | "completed" | "withdrawn";
-                /** @description Multiple values may be separated by commas. */
+                /** @description Les valeurs multiples doivent être séparées par des virgules. */
                 status__in?: string[];
                 student?: number;
             };
@@ -7861,7 +8817,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this enrolment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) enrolment. */
                 id: number;
             };
             cookie?: never;
@@ -7883,7 +8839,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this enrolment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) enrolment. */
                 id: number;
             };
             cookie?: never;
@@ -7911,7 +8867,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this enrolment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) enrolment. */
                 id: number;
             };
             cookie?: never;
@@ -7939,7 +8895,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this enrolment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) enrolment. */
                 id: number;
             };
             cookie?: never;
@@ -7967,7 +8923,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this enrolment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) enrolment. */
                 id: number;
             };
             cookie?: never;
@@ -7989,7 +8945,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this enrolment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) enrolment. */
                 id: number;
             };
             cookie?: never;
@@ -8090,13 +9046,13 @@ export interface operations {
                  *     * `other` - Other
                  */
                 method?: "bank_transfer" | "card" | "cash" | "cheque" | "mobile_money" | "other";
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `recorded` - Recorded
@@ -8150,7 +9106,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this expense. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) expense. */
                 id: number;
             };
             cookie?: never;
@@ -8172,7 +9128,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this expense. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) expense. */
                 id: number;
             };
             cookie?: never;
@@ -8210,9 +9166,9 @@ export interface operations {
                  *     * `other` - Other
                  */
                 kind?: "canteen" | "exam" | "other" | "registration" | "supplies" | "transport" | "tuition" | "uniform";
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -8261,7 +9217,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this fee category. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) fee category. */
                 id: number;
             };
             cookie?: never;
@@ -8283,7 +9239,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this fee category. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) fee category. */
                 id: number;
             };
             cookie?: never;
@@ -8304,7 +9260,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this fee category. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) fee category. */
                 id: number;
             };
             cookie?: never;
@@ -8339,9 +9295,9 @@ export interface operations {
                 applies_to?: "all" | "new" | "returning";
                 category?: number;
                 level?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -8390,7 +9346,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this fee schedule. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) fee schedule. */
                 id: number;
             };
             cookie?: never;
@@ -8412,7 +9368,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this fee schedule. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) fee schedule. */
                 id: number;
             };
             cookie?: never;
@@ -8433,7 +9389,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this fee schedule. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) fee schedule. */
                 id: number;
             };
             cookie?: never;
@@ -8456,13 +9412,213 @@ export interface operations {
             };
         };
     };
+    forum_list: {
+        parameters: {
+            query?: {
+                course?: number;
+                /** @description Quel champ utiliser pour classer les résultats. */
+                ordering?: string;
+                /** @description Un numéro de page de l'ensemble des résultats. */
+                page?: number;
+                /** @description Nombre de résultats à retourner par page. */
+                page_size?: number;
+                scope?: "courses" | "school";
+                /** @description Un terme de recherche. */
+                search?: string;
+                show?: "mine" | "unanswered";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTopicList"];
+                };
+            };
+        };
+    };
+    forum_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TopicRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TopicRequest"];
+                "multipart/form-data": components["schemas"]["TopicRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
+    forum_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) forum topic. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
+    forum_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) forum topic. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    forum_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) forum topic. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTopicRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedTopicRequest"];
+                "multipart/form-data": components["schemas"]["PatchedTopicRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
+    forum_answer_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) forum topic. */
+                id: number;
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
+    forum_replies_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) forum topic. */
+                id: number;
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    forum_reply_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) forum topic. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReplyInputRequest"];
+                "multipart/form-data": components["schemas"]["ReplyInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
     grade_categories_list: {
         parameters: {
             query?: {
                 gradebook?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -8511,7 +9667,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this grade category. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) grade category. */
                 id: number;
             };
             cookie?: never;
@@ -8533,7 +9689,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this grade category. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) grade category. */
                 id: number;
             };
             cookie?: never;
@@ -8554,7 +9710,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this grade category. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) grade category. */
                 id: number;
             };
             cookie?: never;
@@ -8585,13 +9741,13 @@ export interface operations {
                 class_subject__teacher?: number;
                 /** @description Only the subjects I teach. */
                 mine?: boolean;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `open` - In progress
@@ -8622,7 +9778,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8644,7 +9800,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8672,7 +9828,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8700,7 +9856,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8728,7 +9884,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8750,7 +9906,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8778,7 +9934,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8806,7 +9962,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8828,7 +9984,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this gradebook. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) gradebook. */
                 id: number;
             };
             cookie?: never;
@@ -8848,9 +10004,9 @@ export interface operations {
     grading_scales_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -8899,7 +10055,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this grading scale. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) grading scale. */
                 id: number;
             };
             cookie?: never;
@@ -8921,7 +10077,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this grading scale. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) grading scale. */
                 id: number;
             };
             cookie?: never;
@@ -8942,7 +10098,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this grading scale. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) grading scale. */
                 id: number;
             };
             cookie?: never;
@@ -8968,13 +10124,13 @@ export interface operations {
     guardians_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -8998,7 +10154,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this guardian. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) guardian. */
                 id: number;
             };
             cookie?: never;
@@ -9020,7 +10176,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this guardian. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) guardian. */
                 id: number;
             };
             cookie?: never;
@@ -9040,6 +10196,231 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Guardian"];
                 };
+            };
+        };
+    };
+    homework_list: {
+        parameters: {
+            query?: {
+                /** @description Staff only (default: current). */
+                academic_year?: number;
+                course?: number;
+                due_from?: string;
+                due_to?: string;
+                /** @description Quel champ utiliser pour classer les résultats. */
+                ordering?: string;
+                /** @description Un numéro de page de l'ensemble des résultats. */
+                page?: number;
+                /** @description Nombre de résultats à retourner par page. */
+                page_size?: number;
+                /** @description Un terme de recherche. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedHomeworkList"];
+                };
+            };
+        };
+    };
+    homework_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeworkRequest"];
+                "multipart/form-data": components["schemas"]["HomeworkRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["HomeworkRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homework"];
+                };
+            };
+        };
+    };
+    homework_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homework"];
+                };
+            };
+        };
+    };
+    homework_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    homework_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedHomeworkRequest"];
+                "multipart/form-data": components["schemas"]["PatchedHomeworkRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedHomeworkRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homework"];
+                };
+            };
+        };
+    };
+    homework_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    homework_submissions_list: {
+        parameters: {
+            query?: {
+                /** @description Quel champ utiliser pour classer les résultats. */
+                ordering?: string;
+                /** @description Un terme de recherche. */
+                search?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionRow"][];
+                };
+            };
+        };
+    };
+    homework_submit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["SubmitRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homework"];
+                };
+            };
+        };
+    };
+    homework_submit_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -9108,14 +10489,14 @@ export interface operations {
                 class_group?: number;
                 issue_date__gte?: string;
                 issue_date__lte?: string;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
                 payment_status?: "cancelled" | "overdue" | "paid" | "partial" | "unpaid";
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `enrolment` - Enrolment fees
@@ -9175,7 +10556,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this invoice. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) invoice. */
                 id: number;
             };
             cookie?: never;
@@ -9197,7 +10578,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this invoice. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) invoice. */
                 id: number;
             };
             cookie?: never;
@@ -9225,7 +10606,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this invoice. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) invoice. */
                 id: number;
             };
             cookie?: never;
@@ -9270,9 +10651,9 @@ export interface operations {
     issued_report_cards_list: {
         parameters: {
             query: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 student: number;
             };
@@ -9297,7 +10678,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this report card. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) report card. */
                 id: number;
             };
             cookie?: never;
@@ -9319,7 +10700,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this job. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) job. */
                 id: number;
             };
             cookie?: never;
@@ -9341,7 +10722,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this job. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) job. */
                 id: number;
             };
             cookie?: never;
@@ -9370,9 +10751,9 @@ export interface operations {
                  */
                 cycle?: "lower_secondary" | "other" | "preschool" | "primary" | "upper_secondary";
                 is_active?: boolean;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -9421,7 +10802,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this level. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) level. */
                 id: number;
             };
             cookie?: never;
@@ -9443,7 +10824,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this level. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) level. */
                 id: number;
             };
             cookie?: never;
@@ -9464,7 +10845,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this level. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) level. */
                 id: number;
             };
             cookie?: never;
@@ -9535,16 +10916,212 @@ export interface operations {
             };
         };
     };
+    messages_list: {
+        parameters: {
+            query?: {
+                box?: "inbox" | "sent";
+                /** @description Quel champ utiliser pour classer les résultats. */
+                ordering?: string;
+                /** @description Un numéro de page de l'ensemble des résultats. */
+                page?: number;
+                /** @description Nombre de résultats à retourner par page. */
+                page_size?: number;
+                /** @description Un terme de recherche. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMessageList"];
+                };
+            };
+        };
+    };
+    messages_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComposeRequest"];
+                "multipart/form-data": components["schemas"]["ComposeRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDetail"];
+                };
+            };
+        };
+    };
+    messages_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) message. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDetail"];
+                };
+            };
+        };
+    };
+    messages_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) message. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messages_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) message. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    messages_audiences_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudienceOption"][];
+                };
+            };
+        };
+    };
+    messages_people_list: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"][];
+                };
+            };
+        };
+    };
+    messages_unread_count_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadMessages"];
+                };
+            };
+        };
+    };
+    my_results_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyResults"];
+                };
+            };
+        };
+    };
     notifications_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /** @description Unread only. */
                 unread?: boolean;
@@ -9570,7 +11147,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this notification. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) notification. */
                 id: number;
             };
             cookie?: never;
@@ -9590,13 +11167,13 @@ export interface operations {
     notifications_preferences_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -9618,13 +11195,13 @@ export interface operations {
     notifications_preferences_partial_update: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -9703,13 +11280,13 @@ export interface operations {
                  *     * `other` - Other
                  */
                 method?: "bank_transfer" | "card" | "cash" | "cheque" | "mobile_money" | "other";
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `posted` - Posted
@@ -9764,7 +11341,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this payment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) payment. */
                 id: number;
             };
             cookie?: never;
@@ -9786,7 +11363,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this payment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) payment. */
                 id: number;
             };
             cookie?: never;
@@ -9808,7 +11385,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this payment. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) payment. */
                 id: number;
             };
             cookie?: never;
@@ -9855,13 +11432,13 @@ export interface operations {
     platform_backups_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -9904,7 +11481,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this backup. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) backup. */
                 id: number;
             };
             cookie?: never;
@@ -9925,13 +11502,13 @@ export interface operations {
         parameters: {
             query?: {
                 country?: string;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `active` - Active
@@ -9986,7 +11563,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this school. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) school. */
                 id: number;
             };
             cookie?: never;
@@ -10008,7 +11585,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this school. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) school. */
                 id: number;
             };
             cookie?: never;
@@ -10036,7 +11613,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this school. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) school. */
                 id: number;
             };
             cookie?: never;
@@ -10064,7 +11641,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this school. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) school. */
                 id: number;
             };
             cookie?: never;
@@ -10092,7 +11669,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this school. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) school. */
                 id: number;
             };
             cookie?: never;
@@ -10119,7 +11696,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this school. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) school. */
                 id: number;
             };
             cookie?: never;
@@ -10140,7 +11717,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this school. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) school. */
                 id: number;
             };
             cookie?: never;
@@ -10177,13 +11754,13 @@ export interface operations {
                  *     * `other` - Other
                  */
                 method?: "bank_transfer" | "card" | "cash" | "cheque" | "mobile_money" | "other";
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `posted` - Posted
@@ -10238,7 +11815,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this refund. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) refund. */
                 id: number;
             };
             cookie?: never;
@@ -10260,7 +11837,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this refund. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) refund. */
                 id: number;
             };
             cookie?: never;
@@ -10522,9 +12099,9 @@ export interface operations {
     roles_list: {
         parameters: {
             query?: {
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -10573,7 +12150,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this role. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) role. */
                 id: number;
             };
             cookie?: never;
@@ -10595,7 +12172,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this role. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) role. */
                 id: number;
             };
             cookie?: never;
@@ -10616,7 +12193,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this role. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) role. */
                 id: number;
             };
             cookie?: never;
@@ -10711,13 +12288,13 @@ export interface operations {
             query?: {
                 department?: number;
                 has_access?: boolean;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `teacher` - Teacher
@@ -10777,7 +12354,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this staff member. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) staff member. */
                 id: number;
             };
             cookie?: never;
@@ -10799,7 +12376,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this staff member. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) staff member. */
                 id: number;
             };
             cookie?: never;
@@ -10827,7 +12404,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this staff member. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) staff member. */
                 id: number;
             };
             cookie?: never;
@@ -10849,7 +12426,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this staff member. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) staff member. */
                 id: number;
             };
             cookie?: never;
@@ -10877,7 +12454,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this staff member. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) staff member. */
                 id: number;
             };
             cookie?: never;
@@ -10903,7 +12480,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this staff member. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) staff member. */
                 id: number;
             };
             cookie?: never;
@@ -10925,7 +12502,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this staff member. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) staff member. */
                 id: number;
             };
             cookie?: never;
@@ -10953,7 +12530,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -10976,11 +12553,11 @@ export interface operations {
                 academic_year?: number;
                 category?: number;
                 is_active?: boolean;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
                 /**
                  * @description * `scholarship` - Scholarship
@@ -10990,7 +12567,7 @@ export interface operations {
                  *     * `other` - Other
                  */
                 reason?: "hardship" | "other" | "scholarship" | "sibling" | "staff_child";
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 student?: number;
             };
@@ -11040,7 +12617,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student discount. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student discount. */
                 id: number;
             };
             cookie?: never;
@@ -11062,7 +12639,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student discount. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student discount. */
                 id: number;
             };
             cookie?: never;
@@ -11083,7 +12660,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student discount. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student discount. */
                 id: number;
             };
             cookie?: never;
@@ -11140,13 +12717,13 @@ export interface operations {
                  */
                 gender?: "F" | "M";
                 level?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `active` - Active
@@ -11200,7 +12777,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11222,7 +12799,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11243,7 +12820,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11271,7 +12848,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11293,7 +12870,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11323,13 +12900,13 @@ export interface operations {
                  */
                 gender?: "F" | "M";
                 level?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
                 /**
                  * @description * `active` - Active
@@ -11339,7 +12916,7 @@ export interface operations {
             };
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11361,7 +12938,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11389,7 +12966,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
                 link_id: string;
             };
@@ -11411,7 +12988,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
                 link_id: string;
             };
@@ -11435,12 +13012,55 @@ export interface operations {
             };
         };
     };
+    students_login_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewLogin"];
+                };
+            };
+        };
+    };
+    students_login_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     students_photo_create: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11466,7 +13086,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this student. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) student. */
                 id: number;
             };
             cookie?: never;
@@ -11479,6 +13099,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Student"];
+                };
+            };
+        };
+    };
+    students_class_logins_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassLoginsRequest"];
+                "multipart/form-data": components["schemas"]["ClassLoginsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassLoginsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassLoginsResult"];
                 };
             };
         };
@@ -11509,13 +13154,13 @@ export interface operations {
             query?: {
                 is_active?: boolean;
                 level?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -11564,7 +13209,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this subject. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) subject. */
                 id: number;
             };
             cookie?: never;
@@ -11586,7 +13231,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this subject. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) subject. */
                 id: number;
             };
             cookie?: never;
@@ -11607,7 +13252,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this subject. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) subject. */
                 id: number;
             };
             cookie?: never;
@@ -11630,13 +13275,63 @@ export interface operations {
             };
         };
     };
+    submissions_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) submission. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    submissions_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Un(une) valeur entière unique identifiant ce(cette) submission. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FeedbackRequest"];
+                "multipart/form-data": components["schemas"]["FeedbackRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MySubmission"];
+                };
+            };
+        };
+    };
     terms_list: {
         parameters: {
             query?: {
                 academic_year?: number;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -11685,7 +13380,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this term. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) term. */
                 id: number;
             };
             cookie?: never;
@@ -11707,7 +13402,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this term. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) term. */
                 id: number;
             };
             cookie?: never;
@@ -11728,7 +13423,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this term. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) term. */
                 id: number;
             };
             cookie?: never;
@@ -11755,14 +13450,14 @@ export interface operations {
         parameters: {
             query?: {
                 is_active?: boolean;
-                /** @description Which field to use when ordering the results. */
+                /** @description Quel champ utiliser pour classer les résultats. */
                 ordering?: string;
-                /** @description A page number within the paginated result set. */
+                /** @description Un numéro de page de l'ensemble des résultats. */
                 page?: number;
-                /** @description Number of results to return per page. */
+                /** @description Nombre de résultats à retourner par page. */
                 page_size?: number;
                 roles?: number[];
-                /** @description A search term. */
+                /** @description Un terme de recherche. */
                 search?: string;
             };
             header?: never;
@@ -11811,7 +13506,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this membership. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) membership. */
                 id: number;
             };
             cookie?: never;
@@ -11833,7 +13528,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this membership. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) membership. */
                 id: number;
             };
             cookie?: never;
@@ -11854,7 +13549,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this membership. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) membership. */
                 id: number;
             };
             cookie?: never;
@@ -11882,7 +13577,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this membership. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) membership. */
                 id: number;
             };
             cookie?: never;
@@ -11909,7 +13604,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description A unique integer value identifying this membership. */
+                /** @description Un(une) valeur entière unique identifiant ce(cette) membership. */
                 id: number;
             };
             cookie?: never;

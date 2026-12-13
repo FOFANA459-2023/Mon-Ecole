@@ -83,10 +83,17 @@
       "schoolLife": "Students",
       "teaching": "Teaching",
       "money": "Money",
-      "office": "School office"
+      "office": "School office",
+      "learning": "Classroom"
     },
     "ownerView": "You are in {{school}} as the platform administrator: you can do everything its Director can, and also manage its Directors.",
-    "backToPlatform": "All schools"
+    "backToPlatform": "All schools",
+    "messages": "Messages",
+    "courses": "Courses",
+    "homework": "Homework",
+    "forum": "Forum",
+    "agenda": "Calendar",
+    "myResults": "My results"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -247,7 +254,8 @@
       "payment": "Record a payment",
       "cash": "Cash register",
       "staff": "Add a teacher or staff",
-      "announce": "Post an announcement"
+      "announce": "Post an announcement",
+      "message": "Write to a group"
     }
   },
   "modules": {
@@ -370,7 +378,8 @@
       "confirmDelete": "Delete the role “{{name}}”?",
       "editTitle": "Edit role",
       "createTitle": "New role",
-      "directorLocked": "The Director always has every permission."
+      "directorLocked": "The Director always has every permission.",
+      "studentFixed": "Fixed: a student sees only their own space."
     },
     "audit": {
       "title": "Audit log",
@@ -1697,7 +1706,10 @@
       "everyone": "Everyone",
       "notShown": "Not shown now",
       "deleteTitle": "Delete the announcement?",
-      "deleteHint": "“{{title}}” will no longer be shown to anyone."
+      "deleteHint": "“{{title}}” will no longer be shown to anyone.",
+      "students": "students",
+      "forStudents": "Also show it to students",
+      "forStudentsHint": "Every student sees it on their dashboard."
     },
     "calendar": {
       "new": "Add a date",
@@ -1793,7 +1805,9 @@
       "grades_published": "Marks published",
       "absence_alert": "Students absent too often",
       "payments_overdue": "Payments overdue",
-      "exam_soon": "Upcoming exams"
+      "exam_soon": "Upcoming exams",
+      "homework": "Homework",
+      "forum": "Forum questions and answers"
     },
     "preferences": {
       "title": "Notifications",
@@ -1817,5 +1831,289 @@
     "submit": "Set the password",
     "copy": "Copy",
     "copied": "Copied"
+  },
+  "files": {
+    "attach": "Attach a file",
+    "replace": "Change the file",
+    "remove": "Remove the file",
+    "hint": "PDF, image, Word, Excel or PowerPoint, 10 MB at most",
+    "tooLarge": "This file is larger than 10 MB."
+  },
+  "people": {
+    "former": "Former member",
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "staff": "Staff",
+      "director": "Director",
+      "platform": "Mon École",
+      "former": "Former member"
+    }
+  },
+  "learning": {
+    "courses": "Courses",
+    "course": "Course",
+    "allCourses": "All courses",
+    "chooseCourse": "Choose a course",
+    "homework": "Homework",
+    "exam": "Exams",
+    "forum": "Forum",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "noTeacher": "No teacher yet",
+    "noMark": "No mark yet",
+    "studentsLabel_one": "student",
+    "studentsLabel_other": "students",
+    "coefficient": "Coefficient {{value}}",
+    "dueAt": "due {{date}}",
+    "hasFile": "With a file",
+    "handedIn": "{{done}} of {{total}} done",
+    "noInstructions": "No further instructions.",
+    "status": {
+      "todo": "To do",
+      "late": "Late",
+      "done": "Done"
+    },
+    "card": {
+      "noHomework": "Nothing to hand in",
+      "noExam": "None planned",
+      "waiting_one": "{{count}} question waiting",
+      "waiting_other": "{{count}} questions waiting",
+      "noQuestion": "No question waiting"
+    },
+    "home": {
+      "spaces": "My spaces",
+      "week": "Due within a week",
+      "allHomework": "All homework",
+      "nothingDue": "Nothing to hand in this week",
+      "courses": "My courses",
+      "allCourses": "All {{count}} courses",
+      "waiting": "Questions waiting for an answer",
+      "news": "School news",
+      "todo_zero": "Nothing due this week",
+      "todo_one": "to hand in this week",
+      "todo_other": "to hand in this week",
+      "openQuestions_zero": "Ask your teachers",
+      "openQuestions_one": "open question",
+      "openQuestions_other": "open questions",
+      "unreadMail_zero": "Nothing new",
+      "unreadMail_one": "unread message",
+      "unreadMail_other": "unread messages",
+      "results": "Averages and marks"
+    },
+    "coursesPage": {
+      "studentHint": "Your subjects this year: teacher, marks, homework, exams and forum.",
+      "staffHint": "Each subject of a class, with its homework, exams and forum.",
+      "none": "No courses yet",
+      "noneStudent": "They appear here once the school has enrolled you in a class.",
+      "noneStaff": "A course appears here when a subject is added to a class and given to a teacher."
+    },
+    "coursePage": {
+      "exams": "Exams and marks",
+      "myMark": "My mark",
+      "coefficient": "Coefficient",
+      "nextHomework": "Next homework",
+      "nextExam": "Next exam",
+      "write": "Write to the teacher",
+      "noHomework": "No homework in this course yet",
+      "noExam": "No test or exam yet",
+      "published": "Published",
+      "notPublished": "Not published",
+      "excused": "Excused",
+      "noScore": "No mark",
+      "awaiting": "Not published yet",
+      "forumHint": "The teacher and the whole class see these questions."
+    },
+    "homeworkPage": {
+      "studentHint": "What your teachers have asked for, soonest first.",
+      "staffHint": "The homework set in the courses you follow, and who has done it.",
+      "next": "Coming up",
+      "past": "Past",
+      "none": "No homework coming up",
+      "nonePast": "No past homework"
+    },
+    "homeworkForm": {
+      "new": "Set homework",
+      "edit": "Edit the homework",
+      "hint": "The students of the class see it at once on their dashboard and calendar.",
+      "title": "Title",
+      "instructions": "Instructions",
+      "due": "Due on",
+      "online": "Handed in on the platform",
+      "onlineHint": "Students write their answer or add a file. Otherwise they only tick it as done.",
+      "removeFile": "Remove {{name}}",
+      "submit": "Send to the class",
+      "sent": "Homework sent to the class",
+      "deleteTitle": "Delete this homework?",
+      "deleteHint": "“{{title}}” will disappear from the students' lists and calendars."
+    },
+    "work": {
+      "title": "My work",
+      "text": "My answer",
+      "submit": "Hand in",
+      "sent": "Saved",
+      "handedIn": "Handed in",
+      "ticked": "Marked as done",
+      "late": "Late",
+      "comment": "{{teacher}}'s comment",
+      "seen": "Seen by the teacher.",
+      "change": "Change my work",
+      "withdraw": "Take it back",
+      "untick": "Not done after all",
+      "withdrawn": "Back on your list",
+      "keepsFile": "{{name}} stays attached unless you choose another file.",
+      "inClass": "Handed in at school",
+      "inClassHint": "This work is given to the teacher in class.",
+      "onlineNote": "This work is handed in on the platform.",
+      "tick": "I have done it"
+    },
+    "review": {
+      "title": "Students' work",
+      "nothing": "Nothing yet",
+      "noStudents": "No student is enrolled in this class.",
+      "done": "Commented",
+      "add": "Comment",
+      "edit": "Edit the comment",
+      "label": "Comment for {{name}}",
+      "placeholder": "What is good, what to correct…",
+      "save": "Send the comment",
+      "saved": "Comment sent"
+    },
+    "forumPage": {
+      "studentHint": "Ask your teachers and help your classmates.",
+      "staffHint": "Students' questions, in each course and for the whole school.",
+      "school": "Whole school",
+      "everywhere": "All forums",
+      "search": "Search the questions",
+      "show": "Show",
+      "all": "All questions",
+      "unanswered": "Not solved yet",
+      "mine": "My questions",
+      "none": "No question here yet",
+      "noneHint": "Ask the first one: everyone learns from the answer.",
+      "answered": "Answered",
+      "pinned": "Pinned",
+      "closed": "Closed",
+      "replies_zero": "No reply yet",
+      "replies_one": "{{count}} reply",
+      "replies_other": "{{count}} replies"
+    },
+    "topicForm": {
+      "new": "Ask a question",
+      "edit": "Edit my question",
+      "hint": "Say what you have understood and where you are stuck.",
+      "where": "Forum",
+      "schoolHint": "Every student and teacher of the school will see it.",
+      "title": "Question",
+      "body": "Details",
+      "submit": "Post the question"
+    },
+    "topic": {
+      "reply": "Reply",
+      "yourReply": "Write a reply",
+      "theAnswer": "The answer",
+      "markAnswer": "This answers the question",
+      "pin": "Pin to the top",
+      "unpin": "Unpin",
+      "close": "Close to new replies",
+      "reopen": "Reopen",
+      "closedNote": "This question is closed to new replies.",
+      "deleteReply": "Delete the reply",
+      "deleteTitle": "Delete this question?",
+      "deleteHint": "The question and all its replies will be deleted for everyone.",
+      "deleteReplyTitle": "Delete this reply?",
+      "deleteReplyHint": "It will be deleted for everyone."
+    },
+    "agenda": {
+      "title": "Calendar",
+      "studentHint": "Your homework and exams, with the school's dates.",
+      "staffHint": "The homework and exams of the courses you teach, with the school's dates.",
+      "homework": "Homework",
+      "assessment": "Exam",
+      "nothing": "Nothing on this day",
+      "more": "{{count}} more",
+      "items_one": "{{count}} item",
+      "items_other": "{{count}} items",
+      "legend": {
+        "homework": "Homework",
+        "exam": "Exams",
+        "school": "School dates"
+      }
+    },
+    "results": {
+      "title": "My results",
+      "hint": "Averages and marks, as soon as the school publishes them.",
+      "none": "You are not enrolled in a class this year",
+      "notYet": "Nothing published yet",
+      "subject": "Subject"
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "hint": "Mail between the people of your school. Nobody outside can write here or read it.",
+    "new": "New message",
+    "newHint": "Choose one or more groups, or look people up by name.",
+    "inbox": "Inbox",
+    "sentBox": "Sent",
+    "search": "Search the messages",
+    "none": "No message yet",
+    "noneSent": "You have not sent anything yet",
+    "choose": "Choose a message to read it",
+    "unread": "Unread",
+    "unreadCount_one": "{{count}} unread message",
+    "unreadCount_other": "{{count}} unread messages",
+    "to": "To",
+    "toLine": "To {{names}}",
+    "subject": "Subject",
+    "body": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Message sent",
+    "replyTo": "Reply to {{name}}",
+    "opened_one": "read by {{read}} of {{count}} person",
+    "opened_other": "read by {{read}} of {{count}} people",
+    "searchPeople": "Look up a name",
+    "nobody": "Nobody you can write to has this name.",
+    "addClass": "Add a class",
+    "removeRecipient": "Remove {{name}}",
+    "delete": "Delete the conversation",
+    "deleteTitle": "Delete this conversation?",
+    "deleteHint": "It leaves your mailbox only: the others keep their copy.",
+    "groups": {
+      "everyone": "Everyone",
+      "students": "All students",
+      "teachers": "All teachers",
+      "staff": "All staff",
+      "class": "Class {{name}}",
+      "my_teachers": "My teachers",
+      "office": "School office",
+      "their_teachers": "Their teachers"
+    }
+  },
+  "studentLogin": {
+    "title": "Student's sign-in",
+    "hint": "Opens the student's own space: courses, homework, forum, messages and published marks.",
+    "none": "This student has no sign-in yet.",
+    "give": "Give a sign-in",
+    "newPassword": "New password",
+    "reactivate": "Reactivate",
+    "suspend": "Suspend",
+    "suspended": "Sign-in suspended",
+    "resetHint": "{{name}} will have to use the new temporary password. The old one stops working.",
+    "suspendHint": "{{name}} will be signed out and can no longer sign in, until you reactivate the sign-in.",
+    "username": "Username",
+    "password": "Temporary password",
+    "address": "Address",
+    "lastLogin": "Last signed in {{date}}",
+    "neverSignedIn": "Has never signed in",
+    "readyTitle": "{{name}} can sign in",
+    "once": "Print or copy the passwords now: they cannot be shown again. Each student chooses their own at the first sign-in, within 30 days.",
+    "slipNote": "Personal: choose your own password at the first sign-in, within 30 days.",
+    "classButton": "Student sign-ins",
+    "classTitle": "Sign-ins for {{name}}",
+    "classHint": "Gives a username and a temporary password to every student of the class who has none. You then print the list to hand out. Students who already have a sign-in keep it.",
+    "allHave": "Every student of this class already has a sign-in.",
+    "create": "Create the sign-ins",
+    "creating": "Creating…"
   }
 }
