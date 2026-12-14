@@ -243,3 +243,26 @@ export type ImportResult = {
   columns_found: string[];
   columns_missing: string[];
 };
+
+// Courses, homework, forum, calendar and internal mail.
+export type Person = Schemas["Person"];
+export type Course = Schemas["Course"];
+export type CourseDetail = Schemas["CourseDetail"];
+export type Homework = Schemas["Homework"];
+export type SubmissionRow = Schemas["SubmissionRow"];
+export type Topic = Schemas["Topic"];
+export type TopicDetail = Schemas["TopicDetail"];
+export type AgendaItem = Schemas["AgendaItem"];
+export type MyResults = Schemas["MyResults"];
+export type Message = Schemas["Message"];
+export type MessageDetail = Schemas["MessageDetail"];
+export type ThreadMessage = Schemas["ThreadMessage"];
+export type Draft = Schemas["Draft"];
+export type ReplyAll = Schemas["ReplyAll"];
+export type MailAction = Schemas["MailActionActionEnum"];
+export type AudienceKind = Schemas["AudienceKindEnum"];
+export type AudienceOption = Schemas["AudienceOption"];
+export type NewLogin = Schemas["NewLogin"];
+export type SignIn = Schemas["SignIn"];
+export type SignInClass = Schemas["SignInClass"];
+export type NewPassword = Schemas["NewPassword"];

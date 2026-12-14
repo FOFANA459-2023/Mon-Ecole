@@ -183,7 +183,7 @@ export function CashRegisterPage() {
                         className={cn(
                           "text-right tabular-nums",
                           difference < 0 && "text-destructive font-medium",
-                          difference > 0 && "font-medium text-amber-700",
+                          difference > 0 && "font-medium text-primary",
                         )}
                       >
                         {session.difference !== null ? money.format(session.difference) : "—"}

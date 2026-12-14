@@ -17,19 +17,23 @@ import { NotificationsBell } from "@/features/notifications/NotificationsBell";
 import { SearchCommand } from "@/features/search/SearchCommand";
 import { api } from "@/lib/api/client";
 import type { Language } from "@/lib/api/types";
-import { useAuth } from "@/lib/auth/context";
+import { useAuth, useIsStudent } from "@/lib/auth/context";
 import { initials } from "@/lib/format";
 import { SUPPORTED_LANGUAGES } from "@/lib/i18n";
 import { useTheme, type Theme } from "@/lib/theme";
 
-export function LanguageMenu() {
-  const { t, i18n } = useTranslation();
+function useChangeLanguage() {
+  const { i18n } = useTranslation();
   const { user } = useAuth();
-
-  const change = (language: Language) => {
+  return (language: Language) => {
     void i18n.changeLanguage(language);
     if (user) void api.patch("/me/", { language }).catch(() => undefined);
   };
+}
+
+export function LanguageMenu() {
+  const { t, i18n } = useTranslation();
+  const change = useChangeLanguage();
 
   return (
     <DropdownMenu>
@@ -79,8 +83,11 @@ function ThemeMenu() {
 }
 
 function UserMenu() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, logout } = useAuth();
+  const { resolvedTheme, setTheme } = useTheme();
+  const changeLanguage = useChangeLanguage();
+  const student = useIsStudent();
   if (!user) return null;
   return (
     <DropdownMenu>
@@ -97,13 +104,23 @@ function UserMenu() {
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel className="font-normal">
           <p className="truncate font-medium">{user.full_name}</p>
-          <p className="text-muted-foreground truncate text-xs">{user.email}</p>
+          <p className="text-muted-foreground truncate text-xs">{student ? user.username : user.email}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link to="/account">
             <UserRound /> {t("nav.account")}
           </Link>
+        </DropdownMenuItem>
+        {/* On a phone the top bar has no room for these two. */}
+        {SUPPORTED_LANGUAGES.filter((lng) => lng !== i18n.language).map((lng) => (
+          <DropdownMenuItem key={lng} className="sm:hidden" onSelect={() => changeLanguage(lng)}>
+            <Languages /> {t(`languages.${lng}`)}
+          </DropdownMenuItem>
+        ))}
+        <DropdownMenuItem className="sm:hidden" onSelect={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+          {resolvedTheme === "dark" ? <Sun /> : <Moon />}{" "}
+          {t(resolvedTheme === "dark" ? "common.themeLight" : "common.themeDark")}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => void logout()}>
@@ -117,18 +134,23 @@ function UserMenu() {
 export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const { t } = useTranslation();
   // School members get notifications; the platform owner, who is not a member, has none.
-  const { membership } = useAuth();
+  const { membership, canAny } = useAuth();
+  // The year switcher and the search look through the school's records: not for students, nor the IT staff.
+  const student = useIsStudent();
+  const records = !student && canAny(["students.view", "classes.view", "staff.view", "finance.view", "settings.manage"]);
   return (
     <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-4 backdrop-blur sm:px-6 lg:px-8">
       <Button variant="ghost" size="icon" className="lg:hidden" onClick={onOpenMenu} aria-label={t("nav.menu")}>
         <Menu />
       </Button>
-      {membership && <YearSwitcher />}
-      <SearchCommand />
+      {membership && records && <YearSwitcher />}
+      {records && <SearchCommand />}
       <div className="flex-1" />
       {membership && <NotificationsBell />}
-      <LanguageMenu />
-      <ThemeMenu />
+      <div className="hidden items-center gap-2 sm:flex">
+        <LanguageMenu />
+        <ThemeMenu />
+      </div>
       <UserMenu />
     </header>
   );

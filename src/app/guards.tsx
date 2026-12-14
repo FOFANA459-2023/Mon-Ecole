@@ -5,7 +5,8 @@ import { Navigate, Outlet, useLocation } from "react-router";
 
 import { BrandMark, FullPageSpinner } from "@/components/common";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/lib/auth/context";
+import { safeNext } from "@/features/auth/next";
+import { useAuth, useIsStudent } from "@/lib/auth/context";
 
 /** Signed-in area: sends visitors to /login and enforces a pending password change. */
 export function RequireAuth() {
@@ -13,8 +14,9 @@ export function RequireAuth() {
   const location = useLocation();
 
   if (status === "loading") return <FullPageSpinner />;
-  if (status === "anonymous" || !user) {
-    const next = location.pathname + location.search;
+  if (status !== "authenticated" || !user) {
+    // Whoever signs in next on this computer starts from their own dashboard, not from this person's page.
+    const next = status === "signed_out" ? "/" : location.pathname + location.search;
     return <Navigate to={next === "/" ? "/login" : `/login?next=${encodeURIComponent(next)}`} replace />;
   }
   if (user.must_change_password && location.pathname !== "/change-password") {
@@ -40,8 +42,9 @@ export function RequirePlatformOwner() {
 /** Pages like /login that make no sense once signed in. */
 export function PublicOnly({ children }: { children: ReactNode }) {
   const { status } = useAuth();
+  const { search } = useLocation();
   if (status === "loading") return <FullPageSpinner />;
-  if (status === "authenticated") return <Navigate to="/" replace />;
+  if (status === "authenticated") return <Navigate to={safeNext(new URLSearchParams(search).get("next"))} replace />;
   return <>{children}</>;
 }
 
@@ -50,6 +53,11 @@ export function RequirePermission({ anyOf }: { anyOf: string[] }) {
   const { canAny } = useAuth();
   if (anyOf.length > 0 && !canAny(anyOf)) return <Navigate to="/" replace />;
   return <Outlet />;
+}
+
+/** Pages about oneself as a student (my results). */
+export function RequireStudent() {
+  return useIsStudent() ? <Outlet /> : <Navigate to="/" replace />;
 }
 
 function NoSchoolAccess() {

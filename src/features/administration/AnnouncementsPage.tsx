@@ -141,6 +141,7 @@ export function AnnouncementCard({
               {item.author_name && ` · ${item.author_name}`}
               {" · "}
               {item.role_names.length ? item.role_names.join(", ") : t("administration.announcements.everyone")}
+              {manager && item.for_students && ` + ${t("administration.announcements.students")}`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -173,7 +174,7 @@ export function AnnouncementCard({
 function AnnouncementDialog({ item, onClose }: { item: Announcement | null; onClose: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const roles = (useRoles().data ?? []).filter((r) => r.key !== "parent");
+  const roles = (useRoles().data ?? []).filter((r) => r.key !== "parent" && r.key !== "student");
   const schema = useMemo(
     () =>
       z.object({
@@ -181,6 +182,7 @@ function AnnouncementDialog({ item, onClose }: { item: Announcement | null; onCl
         body: z.string().trim().min(1, t("validation.required")).max(5000),
         priority: z.enum(["normal", "important"]),
         roles: z.array(z.number()),
+        for_students: z.boolean(),
         publish_at: z.string().min(1, t("validation.required")),
         expires_on: z.string(),
         pinned: z.boolean(),
@@ -195,6 +197,7 @@ function AnnouncementDialog({ item, onClose }: { item: Announcement | null; onCl
       body: item?.body ?? "",
       priority: item?.priority ?? "normal",
       roles: item?.roles ?? [],
+      for_students: item?.for_students ?? false,
       publish_at: toLocalInput(item?.publish_at),
       expires_on: item?.expires_on ?? "",
       pinned: item?.pinned ?? false,
@@ -275,6 +278,19 @@ function AnnouncementDialog({ item, onClose }: { item: Announcement | null; onCl
             >
               <Input id="an-expires" type="date" {...form.register("expires_on")} />
             </Field>
+          </div>
+          <div className="flex items-start gap-3">
+            <Controller
+              control={form.control}
+              name="for_students"
+              render={({ field }) => (
+                <Switch id="an-students" checked={field.value} onCheckedChange={field.onChange} />
+              )}
+            />
+            <div className="grid gap-0.5">
+              <Label htmlFor="an-students">{t("administration.announcements.forStudents")}</Label>
+              <p className="text-muted-foreground text-xs">{t("administration.announcements.forStudentsHint")}</p>
+            </div>
           </div>
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-sm font-medium">{t("administration.announcements.audience")}</legend>

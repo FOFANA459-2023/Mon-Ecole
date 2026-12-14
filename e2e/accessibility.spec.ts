@@ -21,4 +21,20 @@ test.describe("accessibility (WCAG 2.1 AA, serious and critical issues)", () => 
       await expectNoSeriousA11yViolations(page);
     });
   }
+
+  test("sign-in desk", async ({ page }) => {
+    await signIn(page, USERS.it);
+    await page.goto("/sign-ins");
+    await expect(page.getByRole("table")).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+
+  for (const path of ["/", "/courses", "/homework", "/forum", "/calendar", "/my-results", "/messages", "/messages?compose=new"]) {
+    test(`student space ${path}`, async ({ page }) => {
+      await signIn(page, USERS.student);
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      await expectNoSeriousA11yViolations(page);
+    });
+  }
 });

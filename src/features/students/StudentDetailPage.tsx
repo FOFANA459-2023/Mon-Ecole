@@ -57,6 +57,8 @@ import { openPdf } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 
 import { GuardianFields } from "./GuardianFields";
+import { StudentLoginCard } from "./StudentLoginCard";
+import { useLastSignIn } from "./useLastSignIn";
 import { emptyGuardian, guardianErrors, guardianPayload, type GuardianDraft } from "./guardianDraft";
 import { StudentFields } from "./StudentFields";
 import { emptyStudent, studentPayload, validateStudent, type StudentDraft } from "./studentDraft";
@@ -220,7 +222,7 @@ function GuardiansTab({ studentId, canEdit }: { studentId: number; canEdit: bool
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-1.5 font-semibold">
                         {link.guardian.full_name}
-                        {link.is_primary && <Star className="size-4 fill-amber-400 text-amber-400" aria-label={t("guardians.primary")} />}
+                        {link.is_primary && <Star className="size-4 fill-warning text-warning" aria-label={t("guardians.primary")} />}
                       </p>
                       <p className="text-muted-foreground text-sm">
                         {t(`relationship.${link.relationship}`)}
@@ -307,6 +309,7 @@ export function StudentDetailPage() {
   const studentId = Number(id);
   const [params] = useSearchParams();
   const queryClient = useQueryClient();
+  const lastSignIn = useLastSignIn();
   const { can } = useAuth();
   const formatDate = useFormatDate();
   const studentQuery = useStudent(studentId);
@@ -443,7 +446,7 @@ export function StudentDetailPage() {
             : (params.get("tab") ?? "profile")
         }
       >
-        <TabsList className="max-w-full justify-start overflow-x-auto">
+        <TabsList className="max-w-full justify-start overflow-x-auto overflow-y-hidden">
           <TabsTrigger value="profile">{t("students.profile")}</TabsTrigger>
           <TabsTrigger value="guardians">{t("students.guardians")}</TabsTrigger>
           <TabsTrigger value="schooling">{t("students.schooling")}</TabsTrigger>
@@ -468,10 +471,15 @@ export function StudentDetailPage() {
                   { label: t("students.email"), value: s.email },
                   { label: t("students.address"), value: s.address },
                   { label: t("students.notes"), value: s.notes },
+                  // Those who hand out the sign-ins have the card below; a teacher only gets the date.
+                  ...(s.activity && !can("students.access")
+                    ? [{ label: t("students.lastSignIn"), value: lastSignIn(s.activity) }]
+                    : []),
                 ]}
               />
             </CardContent>
           </Card>
+          {can("students.access") && <StudentLoginCard student={s} />}
         </TabsContent>
 
         <TabsContent value="guardians">

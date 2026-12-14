@@ -11,8 +11,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useUnreadMail } from "@/features/messages/api";
 import type { SchoolSummary } from "@/lib/api/types";
-import { useAuth } from "@/lib/auth/context";
+import { useAuth, useIsStudent } from "@/lib/auth/context";
 import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +38,7 @@ function SchoolBadge({ school, className }: { school: SchoolSummary; className?:
 function SchoolSwitcher({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   const { user, membership, selectSchool } = useAuth();
+  const student = useIsStudent();
   const navigate = useNavigate();
   if (!user || !membership) return null;
   const school = membership.school;
@@ -47,7 +49,7 @@ function SchoolSwitcher({ onNavigate }: { onNavigate?: () => void }) {
       <SchoolBadge school={school} />
       <div className="min-w-0 flex-1 text-left">
         <p className="truncate text-sm font-medium">{school.name}</p>
-        <p className="text-sidebar-foreground/60 truncate text-xs">{membership.roles.map((r) => r.name).join(", ")}</p>
+        <p className="text-sidebar-foreground/60 truncate text-xs">{student ? t("people.roles.student") : membership.roles.map((r) => r.name).join(", ")}</p>
       </div>
     </div>
   );
@@ -98,13 +100,19 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   const { canAny, user, membership } = useAuth();
+  const student = useIsStudent();
+  const unreadMail = useUnreadMail().data?.unread ?? 0;
   // Without a school selected (the owner before the first school), only the platform link applies.
-  const items = membership ? NAV_ITEMS.filter((item) => item.anyOf.length === 0 || canAny(item.anyOf)) : [];
+  const items = membership ? NAV_ITEMS.filter(
+        (item) =>
+          (item.anyOf.length === 0 || canAny(item.anyOf)) && (!item.only || (item.only === "student") === student),
+      ) : [];
 
   return (
     <div className="flex h-full flex-col">
+      <div aria-hidden="true" className="brand-line h-1 shrink-0" />
       <div className="flex items-center gap-2.5 px-5 pt-5 pb-4">
-        <BrandMark className="size-8" />
+        <BrandMark className="size-9" />
         <span className="text-lg font-semibold tracking-tight text-white">{t("app.name")}</span>
       </div>
       {user?.is_platform_admin && (
@@ -128,7 +136,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               {heading && (
                 <p
                   id={heading}
-                  className="text-sidebar-foreground/50 px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider uppercase"
+                  className="text-sidebar-foreground/65 px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider uppercase"
                 >
                   {t(`nav.groups.${group}`)}
                 </p>
@@ -141,6 +149,14 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                         <>
                           <item.icon className={cn("size-4 shrink-0", isActive && "text-sidebar-primary")} />
                           <span className="flex-1 truncate">{t(`nav.${item.key}`)}</span>
+                          {item.key === "messages" && unreadMail > 0 && (
+                            <span
+                              className="bg-sidebar-primary text-sidebar-primary-foreground min-w-5 rounded-full px-1.5 py-0.5 text-center text-[11px] leading-none font-semibold tabular-nums"
+                              aria-label={t("messages.unreadCount", { count: unreadMail })}
+                            >
+                              {unreadMail > 99 ? "99+" : unreadMail}
+                            </span>
+                          )}
                           {item.phase && (
                             <span
                               aria-hidden="true"

@@ -83,10 +83,18 @@
       "schoolLife": "Élèves",
       "teaching": "Enseignement",
       "money": "Finances",
-      "office": "Secrétariat"
+      "office": "Secrétariat",
+      "learning": "Espace de cours"
     },
     "ownerView": "Vous êtes dans {{school}} en tant qu'administrateur de la plateforme : vous pouvez tout faire comme son directeur, et aussi gérer ses directeurs.",
-    "backToPlatform": "Tous les établissements"
+    "backToPlatform": "Tous les établissements",
+    "messages": "Messagerie",
+    "courses": "Cours",
+    "homework": "Devoirs",
+    "forum": "Forum",
+    "agenda": "Calendrier",
+    "myResults": "Mes résultats",
+    "signIns": "Accès et mots de passe"
   },
   "auth": {
     "signInTitle": "Connexion",
@@ -117,7 +125,7 @@
     "invitationExpired": "Votre mot de passe temporaire a expiré. Demandez à votre établissement de renvoyer l'invitation.",
     "verifyTitle": "Confirmez votre e-mail",
     "verifyDone": "{{email}} est confirmé. Connectez-vous maintenant avec cet e-mail et le mot de passe temporaire de l'invitation ; vous choisirez ensuite votre propre mot de passe.",
-    "forgotHelp": "Demandez un mot de passe temporaire au directeur de votre école. Directeurs : demandez-le à l'administrateur de la plateforme Mon École. Vous choisirez un nouveau mot de passe juste après la connexion."
+    "forgotHelp": "Demandez un mot de passe temporaire au service informatique ou au directeur de votre école. Directeurs : demandez-le à l'administrateur de la plateforme Mon École. Vous choisirez un nouveau mot de passe juste après la connexion."
   },
   "validation": {
     "required": "Ce champ est obligatoire.",
@@ -247,7 +255,8 @@
       "payment": "Enregistrer un paiement",
       "cash": "Caisse",
       "staff": "Ajouter un enseignant ou un membre du personnel",
-      "announce": "Publier une annonce"
+      "announce": "Publier une annonce",
+      "message": "Écrire à un groupe"
     }
   },
   "modules": {
@@ -370,7 +379,8 @@
       "confirmDelete": "Supprimer le rôle « {{name}} » ?",
       "editTitle": "Modifier le rôle",
       "createTitle": "Nouveau rôle",
-      "directorLocked": "Le directeur dispose toujours de toutes les permissions."
+      "directorLocked": "Le directeur dispose toujours de toutes les permissions.",
+      "studentFixed": "Fixe : un élève ne voit que son propre espace."
     },
     "audit": {
       "title": "Journal d'audit",
@@ -713,7 +723,9 @@
     "printForm": "Fiche d'inscription",
     "moreActions": "Plus d'actions",
     "availableIn": "Disponible en phase {{phase}}.",
-    "currentClass": "Classe actuelle"
+    "currentClass": "Classe actuelle",
+    "lastSignIn": "Dernière connexion",
+    "noSignIn": "Pas encore d'accès"
   },
   "guardians": {
     "add": "Ajouter un parent / tuteur",
@@ -1697,7 +1709,10 @@
       "everyone": "Tout le monde",
       "notShown": "Non affichée actuellement",
       "deleteTitle": "Supprimer l'annonce ?",
-      "deleteHint": "« {{title}} » ne sera plus affichée à personne."
+      "deleteHint": "« {{title}} » ne sera plus affichée à personne.",
+      "students": "élèves",
+      "forStudents": "L'afficher aussi aux élèves",
+      "forStudentsHint": "Tous les élèves la voient sur leur tableau de bord."
     },
     "calendar": {
       "new": "Ajouter une date",
@@ -1793,7 +1808,9 @@
       "grades_published": "Notes publiées",
       "absence_alert": "Élèves trop souvent absents",
       "payments_overdue": "Paiements en retard",
-      "exam_soon": "Examens à venir"
+      "exam_soon": "Examens à venir",
+      "homework": "Devoirs",
+      "forum": "Questions et réponses du forum"
     },
     "preferences": {
       "title": "Notifications",
@@ -1817,5 +1834,399 @@
     "submit": "Enregistrer le mot de passe",
     "copy": "Copier",
     "copied": "Copié"
+  },
+  "files": {
+    "attach": "Joindre un fichier",
+    "replace": "Changer le fichier",
+    "remove": "Retirer le fichier",
+    "hint": "PDF, image, Word, Excel ou PowerPoint, 10 Mo maximum",
+    "tooLarge": "Ce fichier dépasse 10 Mo."
+  },
+  "people": {
+    "former": "Ancien membre",
+    "roles": {
+      "student": "Élève",
+      "teacher": "Enseignant",
+      "staff": "Personnel",
+      "director": "Direction",
+      "platform": "Mon École",
+      "former": "Ancien membre"
+    }
+  },
+  "learning": {
+    "courses": "Cours",
+    "course": "Cours",
+    "allCourses": "Tous les cours",
+    "chooseCourse": "Choisir un cours",
+    "homework": "Devoirs",
+    "exam": "Contrôles",
+    "forum": "Forum",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "noTeacher": "Pas encore d'enseignant",
+    "noMark": "Pas encore de note",
+    "studentsLabel_one": "élève",
+    "studentsLabel_other": "élèves",
+    "coefficient": "Coefficient {{value}}",
+    "dueAt": "pour le {{date}}",
+    "hasFile": "Avec un fichier",
+    "handedIn": "{{done}} sur {{total}} rendus",
+    "noInstructions": "Pas d'autre consigne.",
+    "status": {
+      "todo": "À faire",
+      "late": "En retard",
+      "done": "Fait"
+    },
+    "card": {
+      "noHomework": "Rien à rendre",
+      "noExam": "Aucun prévu",
+      "waiting_one": "{{count}} question en attente",
+      "waiting_other": "{{count}} questions en attente",
+      "noQuestion": "Aucune question en attente",
+      "hours": "{{value}} h par semaine",
+      "shortcuts": "Aller dans {{name}}",
+      "write": "Écrire"
+    },
+    "home": {
+      "spaces": "Mes espaces",
+      "week": "À rendre dans la semaine",
+      "allHomework": "Tous les devoirs",
+      "nothingDue": "Rien à rendre cette semaine",
+      "courses": "Mes cours",
+      "allCourses": "Les {{count}} cours",
+      "waiting": "Questions en attente de réponse",
+      "news": "Nouvelles de l'établissement",
+      "todo_zero": "Rien à rendre cette semaine",
+      "todo_one": "à rendre cette semaine",
+      "todo_other": "à rendre cette semaine",
+      "openQuestions_zero": "Posez vos questions",
+      "openQuestions_one": "question ouverte",
+      "openQuestions_other": "questions ouvertes",
+      "unreadMail_zero": "Rien de nouveau",
+      "unreadMail_one": "message non lu",
+      "unreadMail_other": "messages non lus",
+      "results": "Moyennes et notes"
+    },
+    "coursesPage": {
+      "studentHint": "Vos matières cette année : enseignant, notes, devoirs, contrôles et forum.",
+      "staffHint": "Chaque matière d'une classe, avec ses devoirs, ses contrôles et son forum.",
+      "none": "Aucun cours pour l'instant",
+      "noneStudent": "Ils apparaîtront ici dès que l'établissement vous aura inscrit dans une classe.",
+      "noneStaff": "Un cours apparaît ici quand une matière est ajoutée à une classe et confiée à un enseignant."
+    },
+    "coursePage": {
+      "myMark": "Ma note",
+      "coefficient": "Coefficient",
+      "nextHomework": "Prochain devoir",
+      "nextExam": "Prochain contrôle",
+      "write": "Écrire à l'enseignant",
+      "noHomework": "Aucun devoir dans ce cours pour l'instant",
+      "noExam": "Aucun contrôle pour l'instant",
+      "published": "Publié",
+      "notPublished": "Non publié",
+      "excused": "Dispensé",
+      "noScore": "Pas de note",
+      "awaiting": "Pas encore publié",
+      "forumHint": "L'enseignant et toute la classe voient ces questions."
+    },
+    "homeworkPage": {
+      "studentHint": "Ce que vos enseignants ont demandé, le plus urgent d'abord.",
+      "staffHint": "Les devoirs donnés dans les cours que vous suivez, et qui les a faits.",
+      "next": "À venir",
+      "past": "Passés",
+      "none": "Aucun devoir à venir",
+      "nonePast": "Aucun devoir passé"
+    },
+    "homeworkForm": {
+      "new": "Donner un devoir",
+      "edit": "Modifier le devoir",
+      "hint": "Les élèves de la classe le voient aussitôt sur leur tableau de bord et leur calendrier.",
+      "title": "Titre",
+      "instructions": "Consignes",
+      "due": "À rendre le",
+      "online": "À rendre sur la plateforme",
+      "onlineHint": "Les élèves écrivent leur réponse ou ajoutent un fichier. Sinon, ils cochent simplement qu'il est fait.",
+      "removeFile": "Retirer {{name}}",
+      "submit": "Envoyer à la classe",
+      "sent": "Devoir envoyé à la classe",
+      "deleteTitle": "Supprimer ce devoir ?",
+      "deleteHint": "« {{title}} » disparaîtra des listes et des calendriers des élèves."
+    },
+    "work": {
+      "title": "Mon travail",
+      "text": "Ma réponse",
+      "submit": "Rendre",
+      "sent": "Enregistré",
+      "handedIn": "Rendu",
+      "ticked": "Marqué comme fait",
+      "late": "En retard",
+      "comment": "Commentaire de {{teacher}}",
+      "seen": "Vu par l'enseignant.",
+      "change": "Modifier mon travail",
+      "withdraw": "Le reprendre",
+      "untick": "Finalement pas fait",
+      "withdrawn": "Remis dans votre liste",
+      "keepsFile": "{{name}} reste joint, sauf si vous choisissez un autre fichier.",
+      "inClass": "À rendre en classe",
+      "inClassHint": "Ce travail est remis à l'enseignant en classe.",
+      "onlineNote": "Ce travail se rend sur la plateforme.",
+      "tick": "Je l'ai fait"
+    },
+    "review": {
+      "title": "Travaux des élèves",
+      "nothing": "Rien pour l'instant",
+      "noStudents": "Aucun élève n'est inscrit dans cette classe.",
+      "done": "Commenté",
+      "add": "Commenter",
+      "edit": "Modifier le commentaire",
+      "label": "Commentaire pour {{name}}",
+      "placeholder": "Ce qui est bien, ce qu'il faut corriger…",
+      "save": "Envoyer le commentaire",
+      "saved": "Commentaire envoyé"
+    },
+    "forumPage": {
+      "studentHint": "Posez vos questions aux enseignants et aidez vos camarades.",
+      "staffHint": "Les questions des élèves, dans chaque cours et pour tout l'établissement.",
+      "school": "Tout l'établissement",
+      "everywhere": "Tous les forums",
+      "search": "Rechercher une question",
+      "show": "Afficher",
+      "all": "Toutes les questions",
+      "unanswered": "Non résolues",
+      "mine": "Mes questions",
+      "none": "Aucune question ici pour l'instant",
+      "noneHint": "Posez la première : la réponse profite à tous.",
+      "answered": "Résolue",
+      "pinned": "Épinglée",
+      "closed": "Fermée",
+      "replies_zero": "Pas encore de réponse",
+      "replies_one": "{{count}} réponse",
+      "replies_other": "{{count}} réponses"
+    },
+    "topicForm": {
+      "new": "Poser une question",
+      "edit": "Modifier ma question",
+      "hint": "Dites ce que vous avez compris et où vous bloquez.",
+      "where": "Forum",
+      "schoolHint": "Tous les élèves et enseignants de l'établissement la verront.",
+      "title": "Question",
+      "body": "Précisions",
+      "submit": "Publier la question"
+    },
+    "topic": {
+      "reply": "Répondre",
+      "yourReply": "Écrire une réponse",
+      "theAnswer": "La réponse",
+      "markAnswer": "Cela répond à la question",
+      "pin": "Épingler en haut",
+      "unpin": "Ne plus épingler",
+      "close": "Fermer aux réponses",
+      "reopen": "Rouvrir",
+      "closedNote": "Cette question n'accepte plus de réponses.",
+      "deleteReply": "Supprimer la réponse",
+      "deleteTitle": "Supprimer cette question ?",
+      "deleteHint": "La question et toutes ses réponses seront supprimées pour tout le monde.",
+      "deleteReplyTitle": "Supprimer cette réponse ?",
+      "deleteReplyHint": "Elle sera supprimée pour tout le monde."
+    },
+    "agenda": {
+      "title": "Calendrier",
+      "studentHint": "Vos devoirs et contrôles, avec les dates de l'établissement.",
+      "staffHint": "Les devoirs et contrôles des cours que vous donnez, avec les dates de l'établissement.",
+      "homework": "Devoir",
+      "assessment": "Contrôle",
+      "nothing": "Rien ce jour-là",
+      "more": "{{count}} de plus",
+      "items_one": "{{count}} élément",
+      "items_other": "{{count}} éléments",
+      "legend": {
+        "homework": "Devoirs",
+        "exam": "Contrôles",
+        "school": "Dates de l'établissement"
+      }
+    },
+    "results": {
+      "title": "Mes résultats",
+      "hint": "Moyennes et notes, dès que l'établissement les publie.",
+      "none": "Vous n'êtes inscrit dans aucune classe cette année",
+      "notYet": "Rien de publié pour l'instant",
+      "subject": "Matière"
+    },
+    "exams": "Examens",
+    "grades": "Notes"
+  },
+  "messages": {
+    "title": "Messagerie",
+    "new": "Nouveau message",
+    "search": "Rechercher dans la messagerie",
+    "choose": "Choisissez un message pour le lire",
+    "unread": "Non lu",
+    "unreadCount_one": "{{count}} message non lu",
+    "unreadCount_other": "{{count}} messages non lus",
+    "to": "À",
+    "toLine": "À {{names}}",
+    "subject": "Objet",
+    "body": "Message",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "sent": "Message envoyé",
+    "opened_one": "lu par {{read}} personne sur {{count}}",
+    "opened_other": "lu par {{read}} personnes sur {{count}}",
+    "searchPeople": "Tapez un nom ou un groupe",
+    "nobody": "Aucune personne à qui vous pouvez écrire ne porte ce nom.",
+    "removeRecipient": "Retirer {{name}}",
+    "groups": {
+      "everyone": "Tout le monde",
+      "students": "Tous les élèves",
+      "teachers": "Tous les enseignants",
+      "staff": "Tout le personnel",
+      "class": "Classe {{name}}",
+      "my_teachers": "Mes enseignants",
+      "office": "Administration",
+      "their_teachers": "Ses enseignants"
+    },
+    "folders": "Dossiers",
+    "boxes": {
+      "inbox": "Réception",
+      "flagged": "Suivis",
+      "drafts": "Brouillons",
+      "sent": "Envoyés",
+      "archive": "Archives",
+      "deleted": "Supprimés"
+    },
+    "scope": {
+      "label": "Où chercher",
+      "box": "Ce dossier",
+      "all": "Tous les dossiers"
+    },
+    "show": {
+      "label": "Filtrer",
+      "all": "Tous",
+      "unread": "Non lus",
+      "flagged": "Suivis",
+      "files": "Avec fichier"
+    },
+    "empty": {
+      "inbox": "Votre boîte de réception est vide",
+      "flagged": "Marquez un message pour le retrouver ici",
+      "drafts": "Aucun message en cours",
+      "sent": "Vous n'avez encore rien envoyé",
+      "archive": "Rien dans les archives",
+      "deleted": "Rien ici",
+      "search": "Aucun message ne correspond"
+    },
+    "periods": {
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "week": "7 derniers jours",
+      "month": "30 derniers jours",
+      "older": "Plus anciens"
+    },
+    "select": "Sélectionner « {{subject}} »",
+    "selectAll": "Tout sélectionner",
+    "selected_one": "{{count}} sélectionné",
+    "selected_other": "{{count}} sélectionnés",
+    "from": "De",
+    "cc": "Cc",
+    "me": "Moi",
+    "attachment": "Pièce jointe",
+    "reply": "Répondre",
+    "replyAll": "Répondre à tous",
+    "forward": "Transférer",
+    "prefix": {
+      "reply": "Re :",
+      "forward": "Tr :"
+    },
+    "forwarded": "---------- Message transféré ----------",
+    "flag": "Suivre",
+    "unflag": "Ne plus suivre",
+    "markRead": "Marquer comme lu",
+    "markUnread": "Marquer comme non lu",
+    "archive": "Archiver",
+    "toInbox": "Remettre en réception",
+    "restore": "Restaurer",
+    "purge": "Supprimer définitivement",
+    "emptyFolder": "Vider le dossier",
+    "deleteOne": "Supprimer « {{subject}} »",
+    "moved_one": "Message déplacé dans Supprimés",
+    "moved_other": "{{count}} messages déplacés dans Supprimés",
+    "archived_one": "Message archivé",
+    "archived_other": "{{count}} messages archivés",
+    "undo": "Annuler",
+    "purgeTitle_one": "Supprimer définitivement ce message ?",
+    "purgeTitle_other": "Supprimer définitivement {{count}} messages ?",
+    "emptyTitle": "Vider le dossier Supprimés ?",
+    "purgeHint": "Cette action est définitive. Les autres gardent leur copie.",
+    "draft": "[Brouillon]",
+    "noSubject": "(sans objet)",
+    "draftSaved": "Brouillon enregistré",
+    "discard": "Abandonner",
+    "discardTitle": "Abandonner ce message ?",
+    "discardHint": "Ce que vous avez écrit est supprimé, y compris des brouillons.",
+    "chooseSomeone": "Choisissez à qui écrire.",
+    "people_one": "{{count}} personne",
+    "people_other": "{{count}} personnes",
+    "thread_one": "{{count}} autre message dans cette conversation",
+    "thread_other": "{{count}} autres messages dans cette conversation",
+    "gone": "Ce message n'existe plus"
+  },
+  "studentLogin": {
+    "title": "Accès de l'élève",
+    "hint": "Ouvre l'espace de l'élève : cours, devoirs, forum, messagerie et notes publiées.",
+    "none": "Cet élève n'a pas encore d'accès.",
+    "give": "Donner un accès",
+    "newPassword": "Nouveau mot de passe",
+    "reactivate": "Réactiver",
+    "suspend": "Suspendre",
+    "suspended": "Accès suspendu",
+    "resetHint": "{{name}} devra utiliser le nouveau mot de passe temporaire. L'ancien ne fonctionnera plus.",
+    "suspendHint": "{{name}} sera déconnecté et ne pourra plus se connecter, jusqu'à ce que vous réactiviez l'accès.",
+    "username": "Identifiant",
+    "password": "Mot de passe temporaire",
+    "address": "Adresse",
+    "lastLogin": "Dernière connexion : {{date}}",
+    "neverSignedIn": "Ne s'est jamais connecté",
+    "readyTitle": "{{name}} peut se connecter",
+    "once": "Imprimez ou notez les mots de passe maintenant : ils ne pourront plus être affichés. Chaque élève choisit le sien à la première connexion, dans les 30 jours.",
+    "slipNote": "Personnel : choisissez votre propre mot de passe à la première connexion, dans les 30 jours.",
+    "classButton": "Accès des élèves",
+    "classTitle": "Accès pour {{name}}",
+    "classHint": "Donne un identifiant et un mot de passe temporaire à chaque élève de la classe qui n'en a pas. Vous imprimez ensuite la liste à distribuer. Les élèves qui ont déjà un accès le gardent.",
+    "allHave": "Tous les élèves de cette classe ont déjà un accès.",
+    "create": "Créer les accès",
+    "creating": "Création…"
+  },
+  "signIns": {
+    "title": "Accès et mots de passe",
+    "hint": "Aidez les élèves, les enseignants et le personnel qui n'arrivent pas à se connecter.",
+    "students": "Élèves",
+    "staff": "Enseignants et personnel",
+    "search": "Chercher un nom, un identifiant ou un e-mail",
+    "none": "Personne ne correspond à votre recherche",
+    "login": "Identifiant ou e-mail",
+    "status": {
+      "active": "Fonctionne",
+      "temporary": "Mot de passe temporaire",
+      "unconfirmed": "Invitation non ouverte",
+      "expired": "Mot de passe temporaire expiré",
+      "suspended": "Suspendu"
+    },
+    "blocked": {
+      "self": "Le vôtre : changez-le dans Mon compte",
+      "platform": "Administrateur de la plateforme",
+      "director": "Seulement l'administrateur de la plateforme",
+      "manager": "Seulement le directeur",
+      "other_school": "Travaille aussi dans un autre établissement : seulement l'administrateur de la plateforme",
+      "suspended": "Le directeur doit d'abord rétablir l'accès"
+    },
+    "newPasswordFor": "Nouveau mot de passe pour {{name}}",
+    "confirmTitle": "Nouveau mot de passe pour {{name}} ?",
+    "confirmHint": "Assurez-vous d'abord de parler à cette personne. Son ancien mot de passe ne fonctionnera plus et elle sera déconnectée partout.",
+    "readyTitle": "{{name}} peut se connecter",
+    "readyHint": "Remettez-le en main propre. Il n'est affiché que maintenant ; la personne choisit le sien dès la connexion.",
+    "slipNote": "Personnel : vous choisirez votre propre mot de passe à la connexion.",
+    "classesTitle": "Élèves sans accès",
+    "classesHint": "Choisissez une classe pour créer les accès manquants et imprimer la liste.",
+    "missing": "{{count}} sur {{total}}"
   }
 }

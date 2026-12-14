@@ -2,6 +2,7 @@ import {
   CalendarCheck,
   ClipboardPen,
   Landmark,
+  Mail,
   Megaphone,
   Receipt,
   UserPlus,
@@ -22,6 +23,7 @@ const ACTIONS: { key: string; to: string; permission: string; icon: LucideIcon }
   { key: "cash", to: "/cash-register", permission: "cash.open", icon: Landmark },
   { key: "staff", to: "/teachers", permission: "staff.create", icon: Users },
   { key: "announce", to: "/administration", permission: "administration.manage", icon: Megaphone },
+  { key: "message", to: "/messages?compose=new", permission: "messages.broadcast", icon: Mail },
 ];
 
 export function QuickActions() {
@@ -31,7 +33,7 @@ export function QuickActions() {
   if (actions.length === 0) return null;
   return (
     <nav aria-label={t("dashboard.quick.label")} className="mb-6">
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-8">
         {actions.map(({ key, to, icon: Icon }) => (
           <li key={key}>
             <Link
@@ -41,7 +43,7 @@ export function QuickActions() {
               <span className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-md">
                 <Icon className="size-4" />
               </span>
-              <span className="leading-tight">{t(`dashboard.quick.${key}`)}</span>
+              <span className="min-w-0 leading-tight">{t(`dashboard.quick.${key}`)}</span>
             </Link>
           </li>
         ))}

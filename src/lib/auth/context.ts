@@ -2,7 +2,8 @@ import { createContext, useContext } from "react";
 
 import type { Me, MembershipInfo, SessionResponse } from "@/lib/api/types";
 
-export type AuthStatus = "loading" | "anonymous" | "authenticated";
+/** "signed_out": the person chose to leave, so whoever comes next must not land on their page. */
+export type AuthStatus = "loading" | "anonymous" | "signed_out" | "authenticated";
 export type LogoutReason = "manual" | "idle" | "expired";
 
 export type AuthContextValue = {
@@ -26,4 +27,9 @@ export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
   return ctx;
+}
+
+/** Students get their own space: their courses, not the school's management screens. */
+export function useIsStudent(): boolean {
+  return useAuth().membership?.roles.some((role) => role.key === "student") ?? false;
 }

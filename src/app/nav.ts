@@ -1,12 +1,18 @@
 import {
   Award,
   BookOpen,
+  BookOpenText,
   Building2,
   CalendarCheck,
+  CalendarDays,
   ClipboardPen,
   GraduationCap,
+  KeyRound,
   Landmark,
   LayoutDashboard,
+  Mail,
+  MessagesSquare,
+  NotebookPen,
   School,
   Settings,
   UserPlus,
@@ -26,10 +32,17 @@ export type ModuleKey =
   | "cashRegister"
   | "attendance"
   | "assessments"
-  | "results";
+  | "results"
+  | "messages"
+  | "courses"
+  | "homework"
+  | "forum"
+  | "agenda"
+  | "myResults"
+  | "signIns";
 
 /** Menu sections, in order: the menu reads as the school's day rather than a list of modules. */
-export const NAV_GROUPS = ["overview", "schoolLife", "teaching", "money", "office"] as const;
+export const NAV_GROUPS = ["overview", "learning", "schoolLife", "teaching", "money", "office"] as const;
 export type NavGroup = (typeof NAV_GROUPS)[number];
 
 export type NavItem = {
@@ -39,6 +52,8 @@ export type NavItem = {
   icon: LucideIcon;
   /** Visible when the user has any of these permissions. Empty = everyone. */
   anyOf: string[];
+  /** Only for students, or only for staff. Unset = both. */
+  only?: "student" | "staff";
   /** Delivery phase for modules that are not built yet. */
   phase?: number;
 };
@@ -46,6 +61,12 @@ export type NavItem = {
 // Every module of the Terms of Reference (§4), grouped by task.
 export const NAV_ITEMS: NavItem[] = [
   { key: "dashboard", group: "overview", to: "/", icon: LayoutDashboard, anyOf: [] },
+  { key: "messages", group: "overview", to: "/messages", icon: Mail, anyOf: ["messages.send"] },
+  { key: "courses", group: "learning", to: "/courses", icon: BookOpenText, anyOf: ["learning.view"] },
+  { key: "homework", group: "learning", to: "/homework", icon: NotebookPen, anyOf: ["learning.view"] },
+  { key: "forum", group: "learning", to: "/forum", icon: MessagesSquare, anyOf: ["learning.view"] },
+  { key: "agenda", group: "learning", to: "/calendar", icon: CalendarDays, anyOf: ["learning.view"] },
+  { key: "myResults", group: "learning", to: "/my-results", icon: Award, anyOf: ["learning.view"], only: "student" },
   { key: "enrollments", group: "schoolLife", to: "/enrollments", icon: UserPlus, anyOf: ["enrollments.view"] },
   { key: "students", group: "schoolLife", to: "/students", icon: GraduationCap, anyOf: ["students.view"] },
   {
@@ -63,6 +84,7 @@ export const NAV_ITEMS: NavItem[] = [
   { key: "finance", group: "money", to: "/finance", icon: Wallet, anyOf: ["finance.view"] },
   { key: "cashRegister", group: "money", to: "/cash-register", icon: Landmark, anyOf: ["cash.view"] },
   { key: "administration", group: "office", to: "/administration", icon: Building2, anyOf: ["administration.view"] },
+  { key: "signIns", group: "office", to: "/sign-ins", icon: KeyRound, anyOf: ["users.support"] },
   {
     key: "settings",
     group: "office",

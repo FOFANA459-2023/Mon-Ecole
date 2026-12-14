@@ -151,7 +151,7 @@ export function CashSessionPage() {
                     className={cn(
                       "flex justify-between gap-3",
                       difference < 0 && "text-destructive",
-                      difference > 0 && "text-amber-700",
+                      difference > 0 && "text-primary",
                     )}
                   >
                     <dt>{t("cash.difference")}</dt>

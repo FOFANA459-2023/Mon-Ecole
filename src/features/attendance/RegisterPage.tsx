@@ -155,7 +155,7 @@ export function RegisterPage() {
               key={student.enrollment}
               className={cn(
                 "grid gap-2 px-3 py-2.5 sm:grid-cols-[1fr_auto] sm:items-center",
-                editable && mark.status === null && "bg-amber-50/60 dark:bg-amber-950/20",
+                editable && mark.status === null && "bg-warning/10",
               )}
             >
               <div className="min-w-0">

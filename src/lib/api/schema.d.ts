@@ -81,6 +81,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/agenda/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The signed-in person's calendar: school events, homework, tests and exams. */
+        get: operations["agenda_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/announcements/": {
         parameters: {
             query?: never;
@@ -770,6 +787,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/courses/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Courses: the subjects of a class. A student sees theirs, a teacher those they teach or lead. */
+        get: operations["courses_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Courses: the subjects of a class. A student sees theirs, a teacher those they teach or lead. */
+        get: operations["courses_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/dashboard/summary/": {
         parameters: {
             query?: never;
@@ -1247,6 +1298,94 @@ export interface paths {
         patch: operations["fee_schedules_partial_update"];
         trace?: never;
     };
+    "/api/v1/forum/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        get: operations["forum_list"];
+        put?: never;
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        post: operations["forum_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forum/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        get: operations["forum_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description A moderator, or the author as long as nobody has replied. */
+        delete: operations["forum_destroy"];
+        options?: never;
+        head?: never;
+        /** @description The author corrects their words; a moderator pins or closes. A topic never moves. */
+        patch: operations["forum_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/forum/{id}/answer/{link_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Mark the reply that answers the question: whoever asked decides, or the teacher. */
+        post: operations["forum_answer_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forum/{id}/replies/{link_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        delete: operations["forum_replies_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/forum/{id}/reply/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The forum: questions in a course, or open to the whole school. Everyone who sees a topic may reply. */
+        post: operations["forum_reply_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/grade-categories/": {
         parameters: {
             query?: never;
@@ -1557,6 +1696,95 @@ export interface paths {
         patch: operations["guardians_partial_update"];
         trace?: never;
     };
+    "/api/v1/homework/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        get: operations["homework_list"];
+        put?: never;
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        post: operations["homework_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homework/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        get: operations["homework_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        delete: operations["homework_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        patch: operations["homework_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/homework/{id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        get: operations["homework_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homework/{id}/submissions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Every student of the class with what they handed in (and whoever left but had). */
+        get: operations["homework_submissions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homework/{id}/submit/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Hand in one's work, or tick it as done when it is handed in class. */
+        post: operations["homework_submit_create"];
+        /** @description Homework of the courses one sees, soonest first. Whoever runs the course sets it; students do it. */
+        delete: operations["homework_submit_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/{kind}/": {
         parameters: {
             query?: never;
@@ -1816,6 +2044,231 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["me_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/messages/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        get: operations["messages_list"];
+        put?: never;
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        post: operations["messages_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The message and its conversation. Reading it here does not mark it as read: `actions/` does. */
+        get: operations["messages_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description Move it to one's own "Deleted" folder. The other side keeps its copy. */
+        delete: operations["messages_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/{id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        get: operations["messages_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/{id}/reply-all/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Who "Reply all" would go to. */
+        get: operations["messages_reply_all_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/actions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Sort messages of one's own mailbox: ids that are not in it are left alone. */
+        post: operations["messages_actions_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/audiences/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The groups one may write to. */
+        get: operations["messages_audiences_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/drafts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Messages being written. Only their author ever sees them. */
+        get: operations["messages_drafts_list"];
+        put?: never;
+        /** @description Messages being written. Only their author ever sees them. */
+        post: operations["messages_drafts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/drafts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Messages being written. Only their author ever sees them. */
+        delete: operations["messages_drafts_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Messages being written. Only their author ever sees them. */
+        patch: operations["messages_drafts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/messages/empty-deleted/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        post: operations["messages_empty_deleted_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/folders/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        get: operations["messages_folders_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/people/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Find someone to write to, by name, or by id (`ids=3,8`: a "write to the teacher" button). */
+        get: operations["messages_people_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/messages/unread-count/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The internal mailbox. Nobody reads a message they neither sent nor received: not even the Director. */
+        get: operations["messages_unread_count_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/my-results/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The signed-in student's published results: averages term by term, and their mark in each course. */
+        get: operations["my_results_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/notifications/": {
@@ -2414,6 +2867,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sign-ins/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["sign_ins_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sign-ins/{id}/new-password/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description A temporary password made by the system, shown only in this answer. The person is signed out
+         *     everywhere and chooses their own password at the next sign-in.
+         */
+        post: operations["sign_ins_new_password_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sign-ins/class-logins/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Sign-ins for the students of a class who have none: call again while `remaining` is above zero. */
+        post: operations["sign_ins_class_logins_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sign-ins/classes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The current year's classes, with how many students still have no sign-in. */
+        get: operations["sign_ins_classes_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/staff/": {
         parameters: {
             query?: never;
@@ -2809,6 +3332,28 @@ export interface paths {
         patch: operations["students_guardians_partial_update"];
         trace?: never;
     };
+    "/api/v1/students/{id}/login/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create the student's sign-in, or give them a new temporary password (shown only in this answer). */
+        post: operations["students_login_create"];
+        /**
+         * @description CRUD for school-owned records: scoped to the current school, audited on every write.
+         *
+         *     Subclasses set `queryset`, `serializer_class`, `required_permissions` and `audit_module`.
+         */
+        delete: operations["students_login_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/students/{id}/photo/": {
         parameters: {
             query?: never;
@@ -2845,6 +3390,26 @@ export interface paths {
          *     Subclasses set `queryset`, `serializer_class`, `required_permissions` and `audit_module`.
          */
         post: operations["students_restore_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students/class-logins/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Sign-ins for the students of a class who have none, a few at a time (hashing passwords is slow on
+         *     purpose): call again while `remaining` is above zero.
+         */
+        post: operations["students_class_logins_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2927,6 +3492,40 @@ export interface paths {
          *     Subclasses set `queryset`, `serializer_class`, `required_permissions` and `audit_module`.
          */
         patch: operations["subjects_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/file/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One student's work: its file (for them and for whoever runs the course) and the teacher's comment. */
+        get: operations["submissions_file_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/submissions/{id}/review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description One student's work: its file (for them and for whoever runs the course) and the teacher's comment. */
+        post: operations["submissions_review_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/terms/": {
@@ -3134,13 +3733,22 @@ export interface components {
          * @enum {string}
          */
         AccountStatusEnum: "active" | "pending" | "expired";
-        /**
-         * @description * `suspend` - suspend
-         *     * `restore` - restore
-         *     * `remove` - remove
-         * @enum {string}
-         */
-        ActionEnum: "suspend" | "restore" | "remove";
+        AgendaItem: {
+            type: components["schemas"]["TypeEnum"];
+            id: number;
+            kind: string;
+            title: string;
+            /** Format: date */
+            date: string;
+            /** Format: date */
+            end_date: string;
+            /** Format: time */
+            time: string | null;
+            done: boolean;
+            course: number | null;
+            subject_name: string;
+            class_name: string;
+        };
         Announcement: {
             readonly id: number;
             title: string;
@@ -3148,6 +3756,8 @@ export interface components {
             priority?: components["schemas"]["PriorityEnum"];
             roles?: number[];
             readonly role_names: string[];
+            /** @description Students read it too. */
+            for_students?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -3165,6 +3775,8 @@ export interface components {
             body: string;
             priority?: components["schemas"]["PriorityEnum"];
             roles?: number[];
+            /** @description Students read it too. */
+            for_students?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -3225,6 +3837,33 @@ export interface components {
          * @enum {string}
          */
         AttendanceStatusEnum: "present" | "absent" | "late" | "excused";
+        Audience: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+            readonly label: string;
+        };
+        /**
+         * @description * `everyone` - everyone
+         *     * `students` - students
+         *     * `teachers` - teachers
+         *     * `staff` - staff
+         *     * `class` - class
+         *     * `my_teachers` - my_teachers
+         *     * `office` - office
+         *     * `user` - user
+         * @enum {string}
+         */
+        AudienceKindEnum: "everyone" | "students" | "teachers" | "staff" | "class" | "my_teachers" | "office" | "user";
+        AudienceOption: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+            readonly label: string;
+            count: number;
+        };
+        AudienceRequest: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+        };
         AuditLog: {
             readonly id: number;
             readonly action: string;
@@ -3283,6 +3922,17 @@ export interface components {
         BackupStatusEnum: "running" | "done" | "failed" | "expired";
         /** @enum {unknown} */
         BlankEnum: "";
+        /**
+         * @description * `` -
+         *     * `self` - self
+         *     * `platform` - platform
+         *     * `director` - director
+         *     * `manager` - manager
+         *     * `other_school` - other_school
+         *     * `suspended` - suspended
+         * @enum {string}
+         */
+        BlockedEnum: "self" | "platform" | "director" | "manager" | "other_school" | "suspended";
         CalendarEvent: {
             readonly id: number;
             title: string;
@@ -3495,6 +4145,14 @@ export interface components {
             capacity?: number | null;
             status?: components["schemas"]["ArchiveStatusEnum"];
         };
+        ClassLoginsRequest: {
+            class_group: number;
+        };
+        ClassLoginsResult: {
+            logins: components["schemas"]["NewLogin"][];
+            /** @description Students of the class still without a sign-in. */
+            remaining: number;
+        };
         ClassMonth: {
             class_group: number;
             class_name: string;
@@ -3542,10 +4200,103 @@ export interface components {
             enrollment: number;
             comment: string;
         };
+        ComposeRequest: {
+            to?: components["schemas"]["AudienceRequest"][];
+            cc?: components["schemas"]["AudienceRequest"][];
+            reply_to?: number | null;
+            forward_of?: number | null;
+            draft?: number | null;
+            subject: string;
+            body: string;
+            /** Format: binary */
+            file?: string | null;
+        };
         CopySetupRequest: {
             source: number;
             /** @default false */
             with_assessments: boolean;
+        };
+        Course: {
+            id: number;
+            subject_name: string;
+            subject_code: string;
+            class_group: number;
+            class_name: string;
+            level_name: string;
+            /** Format: decimal */
+            coefficient: string;
+            /** Format: decimal */
+            weekly_hours: string | null;
+            teacher_name: string;
+            /** @description To write to them; null = no account. */
+            teacher_user: number | null;
+            students: number;
+            homework_this_week: number;
+            next_homework: components["schemas"]["NextHomework"] | null;
+            next_exam: components["schemas"]["NextExam"] | null;
+            /** @description Open forum questions nobody has replied to. */
+            unanswered: number;
+            /** Format: decimal */
+            mark: string | null;
+            mark_term: string;
+            /** Format: decimal */
+            mark_out_of: string | null;
+            marks: components["schemas"]["TermMark"][];
+            can_manage: boolean;
+        };
+        CourseAssessment: {
+            id: number;
+            name: string;
+            category: string;
+            /** Format: date */
+            date: string | null;
+            /** Format: decimal */
+            max_score: string;
+            term: number;
+            term_name: string;
+            published: boolean;
+            gradebook: number | null;
+            /** Format: decimal */
+            score: string | null;
+            excused: boolean;
+            comment: string;
+        };
+        CourseDetail: {
+            id: number;
+            subject_name: string;
+            subject_code: string;
+            class_group: number;
+            class_name: string;
+            level_name: string;
+            /** Format: decimal */
+            coefficient: string;
+            /** Format: decimal */
+            weekly_hours: string | null;
+            teacher_name: string;
+            /** @description To write to them; null = no account. */
+            teacher_user: number | null;
+            students: number;
+            homework_this_week: number;
+            next_homework: components["schemas"]["NextHomework"] | null;
+            next_exam: components["schemas"]["NextExam"] | null;
+            /** @description Open forum questions nobody has replied to. */
+            unanswered: number;
+            /** Format: decimal */
+            mark: string | null;
+            mark_term: string;
+            /** Format: decimal */
+            mark_out_of: string | null;
+            marks: components["schemas"]["TermMark"][];
+            can_manage: boolean;
+            assessments: components["schemas"]["CourseAssessment"][];
+        };
+        CourseMarks: {
+            id: number;
+            subject_name: string;
+            teacher_name: string;
+            /** Format: decimal */
+            coefficient: string;
+            marks: components["schemas"]["TermMark"][];
         };
         /**
          * @description * `preschool` - Preschool
@@ -3603,10 +4354,17 @@ export interface components {
             /** @description False: suspended by the platform owner. */
             is_active: boolean;
         };
+        /**
+         * @description * `suspend` - suspend
+         *     * `restore` - restore
+         *     * `remove` - remove
+         * @enum {string}
+         */
+        DirectorActionActionEnum: "suspend" | "restore" | "remove";
         DirectorActionRequest: {
             /** @description The Director's id, as listed in `directors`. */
             user_id: number;
-            action: components["schemas"]["ActionEnum"];
+            action: components["schemas"]["DirectorActionActionEnum"];
         };
         DirectorPasswordRequest: {
             /** @description The Director's id, as listed in `directors`. */
@@ -3665,6 +4423,39 @@ export interface components {
             title?: string;
             /** Format: binary */
             file: string;
+        };
+        Draft: {
+            readonly id: number;
+            mode?: components["schemas"]["ModeEnum"];
+            origin?: number | null;
+            to?: components["schemas"]["DraftAudience"][];
+            cc?: components["schemas"]["DraftAudience"][];
+            subject?: string;
+            body?: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        /** @description As the author picked it. Sending checks it again: a draft gives no right to write to anyone. */
+        DraftAudience: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+            /** @default  */
+            label: string;
+        };
+        /** @description As the author picked it. Sending checks it again: a draft gives no right to write to anyone. */
+        DraftAudienceRequest: {
+            kind: components["schemas"]["AudienceKindEnum"];
+            id?: number | null;
+            /** @default  */
+            label: string;
+        };
+        DraftRequest: {
+            mode?: components["schemas"]["ModeEnum"];
+            origin?: number | null;
+            to?: components["schemas"]["DraftAudienceRequest"][];
+            cc?: components["schemas"]["DraftAudienceRequest"][];
+            subject?: string;
+            body?: string;
         };
         EnrollExistingRequest: {
             student: number;
@@ -3836,6 +4627,21 @@ export interface components {
             amount: string;
             installments?: components["schemas"]["InstallmentRequest"][];
         };
+        FeedbackRequest: {
+            feedback: string;
+        };
+        FolderCounts: {
+            unread: number;
+            drafts: number;
+        };
+        /**
+         * @description * `inbox` - inbox
+         *     * `sent` - sent
+         *     * `archive` - archive
+         *     * `deleted` - deleted
+         * @enum {string}
+         */
+        FolderEnum: "inbox" | "sent" | "archive" | "deleted";
         FollowUpRequest: {
             /** @description What was done: call to the family, meeting... */
             note: string;
@@ -4068,6 +4874,55 @@ export interface components {
             id: number;
             name: string;
         };
+        Homework: {
+            readonly id: number;
+            class_subject: number;
+            readonly subject_name: string;
+            readonly class_name: string;
+            readonly teacher_name: string;
+            title: string;
+            instructions?: string;
+            /** Format: date-time */
+            due_at: string;
+            /** @description Handed in here. Otherwise students hand it in class and only tick it as done. */
+            online?: boolean;
+            readonly attachment_name: string;
+            readonly can_manage: boolean;
+            /**
+             * @description For the signed-in student.
+             *
+             *     * `todo` - todo
+             *     * `late` - late
+             *     * `done` - done
+             */
+            readonly status: (components["schemas"]["HomeworkStatusEnum"] | components["schemas"]["NullEnum"]) | null;
+            readonly submission: components["schemas"]["MySubmission"] | null;
+            readonly handed_in: number | null;
+            readonly reviewed: number | null;
+            readonly expected: number | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        HomeworkRequest: {
+            class_subject: number;
+            title: string;
+            instructions?: string;
+            /** Format: date-time */
+            due_at: string;
+            /** @description Handed in here. Otherwise students hand it in class and only tick it as done. */
+            online?: boolean;
+            /** Format: binary */
+            file?: string | null;
+            /** @default false */
+            remove_file: boolean;
+        };
+        /**
+         * @description * `todo` - todo
+         *     * `late` - late
+         *     * `done` - done
+         * @enum {string}
+         */
+        HomeworkStatusEnum: "todo" | "late" | "done";
         ImportUploadRequest: {
             /** Format: binary */
             file: string;
@@ -4299,6 +5154,23 @@ export interface components {
             login: string;
             password: string;
         };
+        /**
+         * @description * `read` - read
+         *     * `unread` - unread
+         *     * `flag` - flag
+         *     * `unflag` - unflag
+         *     * `archive` - archive
+         *     * `inbox` - inbox
+         *     * `delete` - delete
+         *     * `restore` - restore
+         *     * `purge` - purge
+         * @enum {string}
+         */
+        MailActionActionEnum: "read" | "unread" | "flag" | "unflag" | "archive" | "inbox" | "delete" | "restore" | "purge";
+        MailActionRequest: {
+            ids: number[];
+            action: components["schemas"]["MailActionActionEnum"];
+        };
         ManualInvoiceLineRequest: {
             category: number;
             description: string;
@@ -4370,12 +5242,42 @@ export interface components {
             min: string;
             label: string;
         };
+        Message: {
+            readonly id: number;
+            subject: string;
+            readonly excerpt: string;
+            readonly sender: components["schemas"]["Person"];
+            readonly audiences: components["schemas"]["Audience"][];
+            readonly cc: components["schemas"]["Audience"][];
+            readonly is_mine: boolean;
+            readonly folder: components["schemas"]["FolderEnum"];
+            readonly read: boolean;
+            readonly flagged: boolean;
+            readonly recipients_count: number | null;
+            readonly read_count: number | null;
+            attachment_name?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /** @description The message, and the conversation it belongs to, oldest first. */
+        MessageDetail: {
+            id: number;
+            subject: string;
+            messages: components["schemas"]["ThreadMessage"][];
+        };
         /**
          * @description * `exclude` - Leave missing marks out of the average
          *     * `zero` - Count missing marks as zero
          * @enum {string}
          */
         MissingPolicyEnum: "exclude" | "zero";
+        /**
+         * @description * `new` - New
+         *     * `reply` - Reply
+         *     * `forward` - Forward
+         * @enum {string}
+         */
+        ModeEnum: "new" | "reply" | "forward";
         MonthStudent: {
             present: number;
             absent: number;
@@ -4386,6 +5288,21 @@ export interface components {
             student_name: string;
             days: components["schemas"]["DayStatus"][];
         };
+        MyResults: {
+            results: components["schemas"]["StudentResults"] | null;
+            courses: components["schemas"]["CourseMarks"][];
+        };
+        MySubmission: {
+            readonly id: number;
+            text?: string;
+            attachment_name?: string;
+            /** Format: date-time */
+            submitted_at?: string;
+            readonly late: boolean;
+            feedback?: string;
+            /** Format: date-time */
+            reviewed_at?: string | null;
+        };
         NewDirectorRequest: {
             first_name: string;
             last_name: string;
@@ -4393,6 +5310,19 @@ export interface components {
             email: string;
             /** @default  */
             phone: string;
+        };
+        /** @description Shown once: the temporary password is not stored anywhere readable. */
+        NewLogin: {
+            student: number;
+            full_name: string;
+            username: string;
+            temporary_password: string;
+        };
+        /** @description Shown once: the temporary password is not stored anywhere readable. */
+        NewPassword: {
+            name: string;
+            login: string;
+            temporary_password: string;
         };
         NewStudentRequest: {
             student_number?: string;
@@ -4407,6 +5337,18 @@ export interface components {
             email?: string;
             address?: string;
             notes?: string;
+        };
+        NextExam: {
+            id: number;
+            name: string;
+            /** Format: date */
+            date: string;
+        };
+        NextHomework: {
+            id: number;
+            title: string;
+            /** Format: date-time */
+            due_at: string;
         };
         Notification: {
             readonly id: number;
@@ -4429,9 +5371,11 @@ export interface components {
          *     * `absence_alert` - Students absent too often
          *     * `payments_overdue` - Payments overdue
          *     * `exam_soon` - Upcoming exams
+         *     * `homework` - Homework: new, handed in, commented
+         *     * `forum` - Forum: questions and answers
          * @enum {string}
          */
-        NotificationKindEnum: "announcement" | "announcement_important" | "grades_submitted" | "grades_sent_back" | "grades_published" | "absence_alert" | "payments_overdue" | "exam_soon";
+        NotificationKindEnum: "announcement" | "announcement_important" | "grades_submitted" | "grades_sent_back" | "grades_published" | "absence_alert" | "payments_overdue" | "exam_soon" | "homework" | "forum";
         /** @enum {unknown} */
         NullEnum: null;
         /**
@@ -4577,6 +5521,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["ClassGroup"][];
         };
+        PaginatedDraftList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Draft"][];
+        };
         PaginatedEnrollmentList: {
             /** @example 123 */
             count: number;
@@ -4652,6 +5611,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Guardian"][];
         };
+        PaginatedHomeworkList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Homework"][];
+        };
         PaginatedInvoiceListList: {
             /** @example 123 */
             count: number;
@@ -4681,6 +5655,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Member"][];
+        };
+        PaginatedMessageList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Message"][];
         };
         PaginatedNotificationList: {
             /** @example 123 */
@@ -4757,6 +5746,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Refund"][];
         };
+        PaginatedSignInList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["SignIn"][];
+        };
         PaginatedStaffList: {
             /** @example 123 */
             count: number;
@@ -4817,6 +5821,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Subject"][];
         };
+        PaginatedTopicList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Topic"][];
+        };
         PatchedAcademicYearRequest: {
             /** @description e.g. 2026-2027 */
             name?: string;
@@ -4832,6 +5851,8 @@ export interface components {
             body?: string;
             priority?: components["schemas"]["PriorityEnum"];
             roles?: number[];
+            /** @description Students read it too. */
+            for_students?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -4894,6 +5915,14 @@ export interface components {
             name?: string;
             description?: string;
             head?: number | null;
+        };
+        PatchedDraftRequest: {
+            mode?: components["schemas"]["ModeEnum"];
+            origin?: number | null;
+            to?: components["schemas"]["DraftAudienceRequest"][];
+            cc?: components["schemas"]["DraftAudienceRequest"][];
+            subject?: string;
+            body?: string;
         };
         PatchedEnrollmentRequest: {
             /** Format: date */
@@ -4968,6 +5997,19 @@ export interface components {
             email?: string;
             address?: string;
             occupation?: string;
+        };
+        PatchedHomeworkRequest: {
+            class_subject?: number;
+            title?: string;
+            instructions?: string;
+            /** Format: date-time */
+            due_at?: string;
+            /** @description Handed in here. Otherwise students hand it in class and only tick it as done. */
+            online?: boolean;
+            /** Format: binary */
+            file?: string | null;
+            /** @default false */
+            remove_file: boolean;
         };
         PatchedLevelRequest: {
             name?: string;
@@ -5075,6 +6117,14 @@ export interface components {
             start_date?: string;
             /** Format: date */
             end_date?: string;
+        };
+        PatchedTopicRequest: {
+            class_subject?: number | null;
+            title?: string;
+            body?: string;
+            pinned?: boolean;
+            /** @description No more replies. */
+            closed?: boolean;
         };
         /** @description A payment with how much of it paid invoices (the queryset is annotated by selectors.with_allocated). */
         Payment: {
@@ -5186,6 +6236,12 @@ export interface components {
          * @enum {string}
          */
         PaymentStatusEnum: "paid" | "partial" | "unpaid" | "overdue" | "cancelled";
+        Person: {
+            id: number | null;
+            name: string;
+            role: components["schemas"]["RoleEnum"];
+            detail: string;
+        };
         PhotoRequest: {
             /** Format: binary */
             file: string;
@@ -5414,6 +6470,22 @@ export interface components {
          * @enum {string}
          */
         RelationshipEnum: "father" | "mother" | "guardian" | "other";
+        Reply: {
+            id: number;
+            author: components["schemas"]["Person"];
+            body: string;
+            is_answer: boolean;
+            /** Format: date-time */
+            created_at: string;
+            can_delete: boolean;
+        };
+        ReplyAll: {
+            to: components["schemas"]["Audience"][];
+            cc: components["schemas"]["Audience"][];
+        };
+        ReplyInputRequest: {
+            body: string;
+        };
         /** @description Report cards for many classes at once: one class, a level or (neither) the whole school year. */
         ReportCardJobRequest: {
             academic_year: number;
@@ -5479,6 +6551,16 @@ export interface components {
             key?: string;
             name: string;
         };
+        /**
+         * @description * `student` - student
+         *     * `teacher` - teacher
+         *     * `staff` - staff
+         *     * `director` - director
+         *     * `platform` - platform
+         *     * `former` - former
+         * @enum {string}
+         */
+        RoleEnum: "student" | "teacher" | "staff" | "director" | "platform" | "former";
         RoleRequest: {
             name: string;
             description?: string;
@@ -5620,6 +6702,56 @@ export interface components {
             passed: boolean | null;
             missing: number;
         };
+        SignIn: {
+            id: number;
+            name: string;
+            is_student: boolean;
+            roles: string[];
+            /** @description A student's class. */
+            class_name: string;
+            /** @description What the person types to sign in: a username or an email. */
+            login: string;
+            /**
+             * @description temporary: a temporary password they have not replaced yet; expired: it is no longer valid; unconfirmed: the invitation email was never opened.
+             *
+             *     * `active` - active
+             *     * `temporary` - temporary
+             *     * `expired` - expired
+             *     * `unconfirmed` - unconfirmed
+             *     * `suspended` - suspended
+             */
+            status: components["schemas"]["SignInStatusEnum"];
+            /** Format: date-time */
+            last_login: string | null;
+            /**
+             * @description Why this person's password cannot be reset here; empty when it can.
+             *
+             *     * `` -
+             *     * `self` - self
+             *     * `platform` - platform
+             *     * `director` - director
+             *     * `manager` - manager
+             *     * `other_school` - other_school
+             *     * `suspended` - suspended
+             */
+            blocked: components["schemas"]["BlockedEnum"] | components["schemas"]["BlankEnum"];
+        };
+        SignInClass: {
+            id: number;
+            name: string;
+            students: number;
+            /** @description Students of the class without a sign-in. */
+            missing: number;
+        };
+        /**
+         * @description * `active` - active
+         *     * `temporary` - temporary
+         *     * `expired` - expired
+         *     * `unconfirmed` - unconfirmed
+         *     * `suspended` - suspended
+         * @enum {string}
+         */
+        SignInStatusEnum: "active" | "temporary" | "expired" | "unconfirmed" | "suspended";
         SourceTotal: {
             source: components["schemas"]["CashSourceEnum"];
             direction: components["schemas"]["CashDirectionEnum"];
@@ -5758,6 +6890,7 @@ export interface components {
             readonly photo_url: string | null;
             readonly current_enrollment: components["schemas"]["EnrollmentBrief"] | null;
             readonly primary_guardian: components["schemas"]["PrimaryGuardian"] | null;
+            readonly activity: components["schemas"]["StudentActivity"] | null;
             place_of_birth?: string;
             nationality?: string;
             email?: string;
@@ -5769,6 +6902,7 @@ export interface components {
             readonly created_at: string;
             readonly guardians: components["schemas"]["GuardianLink"][];
             readonly enrollments: components["schemas"]["EnrollmentBrief"][];
+            readonly login: components["schemas"]["StudentLogin"] | null;
         };
         StudentAccount: {
             student: number;
@@ -5794,6 +6928,11 @@ export interface components {
              */
             credit: string;
             open_lines: components["schemas"]["OpenLine"][];
+        };
+        StudentActivity: {
+            has_login: boolean;
+            /** Format: date-time */
+            last_login: string | null;
         };
         StudentAttendance: {
             present: number;
@@ -5855,6 +6994,15 @@ export interface components {
             readonly photo_url: string | null;
             readonly current_enrollment: components["schemas"]["EnrollmentBrief"] | null;
             readonly primary_guardian: components["schemas"]["PrimaryGuardian"] | null;
+            readonly activity: components["schemas"]["StudentActivity"] | null;
+        };
+        /** @description The student's sign-in, as the school sees it. */
+        StudentLogin: {
+            username: string;
+            is_active: boolean;
+            /** Format: date-time */
+            last_login: string | null;
+            must_change_password: boolean;
         };
         StudentRequest: {
             student_number?: string;
@@ -5908,6 +7056,18 @@ export interface components {
             default_coefficient?: string;
             is_active?: boolean;
         };
+        /** @description One student of the class, whether or not they handed something in. */
+        SubmissionRow: {
+            student: number;
+            student_name: string;
+            submission: components["schemas"]["MySubmission"] | null;
+        };
+        SubmitRequest: {
+            /** @default  */
+            text: string;
+            /** Format: binary */
+            file?: string | null;
+        };
         TeachingItemRequest: {
             class_group: number;
             subject: number;
@@ -5928,6 +7088,13 @@ export interface components {
             /** Format: date */
             end_date: string;
         };
+        TermMark: {
+            term: number;
+            term_name: string;
+            /** Format: decimal */
+            mark: string | null;
+            rank: number | null;
+        };
         TermRequest: {
             academic_year: number;
             name: string;
@@ -5938,13 +7105,90 @@ export interface components {
             /** Format: date */
             end_date: string;
         };
+        ThreadMessage: {
+            readonly id: number;
+            subject: string;
+            readonly excerpt: string;
+            readonly sender: components["schemas"]["Person"];
+            readonly audiences: components["schemas"]["Audience"][];
+            readonly cc: components["schemas"]["Audience"][];
+            readonly is_mine: boolean;
+            readonly folder: components["schemas"]["FolderEnum"];
+            readonly read: boolean;
+            readonly flagged: boolean;
+            readonly recipients_count: number | null;
+            readonly read_count: number | null;
+            attachment_name?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            body: string;
+        };
+        Topic: {
+            readonly id: number;
+            class_subject?: number | null;
+            readonly subject_name: string;
+            readonly class_name: string;
+            title: string;
+            body: string;
+            readonly author: components["schemas"]["Person"];
+            pinned?: boolean;
+            /** @description No more replies. */
+            closed?: boolean;
+            readonly replies_count: number;
+            readonly answered: boolean;
+            readonly can_moderate: boolean;
+            readonly is_mine: boolean;
+            /** Format: date-time */
+            readonly last_activity_at: string;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        TopicDetail: {
+            readonly id: number;
+            class_subject?: number | null;
+            readonly subject_name: string;
+            readonly class_name: string;
+            title: string;
+            body: string;
+            readonly author: components["schemas"]["Person"];
+            pinned?: boolean;
+            /** @description No more replies. */
+            closed?: boolean;
+            readonly replies_count: number;
+            readonly answered: boolean;
+            readonly can_moderate: boolean;
+            readonly is_mine: boolean;
+            /** Format: date-time */
+            readonly last_activity_at: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly replies: components["schemas"]["Reply"][];
+        };
+        TopicRequest: {
+            class_subject?: number | null;
+            title: string;
+            body: string;
+            pinned?: boolean;
+            /** @description No more replies. */
+            closed?: boolean;
+        };
         Totals: {
             present: number;
             absent: number;
             late: number;
             excused: number;
         };
+        /**
+         * @description * `event` - event
+         *     * `homework` - homework
+         *     * `assessment` - assessment
+         * @enum {string}
+         */
+        TypeEnum: "event" | "homework" | "assessment";
         UnreadCount: {
+            unread: number;
+        };
+        UnreadMessages: {
             unread: number;
         };
         VerifyEmailRequest: {
@@ -6110,6 +7354,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AcademicYear"];
+                };
+            };
+        };
+    };
+    agenda_list: {
+        parameters: {
+            query: {
+                date_from: string;
+                date_to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgendaItem"][];
                 };
             };
         };
@@ -7513,6 +8779,54 @@ export interface operations {
             };
         };
     };
+    courses_list: {
+        parameters: {
+            query?: {
+                /** @description Staff only (default: current). */
+                academic_year?: number;
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Course"][];
+                };
+            };
+        };
+    };
+    courses_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this class subject. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseDetail"];
+                };
+            };
+        };
+    };
     dashboard_summary_retrieve: {
         parameters: {
             query?: {
@@ -8456,6 +9770,206 @@ export interface operations {
             };
         };
     };
+    forum_list: {
+        parameters: {
+            query?: {
+                course?: number;
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                scope?: "courses" | "school";
+                /** @description A search term. */
+                search?: string;
+                show?: "mine" | "unanswered";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedTopicList"];
+                };
+            };
+        };
+    };
+    forum_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TopicRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TopicRequest"];
+                "multipart/form-data": components["schemas"]["TopicRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
+    forum_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this forum topic. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
+    forum_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this forum topic. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    forum_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this forum topic. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedTopicRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedTopicRequest"];
+                "multipart/form-data": components["schemas"]["PatchedTopicRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
+    forum_answer_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this forum topic. */
+                id: number;
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
+    forum_replies_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this forum topic. */
+                id: number;
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    forum_reply_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this forum topic. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplyInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReplyInputRequest"];
+                "multipart/form-data": components["schemas"]["ReplyInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicDetail"];
+                };
+            };
+        };
+    };
     grade_categories_list: {
         parameters: {
             query?: {
@@ -9043,6 +10557,231 @@ export interface operations {
             };
         };
     };
+    homework_list: {
+        parameters: {
+            query?: {
+                /** @description Staff only (default: current). */
+                academic_year?: number;
+                course?: number;
+                due_from?: string;
+                due_to?: string;
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedHomeworkList"];
+                };
+            };
+        };
+    };
+    homework_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeworkRequest"];
+                "multipart/form-data": components["schemas"]["HomeworkRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["HomeworkRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homework"];
+                };
+            };
+        };
+    };
+    homework_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homework"];
+                };
+            };
+        };
+    };
+    homework_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    homework_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedHomeworkRequest"];
+                "multipart/form-data": components["schemas"]["PatchedHomeworkRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedHomeworkRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homework"];
+                };
+            };
+        };
+    };
+    homework_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    homework_submissions_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmissionRow"][];
+                };
+            };
+        };
+    };
+    homework_submit_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["SubmitRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homework"];
+                };
+            };
+        };
+    };
+    homework_submit_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this homework. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     imports_create: {
         parameters: {
             query?: never;
@@ -9531,6 +11270,381 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    messages_list: {
+        parameters: {
+            query?: {
+                box?: "all" | "archive" | "deleted" | "flagged" | "inbox" | "sent";
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                search?: string;
+                show?: "files" | "flagged" | "unread";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMessageList"];
+                };
+            };
+        };
+    };
+    messages_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComposeRequest"];
+                "multipart/form-data": components["schemas"]["ComposeRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDetail"];
+                };
+            };
+        };
+    };
+    messages_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this message. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessageDetail"];
+                };
+            };
+        };
+    };
+    messages_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this message. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messages_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this message. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    messages_reply_all_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this message. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReplyAll"];
+                };
+            };
+        };
+    };
+    messages_actions_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MailActionRequest"];
+                "multipart/form-data": components["schemas"]["MailActionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MailActionRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messages_audiences_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AudienceOption"][];
+                };
+            };
+        };
+    };
+    messages_drafts_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDraftList"];
+                };
+            };
+        };
+    };
+    messages_drafts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DraftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DraftRequest"];
+                "multipart/form-data": components["schemas"]["DraftRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Draft"];
+                };
+            };
+        };
+    };
+    messages_drafts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this message draft. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messages_drafts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this message draft. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDraftRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedDraftRequest"];
+                "multipart/form-data": components["schemas"]["PatchedDraftRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Draft"];
+                };
+            };
+        };
+    };
+    messages_empty_deleted_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messages_folders_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FolderCounts"];
+                };
+            };
+        };
+    };
+    messages_people_list: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Person"][];
+                };
+            };
+        };
+    };
+    messages_unread_count_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnreadMessages"];
+                };
+            };
+        };
+    };
+    my_results_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyResults"];
                 };
             };
         };
@@ -10706,6 +12820,106 @@ export interface operations {
             };
         };
     };
+    sign_ins_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description A search term. */
+                search?: string;
+                who?: "staff" | "students";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedSignInList"];
+                };
+            };
+        };
+    };
+    sign_ins_new_password_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this membership. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewPassword"];
+                };
+            };
+        };
+    };
+    sign_ins_class_logins_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassLoginsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassLoginsRequest"];
+                "multipart/form-data": components["schemas"]["ClassLoginsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassLoginsResult"];
+                };
+            };
+        };
+    };
+    sign_ins_classes_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignInClass"][];
+                };
+            };
+        };
+    };
     staff_list: {
         parameters: {
             query?: {
@@ -11435,6 +13649,49 @@ export interface operations {
             };
         };
     };
+    students_login_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this student. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewLogin"];
+                };
+            };
+        };
+    };
+    students_login_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this student. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     students_photo_create: {
         parameters: {
             query?: never;
@@ -11479,6 +13736,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Student"];
+                };
+            };
+        };
+    };
+    students_class_logins_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClassLoginsRequest"];
+                "multipart/form-data": components["schemas"]["ClassLoginsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ClassLoginsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassLoginsResult"];
                 };
             };
         };
@@ -11626,6 +13908,56 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Subject"];
+                };
+            };
+        };
+    };
+    submissions_file_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this submission. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    submissions_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this submission. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FeedbackRequest"];
+                "multipart/form-data": components["schemas"]["FeedbackRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MySubmission"];
                 };
             };
         };

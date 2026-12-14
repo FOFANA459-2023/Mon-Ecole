@@ -73,7 +73,10 @@ export function UserFormDialog({ open, onOpenChange, member }: Props) {
   const isDirector = member?.roles.some((r) => r.key === DIRECTOR) ?? false;
   // A Director's roles are the owner's to change; others never see the Director role.
   const lockedRoles = isDirector && !owner;
-  const roleChoices = (roles.data ?? []).filter((role) => owner || role.key !== DIRECTOR);
+  const roleChoices = (roles.data ?? []).filter(
+    // Students get their access from their record or the sign-ins page, never from here.
+    (role) => role.key !== "student" && (owner || role.key !== DIRECTOR),
+  );
 
   const onSubmit = form.handleSubmit(async (values) => {
     try {

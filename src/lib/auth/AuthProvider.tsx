@@ -41,12 +41,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [i18n],
   );
 
-  const clearSession = useCallback(() => {
+  const clearSession = useCallback((ended: AuthStatus = "anonymous") => {
     session.clear();
     queryClient.clear();
     setUser(null);
     setSchoolId(null);
-    setStatus("anonymous");
+    setStatus(ended);
   }, [queryClient]);
 
   const logout = useCallback(
@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch {
         // Already signed out on the server, or offline: clear locally anyway.
       } finally {
-        clearSession();
+        clearSession(reason === "manual" ? "signed_out" : "anonymous");
         loggingOut.current = false;
       }
       if (reason === "idle") toast.info(t("auth.idleLogout"));

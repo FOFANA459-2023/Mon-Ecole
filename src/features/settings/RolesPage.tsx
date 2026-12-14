@@ -245,9 +245,13 @@ export function RolesPage() {
               <span>{t("dashboard.permissionsCount", { count: role.permissions?.length ?? 0 })}</span>
             </CardContent>
             <CardFooter className="mt-auto gap-2">
-              <Button variant="outline" size="sm" onClick={() => setDialog({ open: true, role })}>
-                <Pencil /> {t("common.edit")}
-              </Button>
+              {role.key === "student" ? (
+                <p className="text-muted-foreground text-xs">{t("settings.roles.studentFixed")}</p>
+              ) : (
+                <Button variant="outline" size="sm" onClick={() => setDialog({ open: true, role })}>
+                  <Pencil /> {t("common.edit")}
+                </Button>
+              )}
               {!role.is_system && (
                 <Button variant="ghost" size="sm" className="text-destructive" onClick={() => setToDelete(role)}>
                   <Trash2 /> {t("common.delete")}

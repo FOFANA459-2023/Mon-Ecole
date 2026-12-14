@@ -2,20 +2,35 @@ import { AlertCircle, Loader2, SearchX } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import logo from "@/assets/brand/logo.webp";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
+/** The logo reduced to its essentials (cap, open book, the three-colour ring) for small sizes. */
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-8", className)}>
-      <rect width="32" height="32" rx="7" fill="currentColor" className="text-primary" />
-      <path d="M16 7 5 12.5 16 18l9-4.5V20h2v-7.5L16 7Z" fill="#5fd3b8" />
-      <path d="M10 16.2v4.3c0 1.7 2.7 3.5 6 3.5s6-1.8 6-3.5v-4.3L16 19.2l-6-3Z" fill="#fff" />
+    <svg viewBox="0 0 64 64" aria-hidden="true" className={cn("size-8", className)}>
+      <circle cx="32" cy="32" r="30" fill="#fff" />
+      <g fill="none" strokeWidth="4" strokeLinecap="round">
+      <path d="M6.6 43.8A28 28 0 0 1 18 7.8" stroke="#e1050c" />
+      <path d="M18 7.8A28 28 0 0 1 46 7.8" stroke="#fbc800" />
+      <path d="M46 7.8A28 28 0 0 1 46 56.2" stroke="#07893f" />
+      <path d="M46 56.2A28 28 0 0 1 6.6 43.8" stroke="#fbc800" />
+      </g>
+      <path d="M32 14 11 23l21 9 21-9z" fill="#01245a" />
+      <path d="M21 29.5v5.2c0 2.8 5 5 11 5s11-2.2 11-5v-5.2L32 34.3z" fill="#01245a" />
+      <path d="M14.5 24.8v9" stroke="#01245a" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M32 50.5c-4.5-4.2-11-5.3-18.5-4.3l3.8-6.2c5.8-.3 11 1.3 14.7 5 3.7-3.7 8.9-5.3 14.7-5l3.8 6.2c-7.5-1-14 .1-18.5 4.3z" fill="#01245a" />
     </svg>
   );
+}
+
+/** The full logo, for the places with room to read it. */
+export function BrandLogo({ className }: { className?: string }) {
+  return <img src={logo} alt="Mon École" width={640} height={640} className={cn("size-48", className)} />;
 }
 
 export function PageHeader({

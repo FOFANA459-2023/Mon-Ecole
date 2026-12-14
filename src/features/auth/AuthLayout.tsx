@@ -2,26 +2,19 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { LanguageMenu } from "@/app/layout/Topbar";
-import { BrandMark } from "@/components/common";
+import { BrandLogo, BrandMark } from "@/components/common";
 
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   const { t } = useTranslation();
   return (
     <div className="grid min-h-svh lg:grid-cols-[1.05fr_1fr]">
       <section className="bg-sidebar relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col">
-        <div className="flex items-center gap-3">
-          <BrandMark className="size-10" />
-          <span className="text-xl font-semibold tracking-tight">{t("app.name")}</span>
-        </div>
-        <div className="mt-auto max-w-md">
+        <BrandLogo className="m-auto size-80 xl:size-96" />
+        <div className="max-w-md">
           <p className="text-3xl leading-tight font-semibold">{t("app.tagline")}</p>
           <p className="text-sidebar-foreground/75 mt-4">{t("app.description")}</p>
         </div>
-        <div
-          aria-hidden="true"
-          className="bg-sidebar-primary/20 absolute -top-24 -right-24 size-80 rounded-full blur-3xl"
-        />
-        <div aria-hidden="true" className="bg-primary/40 absolute -bottom-32 left-10 size-96 rounded-full blur-3xl" />
+        <div aria-hidden="true" className="brand-line absolute inset-x-0 bottom-0 h-1" />
       </section>
 
       <section className="flex flex-col px-6 py-6 sm:px-10">

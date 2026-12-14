@@ -14,7 +14,7 @@ import { ChangePasswordForm } from "@/features/auth/ChangePasswordForm";
 import { api } from "@/lib/api/client";
 import type { Me } from "@/lib/api/types";
 import { PreferencesCard } from "@/features/notifications/PreferencesCard";
-import { useAuth } from "@/lib/auth/context";
+import { useAuth, useIsStudent } from "@/lib/auth/context";
 import { applyApiErrors } from "@/lib/forms";
 
 const FIELDS = ["first_name", "last_name", "phone", "language"] as const;
@@ -22,6 +22,7 @@ const FIELDS = ["first_name", "last_name", "phone", "language"] as const;
 export function AccountPage() {
   const { t, i18n } = useTranslation();
   const { user, membership, refreshUser } = useAuth();
+  const student = useIsStudent();
 
   const schema = useMemo(
     () =>
@@ -45,7 +46,9 @@ export function AccountPage() {
 
   const onSubmit = form.handleSubmit(async (values) => {
     try {
-      const me = await api.patch<Me>("/me/", values);
+      // A student's name is the one on their school record: the school changes it, not them.
+      const { phone, language } = values;
+      const me = await api.patch<Me>("/me/", student ? { phone, language } : values);
       await refreshUser();
       if (me.language !== i18n.language) await i18n.changeLanguage(me.language);
       toast.success(t("account.saved"));
@@ -69,14 +72,14 @@ export function AccountPage() {
             <form onSubmit={onSubmit} className="grid gap-4" noValidate>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={t("settings.users.firstName")} htmlFor="first_name" error={errors.first_name?.message}>
-                  <Input id="first_name" autoComplete="given-name" {...form.register("first_name")} />
+                  <Input id="first_name" autoComplete="given-name" disabled={student} {...form.register("first_name")} />
                 </Field>
                 <Field label={t("settings.users.lastName")} htmlFor="last_name" error={errors.last_name?.message}>
-                  <Input id="last_name" autoComplete="family-name" {...form.register("last_name")} />
+                  <Input id="last_name" autoComplete="family-name" disabled={student} {...form.register("last_name")} />
                 </Field>
               </div>
-              <Field label={t("auth.email")} htmlFor="email">
-                <Input id="email" value={user.email} disabled readOnly />
+              <Field label={t(student ? "studentLogin.username" : "auth.email")} htmlFor="email">
+                <Input id="email" value={student ? user.username : user.email} disabled readOnly />
               </Field>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={t("settings.users.phone")} htmlFor="phone" error={errors.phone?.message}>
