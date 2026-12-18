@@ -1,7 +1,8 @@
-import { Check, Languages, LogOut, Menu, Monitor, Moon, Sun, UserRound } from "lucide-react";
+import { Check, Languages, LogOut, Monitor, Moon, Sun, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
+import { BrandMark } from "@/components/common";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,8 +39,9 @@ export function LanguageMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label={t("common.language")}>
+        <Button variant="ghost" size="sm">
           <Languages />
+          <span className="sr-only">{t("common.language")}</span>
           <span className="uppercase">{i18n.language}</span>
         </Button>
       </DropdownMenuTrigger>
@@ -92,13 +94,13 @@ function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="h-9 gap-2 px-1.5" aria-label={user.full_name}>
-          <Avatar className="size-7">
+        <Button variant="ghost" className="h-9 gap-2 px-1.5">
+          <Avatar className="size-7" aria-hidden>
             <AvatarFallback className="bg-primary text-primary-foreground text-xs">
               {initials(user.full_name)}
             </AvatarFallback>
           </Avatar>
-          <span className="hidden max-w-40 truncate text-sm font-medium md:inline">{user.full_name}</span>
+          <span className="max-w-40 truncate text-sm font-medium max-xl:sr-only">{user.full_name}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
@@ -131,7 +133,7 @@ function UserMenu() {
   );
 }
 
-export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
+export function Topbar() {
   const { t } = useTranslation();
   // School members get notifications; the platform owner, who is not a member, has none.
   const { membership, canAny } = useAuth();
@@ -139,13 +141,20 @@ export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const student = useIsStudent();
   const records = !student && canAny(["students.view", "classes.view", "staff.view", "finance.view", "settings.manage"]);
   return (
-    <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-4 backdrop-blur sm:px-6 lg:px-8">
-      <Button variant="ghost" size="icon" className="lg:hidden" onClick={onOpenMenu} aria-label={t("nav.menu")}>
-        <Menu />
-      </Button>
+    <header className="bg-background/85 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-30 flex h-14 items-center gap-1.5 border-b px-4 backdrop-blur sm:gap-2 sm:px-6 lg:px-8">
+      {/* The menu wears this line on a large screen. */}
+      <div aria-hidden="true" className="brand-line absolute inset-x-0 top-0 h-1 lg:hidden" />
+      <Link
+        to="/"
+        aria-label={t("app.name")}
+        className="focus-visible:ring-ring mr-1 flex shrink-0 items-center gap-2 rounded-full outline-none focus-visible:ring-2 lg:hidden"
+      >
+        <BrandMark className="size-8" />
+        {!records && <span className="font-semibold tracking-tight">{t("app.name")}</span>}
+      </Link>
       {membership && records && <YearSwitcher />}
       {records && <SearchCommand />}
-      <div className="flex-1" />
+      <div className="ml-auto" />
       {membership && <NotificationsBell />}
       <div className="hidden items-center gap-2 sm:flex">
         <LanguageMenu />

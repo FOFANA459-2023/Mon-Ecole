@@ -85,8 +85,8 @@ export function StudentsPage() {
           </>
         }
       />
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_12rem_9rem_11rem]">
-        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} className="sm:col-span-2 lg:col-span-1" />
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-[1fr_12rem_9rem_11rem]">
+        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} className="col-span-2 lg:col-span-1" />
         <ClassSelect
           yearId={year?.id}
           value={toNumberOrNull(filters.class)}
@@ -148,7 +148,7 @@ export function StudentsPage() {
                               <Link
                                 to={`/students/${s.id}`}
                                 onClick={(e) => e.stopPropagation()}
-                                className="block truncate font-medium hover:underline"
+                                className="block font-medium hover:underline"
                               >
                                 {s.last_name.toUpperCase()} {s.first_name}
                               </Link>

@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { EmptyState, PageHeader, QueryError, Spinner } from "@/components/common";
+import { ToneIcon } from "@/components/tone";
+import type { Tone } from "@/lib/tones";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAnnouncements } from "@/features/administration/api";
@@ -18,9 +20,10 @@ import { HomeworkList } from "./HomeworkList";
 import { MonthCalendar } from "./MonthCalendar";
 
 /** A space of the platform with the one figure that matters in it. */
-function SpaceCard({ to, icon: Icon, title, figure, caption }: {
+function SpaceCard({ to, icon, tone, title, figure, caption }: {
   to: string;
   icon: LucideIcon;
+  tone: Tone;
   title: string;
   figure?: number;
   caption: string;
@@ -30,12 +33,10 @@ function SpaceCard({ to, icon: Icon, title, figure, caption }: {
       to={to}
       className="bg-card hover:border-primary/40 focus-visible:ring-ring flex items-center gap-3 rounded-xl border p-3 shadow-sm transition-colors outline-none focus-visible:ring-2 sm:p-4"
     >
-      <span className="bg-accent text-accent-foreground flex size-10 shrink-0 items-center justify-center rounded-lg">
-        <Icon className="size-5" aria-hidden />
-      </span>
+      <ToneIcon icon={icon} tone={tone} className="size-10 [&_svg]:size-5" />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold">{title}</span>
-        <span className="text-muted-foreground block truncate text-xs">{caption}</span>
+        <span className="block text-sm leading-snug font-semibold">{title}</span>
+        <span className="text-muted-foreground block text-xs">{caption}</span>
       </span>
       {figure !== undefined && figure > 0 && <span className="text-xl font-semibold tabular-nums">{figure}</span>}
     </Link>
@@ -124,6 +125,7 @@ export function StudentHome() {
         <SpaceCard
           to="/homework"
           icon={ClipboardPen}
+          tone="green"
           title={t("learning.homework")}
           figure={todo}
           caption={t("learning.home.todo", { count: todo })}
@@ -131,6 +133,7 @@ export function StudentHome() {
         <SpaceCard
           to="/forum"
           icon={MessagesSquare}
+          tone="navy"
           title={t("learning.forum")}
           figure={open}
           caption={t("learning.home.openQuestions", { count: open })}
@@ -138,11 +141,12 @@ export function StudentHome() {
         <SpaceCard
           to="/messages"
           icon={Mail}
+          tone="red"
           title={t("messages.title")}
           figure={mail}
           caption={t("learning.home.unreadMail", { count: mail })}
         />
-        <SpaceCard to="/my-results" icon={Award} title={t("learning.results.title")} caption={t("learning.home.results")} />
+        <SpaceCard to="/my-results" icon={Award} tone="gold" title={t("learning.results.title")} caption={t("learning.home.results")} />
       </nav>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="grid min-w-0 gap-6">

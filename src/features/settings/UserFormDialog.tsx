@@ -23,6 +23,7 @@ import { api } from "@/lib/api/client";
 import type { Member } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
 import { applyApiErrors } from "@/lib/forms";
+import { roleName } from "@/lib/roles";
 
 import { useRoles } from "./api";
 
@@ -176,7 +177,7 @@ export function UserFormDialog({ open, onOpenChange, member }: Props) {
                             )
                           }
                         />
-                        <span className="truncate">{role.name}</span>
+                        <span className="truncate">{roleName(role.name, t)}</span>
                       </label>
                     );
                   })}

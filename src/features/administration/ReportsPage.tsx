@@ -14,7 +14,7 @@ import { ReportSectionCard } from "@/features/finance/ReportSectionCard";
 import { api, type Query } from "@/lib/api/client";
 import type { FinanceReport } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
-import { downloadFile, openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 import { toNumberOrNull, useUrlState } from "@/lib/useUrlState";
 import { cn } from "@/lib/utils";
@@ -66,10 +66,7 @@ export function ReportsPage() {
   const query = useSchoolReport(report, params);
   const path = `/reports/school/${report}/`;
   const download = (format: "pdf" | "xlsx" | "csv") => {
-    const request =
-      format === "pdf"
-        ? openPdf(path, { ...params, export: format })
-        : downloadFile(path, { ...params, export: format }, `${report}.${format}`);
+    const request = downloadFile(path, { ...params, export: format }, `${report}.${format}`);
     request.catch((error) => toast.error(errorMessage(error, t)));
   };
   const elsewhere = ELSEWHERE.filter((item) => canAny(item.anyOf));

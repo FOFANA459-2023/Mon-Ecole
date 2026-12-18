@@ -296,7 +296,7 @@ export function PlatformSchoolsPage() {
                   <TableHead>{t("platform.theDirector")}</TableHead>
                   <TableHead className="hidden text-right lg:table-cell">{t("platform.students")}</TableHead>
                   <TableHead className="hidden text-right lg:table-cell">{t("platform.users")}</TableHead>
-                  <TableHead>{t("common.status")}</TableHead>
+                  <TableHead className="hidden sm:table-cell">{t("common.status")}</TableHead>
                   <TableHead className="w-12" />
                 </TableRow>
               </TableHeader>
@@ -308,6 +308,9 @@ export function PlatformSchoolsPage() {
                       <TableCell>
                         <span className="block font-medium">{school.name}</span>
                         <span className="text-muted-foreground block font-mono text-xs">{school.code}</span>
+                        <span className="mt-1 block sm:hidden">
+                          <StatusBadge status={school.status} />
+                        </span>
                       </TableCell>
                       <TableCell className="text-muted-foreground hidden text-sm md:table-cell">
                         {t(`platform.countries.${school.country}`, { defaultValue: school.country })} · {school.currency} ·{" "}
@@ -321,7 +324,7 @@ export function PlatformSchoolsPage() {
                             <span key={d.id} className="flex flex-wrap items-center gap-2">
                               <span className="text-sm">
                                 {d.full_name}
-                                <span className="text-muted-foreground block text-xs">{d.email}</span>
+                                <span className="text-muted-foreground block text-xs break-all">{d.email}</span>
                               </span>
                               {!d.is_active ? (
                                 <StatusBadge status="suspended" />
@@ -334,7 +337,7 @@ export function PlatformSchoolsPage() {
                       </TableCell>
                       <TableCell className="hidden text-right tabular-nums lg:table-cell">{school.student_count}</TableCell>
                       <TableCell className="hidden text-right tabular-nums lg:table-cell">{school.member_count}</TableCell>
-                      <TableCell>
+                      <TableCell className="hidden sm:table-cell">
                         <StatusBadge status={school.status} />
                       </TableCell>
                       <TableCell>

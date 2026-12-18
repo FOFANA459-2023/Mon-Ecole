@@ -53,7 +53,7 @@ import { PhotoUploader } from "@/features/people/PhotoUploader";
 import { api } from "@/lib/api/client";
 import type { GuardianLink, Student } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
-import { openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 
 import { GuardianFields } from "./GuardianFields";
@@ -383,7 +383,7 @@ export function StudentDetailPage() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => void report(openPdf(`/students/${s.id}/card/`))}>
+          <Button variant="outline" onClick={() => void report(downloadFile(`/students/${s.id}/card/`))}>
             <IdCard /> {t("students.printCard")}
           </Button>
           {can("students.update") && (
@@ -524,7 +524,7 @@ export function StudentDetailPage() {
                           size="icon"
                           aria-label={t("students.printForm")}
                           title={t("students.printForm")}
-                          onClick={() => void report(openPdf(`/enrollments/${e.id}/form/`))}
+                          onClick={() => void report(downloadFile(`/enrollments/${e.id}/form/`))}
                         >
                           <FileText />
                         </Button>

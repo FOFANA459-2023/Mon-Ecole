@@ -70,7 +70,7 @@ export function PaymentDetailPage() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-3">
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <CardTitle className="font-mono">{payment.number}</CardTitle>
             <StatusBadge status={payment.status} />
           </CardHeader>

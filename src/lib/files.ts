@@ -1,30 +1,38 @@
+import { toast } from "sonner";
+
 import { apiFile, type Query } from "@/lib/api/client";
+import i18n from "@/lib/i18n";
 
 /**
- * Open a PDF from the API in a new tab. The tab is opened synchronously (inside the click) so pop-up
- * blockers allow it, then pointed at the downloaded file.
+ * Save a file from the API under its own name: a card, a receipt, a report card, an export. It is saved rather
+ * than opened in a new tab because phones cannot show a PDF made in the page, and a saved file can be printed,
+ * sent and found again. The message says the file is on its way, then offers to open it.
  */
-export async function openPdf(path: string, query?: Query): Promise<void> {
-  const tab = window.open("", "_blank");
+export async function downloadFile(path: string, query?: Query, fallbackName = "document.pdf"): Promise<void> {
+  const id = toast.loading(i18n.t("files.preparing"));
   try {
     const { blob, filename } = await apiFile(path, query);
-    const url = URL.createObjectURL(blob);
-    if (tab) {
-      tab.location.href = url;
-    } else {
-      saveBlob(blob, filename ?? "document.pdf");
-    }
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    const name = filename ?? fallbackName;
+    saveBlob(blob, name);
+    toast.success(i18n.t("files.saved", { name }), {
+      id,
+      duration: 8_000,
+      // Only what a browser can show: a spreadsheet would be saved a second time.
+      action: /^(application\/pdf|image\/)/.test(blob.type)
+        ? { label: i18n.t("files.open"), onClick: () => openBlob(blob) }
+        : undefined,
+    });
   } catch (error) {
-    tab?.close();
+    toast.dismiss(id);
     throw error;
   }
 }
 
-/** Download a file from the API (exports, templates). */
-export async function downloadFile(path: string, query?: Query, fallbackName = "download"): Promise<void> {
-  const { blob, filename } = await apiFile(path, query);
-  saveBlob(blob, filename ?? fallbackName);
+function openBlob(blob: Blob): void {
+  const url = URL.createObjectURL(blob);
+  window.open(url, "_blank", "noopener");
+  // The tab reads the file again when the person prints or saves it from there.
+  window.setTimeout(() => URL.revokeObjectURL(url), 10 * 60_000);
 }
 
 export function saveBlob(blob: Blob, filename: string): void {
@@ -35,5 +43,5 @@ export function saveBlob(blob: Blob, filename: string): void {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }

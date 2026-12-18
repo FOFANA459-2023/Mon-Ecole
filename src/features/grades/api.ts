@@ -15,7 +15,7 @@ import type {
   IssuedReportCard,
   Term,
 } from "@/lib/api/types";
-import { openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { localeFor } from "@/lib/format";
 
 /** Every grades query key starts with "grades", so one invalidation refreshes marks, ranks and results. */
@@ -142,7 +142,7 @@ export function useReportComments(classId: number, termId: number | null, enable
 
 /** Open report cards as a PDF: a class or one student; a term, or the year when `term` is null. */
 export function openReportCards(params: { class_group: number; term: number | null; enrollment?: number }) {
-  return openPdf("/report-cards/", { ...params, term: params.term ?? undefined });
+  return downloadFile("/report-cards/", { ...params, term: params.term ?? undefined });
 }
 
 /** Every report card issued to a student (all years, every version), newest first. */
@@ -156,5 +156,5 @@ export function useIssuedReportCards(studentId: number) {
 }
 
 export function openIssuedReportCard(id: number) {
-  return openPdf(`/issued-report-cards/${id}/download/`);
+  return downloadFile(`/issued-report-cards/${id}/download/`);
 }

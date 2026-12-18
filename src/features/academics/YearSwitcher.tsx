@@ -39,7 +39,7 @@ export function YearSwitcher() {
       <SelectTrigger
         aria-label={t("academics.workingYear")}
         className={cn(
-          "h-9 max-w-[12rem] gap-2 rounded-full pr-2.5 pl-3 font-medium shadow-none sm:max-w-none",
+          "h-9 max-w-[12rem] shrink-0 gap-1.5 rounded-full pr-2.5 pl-3 font-medium shadow-none sm:max-w-none",
           year.is_current
             ? "border-primary/30 bg-primary/5 hover:bg-primary/10 dark:bg-primary/10"
             : "border-warning bg-warning/15 hover:bg-warning/25",
@@ -50,7 +50,7 @@ export function YearSwitcher() {
         <span className="truncate">{year.name}</span>
         <span
           className={cn(
-            "hidden rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold uppercase sm:inline",
+            "hidden rounded-full px-1.5 py-0.5 text-[10px] leading-none font-semibold uppercase lg:inline",
             year.is_current
               ? "bg-primary/15 text-primary"
               : "bg-warning/40 text-foreground",

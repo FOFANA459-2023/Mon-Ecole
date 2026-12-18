@@ -52,7 +52,7 @@ export function InvoicesPage() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted-foreground text-sm">{t("finance.invoicesIntro")}</p>
         {can("finance.invoice.create") && (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => setDialog("generate")}>
               <Sparkles /> {t("finance.generate")}
             </Button>
@@ -62,8 +62,8 @@ export function InvoicesPage() {
           </div>
         )}
       </div>
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_12rem_12rem]">
-        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} placeholder={t("finance.searchInvoices")} />
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-[1fr_12rem_12rem]">
+        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} placeholder={t("finance.searchInvoices")} className="col-span-2 lg:col-span-1" />
         <ClassSelect
           yearId={yearId}
           value={toNumberOrNull(filters.class)}
@@ -94,13 +94,13 @@ export function InvoicesPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>{t("finance.number")}</TableHead>
+                    <TableHead className="hidden sm:table-cell">{t("finance.number")}</TableHead>
                     <TableHead>{t("finance.student")}</TableHead>
                     <TableHead className="hidden md:table-cell">{t("classes.chooseClass")}</TableHead>
                     <TableHead className="hidden lg:table-cell">{t("finance.issueDate")}</TableHead>
                     <TableHead className="text-right">{t("common.total")}</TableHead>
                     <TableHead className="hidden text-right sm:table-cell">{t("finance.balance")}</TableHead>
-                    <TableHead>{t("common.status")}</TableHead>
+                    <TableHead className="hidden sm:table-cell">{t("common.status")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -110,10 +110,11 @@ export function InvoicesPage() {
                       className="cursor-pointer"
                       onClick={() => navigate(`/finance/invoices/${invoice.id}`)}
                     >
-                      <TableCell className="font-mono text-xs">{invoice.number}</TableCell>
+                      <TableCell className="hidden font-mono text-xs sm:table-cell">{invoice.number}</TableCell>
                       <TableCell>
                         <span className="block font-medium">{invoice.student_name}</span>
                         <span className="text-muted-foreground block text-xs">{invoice.student_number}</span>
+                        <span className="text-muted-foreground block font-mono text-xs sm:hidden">{invoice.number}</span>
                       </TableCell>
                       <TableCell className="text-muted-foreground hidden md:table-cell">
                         {invoice.class_name ?? "—"}
@@ -121,11 +122,16 @@ export function InvoicesPage() {
                       <TableCell className="text-muted-foreground hidden lg:table-cell">
                         {formatDate(invoice.issue_date)}
                       </TableCell>
-                      <TableCell className="text-right tabular-nums">{money.format(invoice.total)}</TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {money.format(invoice.total)}
+                        <span className="mt-1 block sm:hidden">
+                          <StatusBadge status={invoice.payment_status} />
+                        </span>
+                      </TableCell>
                       <TableCell className="hidden text-right font-medium tabular-nums sm:table-cell">
                         {money.format(invoice.balance)}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden sm:table-cell">
                         <StatusBadge status={invoice.payment_status} />
                       </TableCell>
                     </TableRow>

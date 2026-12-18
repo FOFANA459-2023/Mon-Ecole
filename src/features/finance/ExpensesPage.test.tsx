@@ -35,7 +35,7 @@ describe("ExpensesPage", () => {
       }),
     );
     renderPage(<ExpensesPage />, { permissions: ["finance.view", "finance.expense.create"] });
-    expect(await screen.findByText("EXP-2026-000002")).toBeInTheDocument();
+    expect(await screen.findAllByText("EXP-2026-000002")).not.toHaveLength(0);
     expect(screen.getAllByText("Office and teaching supplies").length).toBeGreaterThan(0);
     // A cancelled expense cannot be cancelled again.
     expect(screen.queryByRole("button", { name: "Cancel expense EXP-2026-000002" })).not.toBeInTheDocument();
@@ -78,7 +78,7 @@ describe("ExpensesPage", () => {
   it("does not offer the button without the right", async () => {
     server.use(http.get(api("/expenses/"), () => HttpResponse.json(page([expense]))));
     renderPage(<ExpensesPage />, { permissions: ["finance.view"] });
-    await screen.findByText("EXP-2026-000001");
+    await screen.findAllByText("EXP-2026-000001");
     expect(screen.queryByRole("button", { name: /Record an expense/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Cancel expense/ })).not.toBeInTheDocument();
   });

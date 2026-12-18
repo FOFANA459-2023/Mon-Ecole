@@ -66,7 +66,7 @@ export function CashSessionPage() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
         <Card className="gap-0 overflow-hidden py-0">
-          <CardHeader className="flex flex-row items-center justify-between gap-3 border-b py-4">
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b py-4">
             <div>
               <CardTitle>{session.register_name}</CardTitle>
               <p className="text-muted-foreground mt-1 text-sm">
@@ -81,7 +81,7 @@ export function CashSessionPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-16">{t("cash.time")}</TableHead>
+                  <TableHead className="hidden w-16 sm:table-cell">{t("cash.time")}</TableHead>
                   <TableHead>{t("finance.description")}</TableHead>
                   <TableHead className="hidden md:table-cell">{t("cash.by")}</TableHead>
                   <TableHead className="text-right">{t("cash.directions.in")}</TableHead>
@@ -93,7 +93,9 @@ export function CashSessionPage() {
                   const link = movementLink(movement);
                   return (
                     <TableRow key={movement.id}>
-                      <TableCell className="text-muted-foreground tabular-nums">{time(movement.created_at)}</TableCell>
+                      <TableCell className="text-muted-foreground hidden tabular-nums sm:table-cell">
+                        {time(movement.created_at)}
+                      </TableCell>
                       <TableCell>
                         {link ? (
                           <Link to={link} className="text-primary hover:underline">
@@ -102,7 +104,10 @@ export function CashSessionPage() {
                         ) : (
                           movement.description
                         )}
-                        <span className="text-muted-foreground block text-xs">{t(`cash.sources.${movement.source}`)}</span>
+                        <span className="text-muted-foreground block text-xs">
+                          <span className="sm:hidden">{time(movement.created_at)} · </span>
+                          {t(`cash.sources.${movement.source}`)}
+                        </span>
                       </TableCell>
                       <TableCell className="text-muted-foreground hidden md:table-cell">
                         {movement.created_by_name ?? "—"}

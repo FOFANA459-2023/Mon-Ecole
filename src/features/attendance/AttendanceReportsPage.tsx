@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { EmptyState, QueryError, Spinner } from "@/components/common";
+import { SidewaysScroll } from "@/components/SidewaysScroll";
 import { ClassSelect } from "@/components/pickers";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -30,7 +31,7 @@ function MonthGrid({ classId, month }: { classId: number | null; month: string }
   if (dates.length === 0) return <EmptyState icon={<CalendarRange className="size-8" />} title={t("attendance.noRegisters")} />;
   return (
     <div className="grid gap-2">
-      <div className="overflow-x-auto rounded-lg border">
+      <SidewaysScroll className="rounded-lg border">
         <table className="w-full border-collapse text-xs">
           <thead className="bg-muted/50">
             <tr className="border-b">
@@ -85,7 +86,7 @@ function MonthGrid({ classId, month }: { classId: number | null; month: string }
             })}
           </tbody>
         </table>
-      </div>
+      </SidewaysScroll>
       <p className="text-muted-foreground text-xs">
         {t("attendance.monthTotals", {
           days: dates.length,
@@ -158,7 +159,7 @@ export function AttendanceReportsPage() {
             <CardTitle className="text-base">{t("attendance.monthTitle")}</CardTitle>
             <CardDescription>{t("attendance.monthHint")}</CardDescription>
           </div>
-          <div className="grid grid-cols-[12rem_10rem] gap-2">
+          <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:grid-cols-[12rem_10rem]">
             <ClassSelect
               yearId={currentYear?.id}
               value={classId}
@@ -187,7 +188,7 @@ export function AttendanceReportsPage() {
               {classId ? t("attendance.absencesHintClass") : t("attendance.absencesHint")}
             </CardDescription>
           </div>
-          <div className="grid grid-cols-[9.5rem_9.5rem_6rem] gap-2">
+          <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:grid-cols-[9.5rem_9.5rem_6rem]">
             <Input type="date" aria-label={t("attendance.from")} value={from} max={to} onChange={(e) => setFilters({ from: e.target.value })} />
             <Input type="date" aria-label={t("attendance.to")} value={to} max={today} onChange={(e) => setFilters({ to: e.target.value })} />
             <Input

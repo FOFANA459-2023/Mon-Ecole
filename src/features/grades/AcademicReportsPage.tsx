@@ -12,7 +12,7 @@ import { ReportSectionCard } from "@/features/finance/ReportSectionCard";
 import { api, type Query } from "@/lib/api/client";
 import type { AcademicReport } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
-import { downloadFile, openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 import { toNumberOrNull, useUrlState } from "@/lib/useUrlState";
 import { cn } from "@/lib/utils";
@@ -62,10 +62,7 @@ export function AcademicReportsPage() {
   const query = useAcademicReport(report, params, ready);
   const path = `/reports/academic/${report}/`;
   const download = (format: "pdf" | "xlsx" | "csv") => {
-    const request =
-      format === "pdf"
-        ? openPdf(path, { ...params, export: format })
-        : downloadFile(path, { ...params, export: format }, `${report}.${format}`);
+    const request = downloadFile(path, { ...params, export: format }, `${report}.${format}`);
     request.catch((error) => toast.error(errorMessage(error, t)));
   };
 
@@ -105,7 +102,7 @@ export function AcademicReportsPage() {
           </Field>
           <div className="grid content-start gap-1.5">
             <span className="text-sm font-medium">{t("grades.reports.period")}</span>
-            <div className="flex gap-2" role="group" aria-label={t("grades.reports.period")}>
+            <div className="flex flex-wrap gap-2" role="group" aria-label={t("grades.reports.period")}>
               <Button
                 size="sm"
                 variant={annual ? "outline" : "default"}

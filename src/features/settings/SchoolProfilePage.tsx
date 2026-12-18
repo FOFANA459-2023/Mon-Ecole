@@ -487,7 +487,7 @@ export function SchoolProfilePage() {
       {!readOnly && <BackupStatusCard />}
 
       {!readOnly && (
-        <div className="bg-background/90 sticky bottom-0 -mx-1 flex justify-end gap-2 border-t px-1 py-3 backdrop-blur">
+        <div className="bg-background/90 sticky bottom-(--bottom-bar) z-10 -mx-1 flex justify-end gap-2 border-t px-1 py-3 backdrop-blur">
           <Button type="button" variant="outline" disabled={!isDirty || isSubmitting} onClick={() => form.reset()}>
             {t("common.cancel")}
           </Button>

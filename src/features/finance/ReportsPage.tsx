@@ -14,7 +14,7 @@ import { useCashRegisters } from "@/features/cash/api";
 import type { Query } from "@/lib/api/client";
 import type { ExpenseCategory, PaymentMethod } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
-import { downloadFile, openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 import { toNumberOrNull, useUrlState } from "@/lib/useUrlState";
 import { cn } from "@/lib/utils";
@@ -63,10 +63,7 @@ export function ReportsPage() {
   const query = useFinanceReport(report, params);
   const path = `/reports/finance/${report}/`;
   const download = (format: "pdf" | "xlsx" | "csv") => {
-    const request =
-      format === "pdf"
-        ? openPdf(path, { ...params, export: format })
-        : downloadFile(path, { ...params, export: format }, `${report}.${format}`);
+    const request = downloadFile(path, { ...params, export: format }, `${report}.${format}`);
     request.catch((error) => toast.error(errorMessage(error, t)));
   };
 

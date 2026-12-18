@@ -189,7 +189,7 @@ export function StaffDetailPage() {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-3">
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <CardTitle className="text-base">{t("staff.assignments")}</CardTitle>
             {can("staff.update") && can("classes.manage") && s.status === "active" && (
               <Button variant="outline" size="sm" onClick={() => setEditingTeaching(true)}>

@@ -89,9 +89,9 @@ function BandsEditor({
     );
   return (
     <div className="grid gap-2">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
         <p className="text-sm font-medium">{t("grades.scale.bands")}</p>
-        <Button type="button" variant="ghost" size="sm" onClick={useUsual}>
+        <Button type="button" variant="ghost" size="sm" className="max-sm:-ml-3" onClick={useUsual}>
           {t("grades.scale.useUsual")}
         </Button>
       </div>
@@ -306,8 +306,8 @@ export function GradingScalesCard({ canEdit }: { canEdit: boolean }) {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-start justify-between gap-4">
-        <div>
+      <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-x-4 gap-y-3">
+        <div className="min-w-56 flex-1">
           <CardTitle className="flex items-center gap-2 text-base">
             <Gauge className="text-primary size-4" /> {t("grades.scale.title")}
           </CardTitle>

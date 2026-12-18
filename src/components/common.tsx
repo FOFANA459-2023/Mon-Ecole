@@ -1,11 +1,14 @@
 import { AlertCircle, Loader2, SearchX } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 
+import { sectionOf } from "@/app/nav";
 import logo from "@/assets/brand/logo.webp";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { ToneIcon } from "@/components/tone";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +36,7 @@ export function BrandLogo({ className }: { className?: string }) {
   return <img src={logo} alt="Mon École" width={640} height={640} className={cn("size-48", className)} />;
 }
 
+/** The title of a page, next to the icon and colour its section has in the menu. */
 export function PageHeader({
   title,
   description,
@@ -42,11 +46,15 @@ export function PageHeader({
   description?: string;
   actions?: ReactNode;
 }) {
+  const section = sectionOf(useLocation().pathname);
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="text-muted-foreground mt-1 text-sm">{description}</p>}
+        <div className="flex items-center gap-3">
+          {section && <ToneIcon icon={section.icon} tone={section.tone} className="size-10 [&_svg]:size-5" />}
+          <h1 className="min-w-0 text-2xl font-semibold tracking-tight text-balance break-words">{title}</h1>
+        </div>
+        {description && <p className="text-muted-foreground mt-1.5 max-w-prose text-sm">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
     </div>
@@ -127,7 +135,11 @@ export function QueryError({ onRetry, error }: { onRetry?: () => void; error?: u
 export function EmptyState({ icon, title, children }: { icon?: ReactNode; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
-      {icon && <div className="text-muted-foreground mb-1">{icon}</div>}
+      {icon && (
+        <div className="bg-navy-soft text-navy-ink mb-2 flex size-14 items-center justify-center rounded-full [&_svg]:size-6">
+          {icon}
+        </div>
+      )}
       <p className="font-medium">{title}</p>
       {children && <div className="text-muted-foreground max-w-md text-sm">{children}</div>}
     </div>

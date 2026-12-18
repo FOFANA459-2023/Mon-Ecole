@@ -24,7 +24,7 @@ function Row({ label, strong, children }: { label: string; strong?: boolean; chi
   return (
     <div className="flex min-w-0 items-baseline gap-3 text-sm">
       <dt className="text-muted-foreground w-18 shrink-0">{label}</dt>
-      <dd className={cn("min-w-0 flex-1 truncate", strong ? "font-medium" : "text-muted-foreground")}>{children}</dd>
+      <dd className={cn("line-clamp-2 min-w-0 flex-1", strong ? "font-medium" : "text-muted-foreground")}>{children}</dd>
     </div>
   );
 }
@@ -34,7 +34,7 @@ function Part({ to, icon: Icon, label, count = 0 }: { to: string; icon: LucideIc
     <li className="min-w-0 flex-1">
       <Link
         to={to}
-        className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring relative z-10 flex flex-col items-center gap-1 px-1 py-2.5 text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset"
+        className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring relative z-10 flex flex-col items-center gap-1 px-0.5 py-2.5 text-[11px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset"
       >
         <span className="relative">
           <Icon className="size-4.5" aria-hidden />
@@ -70,7 +70,7 @@ export function CourseCard({ course }: { course: Course }) {
           </Link>
         </h3>
         {!student && (
-          <p className="text-muted-foreground mt-0.5 truncate text-sm">
+          <p className="text-muted-foreground mt-0.5 text-sm">
             {course.class_name} · {course.students} {t("learning.studentsLabel", { count: course.students })}
           </p>
         )}
@@ -78,8 +78,8 @@ export function CourseCard({ course }: { course: Course }) {
       <div className="flex min-w-0 items-center gap-2.5 px-4 pt-3.5">
         <PersonAvatar name={course.teacher_name || "?"} className="size-8" />
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-sm font-medium">{course.teacher_name || t("learning.noTeacher")}</p>
-          <p className="text-muted-foreground truncate text-xs">
+          <p className="text-sm font-medium">{course.teacher_name || t("learning.noTeacher")}</p>
+          <p className="text-muted-foreground text-xs">
             {t("learning.coefficient", { value: plainScore(course.coefficient) })}
             {course.weekly_hours !== null && ` · ${t("learning.card.hours", { value: plainScore(course.weekly_hours) })}`}
           </p>

@@ -131,7 +131,7 @@ export function AuditLogPage() {
 
   return (
     <>
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_11rem_10rem_9.5rem_9.5rem]">
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-[1fr_11rem_10rem_9.5rem_9.5rem]">
         <div className="relative sm:col-span-2 lg:col-span-1">
           <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input
@@ -224,13 +224,13 @@ export function AuditLogPage() {
                       <TableCell className="text-sm whitespace-nowrap">
                         {formatDateTime(entry.created_at, i18n.language, membership?.school.timezone)}
                       </TableCell>
-                      <TableCell className="max-w-40 truncate text-sm">
+                      <TableCell className="text-sm">
                         {entry.user_name || t("settings.audit.system")}
                       </TableCell>
                       <TableCell>
                         <Badge variant={actionVariant(entry.action)}>{actionLabel(entry.action)}</Badge>
                       </TableCell>
-                      <TableCell className="text-muted-foreground hidden max-w-md truncate text-sm md:table-cell">
+                      <TableCell className="text-muted-foreground hidden text-sm md:table-cell">
                         {entry.summary}
                       </TableCell>
                       <TableCell className="text-muted-foreground hidden font-mono text-xs lg:table-cell">

@@ -54,7 +54,10 @@
     "total": "Total",
     "required": "obligatoire",
     "photoHint": "Photo PNG, JPEG ou WebP — 2 Mo maximum.",
-    "deleted": "Supprimé"
+    "deleted": "Supprimé",
+    "filters": "Filtres",
+    "more": "Plus",
+    "less": "Moins"
   },
   "languages": {
     "fr": "Français",
@@ -86,7 +89,7 @@
       "office": "Secrétariat",
       "learning": "Espace de cours"
     },
-    "ownerView": "Vous êtes dans {{school}} en tant qu'administrateur de la plateforme : vous pouvez tout faire comme son directeur, et aussi gérer ses directeurs.",
+    "ownerView": "Administrateur de la plateforme dans {{school}}",
     "backToPlatform": "Tous les établissements",
     "messages": "Messagerie",
     "courses": "Cours",
@@ -94,7 +97,17 @@
     "forum": "Forum",
     "agenda": "Calendrier",
     "myResults": "Mes résultats",
-    "signIns": "Accès et mots de passe"
+    "signIns": "Accès et mots de passe",
+    "main": "Pages principales",
+    "short": {
+      "dashboard": "Accueil",
+      "messages": "Messages",
+      "cashRegister": "Caisse",
+      "signIns": "Accès",
+      "assessments": "Notes",
+      "enrollments": "Inscriptions"
+    },
+    "leaveSchool": "Quitter"
   },
   "auth": {
     "signInTitle": "Connexion",
@@ -256,7 +269,8 @@
       "cash": "Caisse",
       "staff": "Ajouter un enseignant ou un membre du personnel",
       "announce": "Publier une annonce",
-      "message": "Écrire à un groupe"
+      "message": "Écrire à un groupe",
+      "more": "Plus d'actions"
     }
   },
   "modules": {
@@ -410,7 +424,17 @@
         "password_change": "Mot de passe modifié",
         "password_reset": "Mot de passe réinitialisé",
         "password_reset_request": "Demande de réinitialisation",
-        "invite_sent": "Invitation envoyée"
+        "invite_sent": "Invitation envoyée",
+        "cancel": "Annulation",
+        "reverse": "Contre-passation",
+        "close": "Clôture",
+        "open": "Ouverture",
+        "export": "Export",
+        "import": "Importation",
+        "archive": "Archivage",
+        "restore": "Restauration",
+        "promote": "Passage de classe",
+        "apply_credit": "Avoir utilisé"
       }
     }
   },
@@ -875,7 +899,8 @@
     "staff": "Personnel",
     "classes": "Classes",
     "receipts": "Reçus",
-    "invoices": "Factures"
+    "invoices": "Factures",
+    "pages": "Pages"
   },
   "finance": {
     "title": "Finances",
@@ -1840,7 +1865,10 @@
     "replace": "Changer le fichier",
     "remove": "Retirer le fichier",
     "hint": "PDF, image, Word, Excel ou PowerPoint, 10 Mo maximum",
-    "tooLarge": "Ce fichier dépasse 10 Mo."
+    "tooLarge": "Ce fichier dépasse 10 Mo.",
+    "preparing": "Préparation du document…",
+    "saved": "« {{name}} » est enregistré dans vos téléchargements.",
+    "open": "Ouvrir"
   },
   "people": {
     "former": "Ancien membre",
@@ -2228,5 +2256,15 @@
     "classesTitle": "Élèves sans accès",
     "classesHint": "Choisissez une classe pour créer les accès manquants et imprimer la liste.",
     "missing": "{{count}} sur {{total}}"
+  },
+  "roleNames": {
+    "director": "Direction",
+    "admin_staff": "Personnel administratif",
+    "accountant": "Comptable",
+    "teacher": "Enseignant",
+    "it_staff": "Service informatique",
+    "student": "Élève",
+    "parent": "Parent / tuteur",
+    "platform_admin": "Administrateur de la plateforme"
   }
 }

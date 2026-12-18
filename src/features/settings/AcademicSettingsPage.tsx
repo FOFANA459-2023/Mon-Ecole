@@ -405,8 +405,8 @@ export function AcademicSettingsPage() {
         </Alert>
       )}
       <Card>
-        <CardHeader className="flex flex-row items-start justify-between gap-4">
-          <div>
+        <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-x-4 gap-y-3">
+          <div className="min-w-56 flex-1">
             <CardTitle className="flex items-center gap-2 text-base">
               <CalendarRange className="text-primary size-4" /> {t("academics.years")}
             </CardTitle>
@@ -494,8 +494,8 @@ export function AcademicSettingsPage() {
       </Card>
 
       <Card>
-        <CardHeader className="flex flex-row items-start justify-between gap-4">
-          <div>
+        <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-x-4 gap-y-3">
+          <div className="min-w-56 flex-1">
             <CardTitle className="flex items-center gap-2 text-base">
               <Layers className="text-primary size-4" /> {t("academics.levels")}
             </CardTitle>

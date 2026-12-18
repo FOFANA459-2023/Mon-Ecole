@@ -78,7 +78,7 @@ const Divider = () => <span className="bg-border mx-1 h-5 w-px shrink-0" aria-hi
 export function MessagesPage() {
   const { t } = useTranslation();
   const { id } = useParams();
-  const openId = id ? Number(id) : null;
+  const openId = Number(id) || null;
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();

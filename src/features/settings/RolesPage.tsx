@@ -27,6 +27,7 @@ import { api } from "@/lib/api/client";
 import type { PermissionGroup, Role } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
 import { applyApiErrors, errorMessage } from "@/lib/forms";
+import { roleName } from "@/lib/roles";
 
 import { usePermissionGroups, useRoles } from "./api";
 
@@ -219,8 +220,8 @@ export function RolesPage() {
 
   return (
     <>
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <p className="text-muted-foreground text-sm">{t("settings.roles.subtitle")}</p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <p className="text-muted-foreground min-w-56 flex-1 text-sm">{t("settings.roles.subtitle")}</p>
         <Button onClick={() => setDialog({ open: true })}>
           <Plus /> {t("settings.roles.add")}
         </Button>
@@ -232,7 +233,7 @@ export function RolesPage() {
               <div className="flex items-start justify-between gap-2">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <ShieldCheck className="text-primary size-4" />
-                  {role.name}
+                  {roleName(role.name, t)}
                 </CardTitle>
                 {role.is_system && <Badge variant="secondary">{t("settings.roles.system")}</Badge>}
               </div>

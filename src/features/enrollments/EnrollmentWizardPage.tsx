@@ -23,7 +23,7 @@ import { StudentPicker as ExistingStudentPicker } from "@/features/students/Stud
 import { emptyStudent, studentPayload, validateStudent, type StudentDraft } from "@/features/students/studentDraft";
 import { api } from "@/lib/api/client";
 import type { Enrollment, StudentListItem } from "@/lib/api/types";
-import { openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 import { cn } from "@/lib/utils";
 
@@ -37,12 +37,12 @@ function Stepper({ step }: { step: Step }) {
   const { t } = useTranslation();
   const index = STEPS.indexOf(step);
   return (
-    <ol className="mb-6 flex items-center gap-2 overflow-x-auto text-sm">
+    <ol className="mb-6 flex items-center gap-1.5 text-sm sm:gap-2">
       {STEPS.map((s, i) => (
-        <li key={s} className="flex items-center gap-2 whitespace-nowrap">
+        <li key={s} aria-current={i === index ? "step" : undefined} className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
           <span
             className={cn(
-              "flex size-7 items-center justify-center rounded-full border text-xs font-semibold",
+              "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
               i < index && "bg-primary border-primary text-primary-foreground",
               i === index && "border-primary text-primary",
               i > index && "text-muted-foreground",
@@ -50,8 +50,8 @@ function Stepper({ step }: { step: Step }) {
           >
             {i < index ? <Check className="size-4" /> : i + 1}
           </span>
-          <span className={cn(i === index ? "font-medium" : "text-muted-foreground")}>{t(`enrollments.steps.${s}`)}</span>
-          {i < STEPS.length - 1 && <span className="bg-border mx-1 h-px w-8" />}
+          <span className={cn(i === index ? "font-medium" : "text-muted-foreground max-md:sr-only")}>{t(`enrollments.steps.${s}`)}</span>
+          {i < STEPS.length - 1 && <span className="bg-border h-px w-3 sm:mx-1 sm:w-8" />}
         </li>
       ))}
     </ol>
@@ -75,10 +75,10 @@ function Success({ enrollment, onAnother }: { enrollment: Enrollment; onAnother:
           })}
         </p>
         <div className="mt-2 flex flex-wrap justify-center gap-2">
-          <Button variant="outline" onClick={() => void report(openPdf(`/enrollments/${enrollment.id}/form/`))}>
+          <Button variant="outline" onClick={() => void report(downloadFile(`/enrollments/${enrollment.id}/form/`))}>
             <FileText /> {t("students.printForm")}
           </Button>
-          <Button variant="outline" onClick={() => void report(openPdf(`/students/${enrollment.student.id}/card/`))}>
+          <Button variant="outline" onClick={() => void report(downloadFile(`/students/${enrollment.student.id}/card/`))}>
             <IdCard /> {t("students.printCard")}
           </Button>
           <Button variant="outline" asChild>

@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { NavLink } from "react-router";
 
-import { cn } from "@/lib/utils";
+import { TabNav } from "@/components/TabNav";
 
 const TABS = [
   { key: "classes", to: "/results", end: true },
@@ -12,22 +11,9 @@ const TABS = [
 export function ResultsTabs() {
   const { t } = useTranslation();
   return (
-    <nav className="mb-6 flex gap-1 overflow-x-auto overflow-y-hidden border-b" aria-label={t("grades.resultsTitle")}>
-      {TABS.map((tab) => (
-        <NavLink
-          key={tab.key}
-          to={tab.to}
-          end={tab.end}
-          className={({ isActive }) =>
-            cn(
-              "-mb-px border-b-2 px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors",
-              isActive ? "border-primary text-foreground" : "text-muted-foreground hover:text-foreground border-transparent",
-            )
-          }
-        >
-          {t(`grades.tabs.${tab.key}`)}
-        </NavLink>
-      ))}
-    </nav>
+    <TabNav
+      label={t("grades.resultsTitle")}
+      tabs={TABS.map((tab) => ({ to: tab.to, end: tab.end, label: t(`grades.tabs.${tab.key}`) }))}
+    />
   );
 }

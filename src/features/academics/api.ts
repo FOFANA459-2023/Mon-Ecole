@@ -2,7 +2,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { api, type Paginated, type Query } from "@/lib/api/client";
 import type { AcademicYear, ClassGroup, ClassSubject, Level, Subject } from "@/lib/api/types";
-import { useAuth } from "@/lib/auth/context";
+import { useAuth, useIsStudent } from "@/lib/auth/context";
 
 import { useWorkingYearId } from "./workingYear";
 
@@ -12,10 +12,12 @@ export function useSchoolId(): number | null {
 
 export function useAcademicYears() {
   const schoolId = useSchoolId();
+  // Students only ever see their own current year: the list is not theirs to read.
+  const student = useIsStudent();
   return useQuery({
     queryKey: ["academic-years", schoolId],
     queryFn: ({ signal }) => api.get<AcademicYear[]>("/academic-years/", undefined, signal),
-    enabled: schoolId !== null,
+    enabled: schoolId !== null && !student,
     staleTime: 5 * 60_000,
   });
 }

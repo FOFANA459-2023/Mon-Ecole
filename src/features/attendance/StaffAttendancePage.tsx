@@ -106,13 +106,13 @@ export function StaffAttendancePage() {
             return (
               <div key={person.staff} className="grid gap-2 px-3 py-2.5 md:grid-cols-[1fr_auto] md:items-center">
                 <div className="min-w-0">
-                  <p className="truncate font-medium">{person.full_name}</p>
+                  <p className="font-medium">{person.full_name}</p>
                   <p className="text-muted-foreground text-xs">
                     {person.position || t(`staffType.${person.staff_type}`, { defaultValue: person.staff_type })}
                   </p>
                 </div>
                 <div
-                  className="grid grid-cols-5 gap-1.5 md:w-[28rem]"
+                  className="grid grid-cols-3 gap-1.5 sm:grid-cols-5 md:w-[28rem]"
                   role="radiogroup"
                   aria-label={t("attendance.statusOf", { name: person.full_name })}
                 >

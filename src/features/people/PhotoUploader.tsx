@@ -57,9 +57,9 @@ export function PhotoUploader({
         type="button"
         onClick={() => input.current?.click()}
         className="group focus-visible:ring-ring relative rounded-full outline-none focus-visible:ring-2"
-        aria-label={label}
         title={label}
       >
+        <span className="sr-only">{label}</span>
         {avatar}
         <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/45 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           {busy ? <Spinner className="size-5 text-white" /> : <Camera className="size-5" />}

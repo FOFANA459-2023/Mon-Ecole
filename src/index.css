@@ -33,6 +33,14 @@
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
   --color-chart-3: var(--chart-3);
+  --color-navy-soft: var(--navy-soft);
+  --color-navy-ink: var(--navy-ink);
+  --color-green-soft: var(--green-soft);
+  --color-green-ink: var(--green-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --color-red-soft: var(--red-soft);
+  --color-red-ink: var(--red-ink);
   --color-course-1: var(--course-1);
   --color-course-2: var(--course-2);
   --color-course-3: var(--course-3);
@@ -47,8 +55,9 @@
 }
 
 /* Mon École brand. Every colour on the platform comes from the logo: its navy, gold, green and red, on white,
-   and lighter or darker steps of the same four. Navy leads, gold marks where you are, green and red only carry
-   meaning. Components use these names, never a colour of their own (see src/test/brand.test.ts). */
+   and lighter or darker steps of the same four. Navy leads and gold marks where you are. Each section of the
+   menu wears one of the four on its icon, as a soft tint (see src/components/tone.tsx); text and surfaces stay
+   navy and white. Components use these names, never a colour of their own (see src/test/brand.test.ts). */
 :root {
   --radius: 0.625rem;
   --background: oklch(0.985 0.003 262);
@@ -76,6 +85,15 @@
      draws also shows its number. */
   --chart-1: #01245a;
   --chart-3: #fbc800;
+  /* A pale background and a readable drawing colour on it, for each of the logo's colours. */
+  --navy-soft: oklch(0.94 0.028 262);
+  --navy-ink: oklch(0.33 0.115 262);
+  --green-soft: oklch(0.945 0.05 152);
+  --green-ink: oklch(0.43 0.12 150);
+  --gold-soft: oklch(0.95 0.075 92);
+  --gold-ink: oklch(0.47 0.1 78);
+  --red-soft: oklch(0.948 0.03 25);
+  --red-ink: oklch(0.51 0.2 28);
   /* The line on top of a course card. */
   --course-1: #01245a;
   --course-2: #07893f;
@@ -114,6 +132,14 @@
   --ring: oklch(0.6 0.09 260);
   --chart-1: #9db8e6;
   --chart-3: #fbc800;
+  --navy-soft: oklch(0.31 0.065 262);
+  --navy-ink: oklch(0.82 0.08 260);
+  --green-soft: oklch(0.31 0.06 152);
+  --green-ink: oklch(0.8 0.14 152);
+  --gold-soft: oklch(0.33 0.06 88);
+  --gold-ink: oklch(0.86 0.14 90);
+  --red-soft: oklch(0.32 0.08 25);
+  --red-ink: oklch(0.78 0.12 25);
   --course-1: #9db8e6;
   --course-2: oklch(0.7 0.14 150);
   --course-3: #fbc800;
@@ -127,9 +153,24 @@
   --sidebar-ring: oklch(0.85 0.155 88);
 }
 
+/* Room kept for the bar at the bottom of phones and tablets (BottomBar): whatever sticks to the bottom of the
+   screen sits on top of it. */
+:root {
+  --bottom-bar: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 64rem) {
+  :root {
+    --bottom-bar: 0px;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  /* A long word or a wide table inside a grid must never make the whole page wider than the screen. */
+  .grid > * {
+    min-width: 0;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -137,6 +178,23 @@
 }
 
 @layer utilities {
+  /* On the navy of the menu, the section colours need their light versions in both themes. */
+  .on-navy {
+    --navy-ink: oklch(0.82 0.08 260);
+    --green-ink: oklch(0.8 0.14 152);
+    --gold-ink: oklch(0.86 0.14 90);
+    --red-ink: oklch(0.78 0.12 25);
+  }
+  /* What scrolls sideways shows a soft shadow on the side where there is more to see. */
+  .scroll-hint {
+    /* --hint is the colour behind the scrolling part: a card unless the element says otherwise. */
+    --shade: color-mix(in oklab, var(--foreground) 16%, transparent);
+    background:
+      linear-gradient(90deg, var(--hint, var(--card)) 30%, transparent) 0 0 / 2.5rem 100% no-repeat local,
+      linear-gradient(270deg, var(--hint, var(--card)) 30%, transparent) 100% 0 / 2.5rem 100% no-repeat local,
+      linear-gradient(90deg, var(--shade), transparent) 0 0 / 0.75rem 100% no-repeat scroll,
+      linear-gradient(270deg, var(--shade), transparent) 100% 0 / 0.75rem 100% no-repeat scroll;
+  }
   /* The logo's red, yellow and green sweep: a thin signature line, used once per screen at most. */
   .brand-line {
     background: linear-gradient(90deg, #e1050c, #fbc800 50%, #07893f);

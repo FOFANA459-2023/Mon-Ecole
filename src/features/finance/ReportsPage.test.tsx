@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it, vi } from "vitest";
 
-import { downloadFile, openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { renderPage } from "@/test/render";
 import { api, server } from "@/test/server";
 
@@ -11,7 +11,6 @@ import { periodDates } from "./reports";
 import { ReportsPage } from "./ReportsPage";
 
 vi.mock("@/lib/files", () => ({
-  openPdf: vi.fn(() => Promise.resolve()),
   downloadFile: vi.fn(() => Promise.resolve()),
 }));
 
@@ -151,7 +150,11 @@ describe("ReportsPage", () => {
     await screen.findByText("Payments report");
     const actions = screen.getByRole("button", { name: /Excel/ }).parentElement as HTMLElement;
     await userEvent.click(within(actions).getByRole("button", { name: /PDF/ }));
-    expect(openPdf).toHaveBeenCalledWith("/reports/finance/payments/", expect.objectContaining({ export: "pdf" }));
+    expect(downloadFile).toHaveBeenCalledWith(
+      "/reports/finance/payments/",
+      expect.objectContaining({ export: "pdf" }),
+      "payments.pdf",
+    );
     await userEvent.click(within(actions).getByRole("button", { name: /Excel/ }));
     expect(downloadFile).toHaveBeenCalledWith(
       "/reports/finance/payments/",
