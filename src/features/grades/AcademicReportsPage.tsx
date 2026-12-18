@@ -89,7 +89,7 @@ export function AcademicReportsPage() {
       </div>
 
       <Card className="mb-4">
-        <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <CardContent className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t("grades.term")} htmlFor="ar-term">
             <TermSelect
               id="ar-term"
@@ -101,10 +101,11 @@ export function AcademicReportsPage() {
             />
           </Field>
           <div className="grid content-start gap-1.5">
-            <span className="text-sm font-medium">{t("grades.reports.period")}</span>
-            <div className="flex flex-wrap gap-2" role="group" aria-label={t("grades.reports.period")}>
+            <span className="text-sm leading-none font-medium">{t("grades.reports.period")}</span>
+            <div className="flex flex-wrap gap-1" role="group" aria-label={t("grades.reports.period")}>
               <Button
                 size="sm"
+                className="h-9 px-2"
                 variant={annual ? "outline" : "default"}
                 aria-pressed={!annual}
                 onClick={() => setFilters({ period: "term" })}
@@ -113,6 +114,7 @@ export function AcademicReportsPage() {
               </Button>
               <Button
                 size="sm"
+                className="h-9 px-2"
                 variant={annual ? "default" : "outline"}
                 aria-pressed={annual}
                 onClick={() => setFilters({ period: "year" })}

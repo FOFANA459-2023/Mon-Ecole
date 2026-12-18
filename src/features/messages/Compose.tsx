@@ -88,6 +88,15 @@ function ComposeForm({ start, onClose, onSent }: { start: Start; onClose: () => 
   }, [form, save]);
   useEffect(() => () => save(), [save]);
 
+  // Whoever opens a folder while the message is going stays in that folder.
+  const here = useRef(true);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
+  }, []);
+
   const change = (part: Partial<typeof form>) => {
     changed.current = true;
     setSaved(false);
@@ -119,10 +128,15 @@ function ComposeForm({ start, onClose, onSent }: { start: Start; onClose: () => 
       const sent = await api.post<MessageDetail>("/messages/", data);
       await queryClient.invalidateQueries({ queryKey: [MAIL_KEY] });
       toast.success(t("messages.sent"));
-      onSent(sent.id);
+      if (here.current) onSent(sent.id);
     } catch (err) {
       closed.current = false;
       setBusy(false);
+      if (!here.current) {
+        // Nobody sees the form any more: what was written is kept in "Drafts".
+        changed.current = true;
+        save();
+      }
       const refused = err instanceof ApiError ? err.fields.to?.[0] : undefined;
       if (refused) setError(refused);
       else toast.error((err instanceof ApiError && Object.values(err.fields)[0]?.[0]) || errorMessage(err, t));
