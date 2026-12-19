@@ -19,7 +19,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useCurrentYear } from "@/features/academics/api";
 import { useAuth } from "@/lib/auth/context";
-import { openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { toNumberOrNull, useUrlState } from "@/lib/useUrlState";
@@ -77,7 +77,7 @@ export function EnrollmentsPage() {
           )
         }
       />
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[12rem_12rem_1fr]">
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-[12rem_12rem_1fr]">
         <ClassSelect
           yearId={yearId}
           value={toNumberOrNull(filters.class)}
@@ -92,7 +92,7 @@ export function EnrollmentsPage() {
           options={STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))}
           aria-label={t("enrollments.status")}
         />
-        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} />
+        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} className="col-span-2 lg:col-span-1" />
       </div>
 
       {enrollments.isError ? (
@@ -114,7 +114,7 @@ export function EnrollmentsPage() {
                     <TableHead>{t("enrollments.class")}</TableHead>
                     <TableHead className="hidden md:table-cell">{t("enrollments.date")}</TableHead>
                     <TableHead className="hidden lg:table-cell">{t("enrollments.kind")}</TableHead>
-                    <TableHead>{t("enrollments.status")}</TableHead>
+                    <TableHead className="hidden sm:table-cell">{t("enrollments.status")}</TableHead>
                     <TableHead className="w-12" />
                   </TableRow>
                 </TableHeader>
@@ -134,17 +134,22 @@ export function EnrollmentsPage() {
                           <Link to={`/students/${e.student.id}`} className="flex items-center gap-3 hover:underline">
                             <PersonAvatar name={e.student.full_name} photoUrl={e.student.photo_url} className="size-8" />
                             <span className="min-w-0">
-                              <span className="block truncate font-medium">{e.student.full_name}</span>
+                              <span className="block font-medium">{e.student.full_name}</span>
                               <span className="text-muted-foreground block text-xs">{e.student.student_number}</span>
                             </span>
                           </Link>
                         </TableCell>
-                        <TableCell>{e.class_name}</TableCell>
+                        <TableCell>
+                          {e.class_name}
+                          <span className="mt-1 block sm:hidden">
+                            <StatusBadge status={e.status} />
+                          </span>
+                        </TableCell>
                         <TableCell className="text-muted-foreground hidden text-sm md:table-cell">
                           {formatDate(e.enrollment_date)}
                         </TableCell>
                         <TableCell className="hidden lg:table-cell">{t(`kind.${e.kind}`)}</TableCell>
-                        <TableCell>
+                        <TableCell className="hidden sm:table-cell">
                           <StatusBadge status={e.status} />
                         </TableCell>
                         <TableCell>
@@ -157,7 +162,7 @@ export function EnrollmentsPage() {
                             <DropdownMenuContent align="end">
                               <DropdownMenuItem
                                 onSelect={() =>
-                                  void openPdf(`/enrollments/${e.id}/form/`).catch((err) => toast.error(errorMessage(err, t)))
+                                  void downloadFile(`/enrollments/${e.id}/form/`).catch((err) => toast.error(errorMessage(err, t)))
                                 }
                               >
                                 <FileText /> {t("enrollments.form")}

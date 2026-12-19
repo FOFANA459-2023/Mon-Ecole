@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { useAuth } from "@/lib/auth/context";
 import { useIdleTimeout } from "@/lib/auth/useIdleTimeout";
 
+import { BottomBar } from "./BottomBar";
 import { SidebarContent } from "./Sidebar";
 import { Topbar } from "./Topbar";
 
@@ -18,11 +19,15 @@ function OwnerViewBanner() {
   const viewing = user?.is_platform_admin && membership?.roles.some((role) => role.key === "platform_admin");
   if (!viewing || !membership) return null;
   return (
-    <div className="bg-primary/5 text-primary border-primary/15 flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-4 py-2 text-sm sm:px-6 lg:px-8">
+    <div className="bg-gold-soft text-gold-ink flex items-center gap-2.5 px-4 py-1.5 text-sm sm:px-6 lg:px-8">
       <Eye className="size-4 shrink-0" aria-hidden />
-      <span className="min-w-0 flex-1">{t("nav.ownerView", { school: membership.school.name })}</span>
-      <Link to="/platform" className="font-medium underline-offset-4 hover:underline">
-        {t("nav.backToPlatform")}
+      <span className="min-w-0 flex-1 truncate">
+        <span className="hidden sm:inline">{t("nav.ownerView", { school: membership.school.name })}</span>
+        <span className="sm:hidden">{membership.school.name}</span>
+      </span>
+      <Link to="/platform" className="shrink-0 font-semibold underline-offset-4 hover:underline">
+        <span className="hidden sm:inline">{t("nav.backToPlatform")}</span>
+        <span className="sm:hidden">{t("nav.leaveSchool")}</span>
       </Link>
     </div>
   );
@@ -54,13 +59,14 @@ export function AppLayout() {
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar onOpenMenu={() => setMobileOpen(true)} />
+        <Topbar />
         <OwnerViewBanner />
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="flex-1 px-4 pt-6 pb-[calc(var(--bottom-bar)+1.5rem)] sm:px-6 lg:px-8">
           <div className="mx-auto w-full max-w-7xl">
             <Outlet />
           </div>
         </main>
+        <BottomBar onOpenMenu={() => setMobileOpen(true)} />
       </div>
     </div>
   );

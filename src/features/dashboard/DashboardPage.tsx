@@ -12,6 +12,7 @@ import {
   Megaphone,
   ReceiptText,
   School,
+  SlidersHorizontal,
   ShieldCheck,
   TriangleAlert,
   UserPlus,
@@ -19,13 +20,15 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { PageHeader } from "@/components/common";
 import { ClassSelect, LevelSelect, OptionSelect } from "@/components/pickers";
+import { ToneIcon } from "@/components/tone";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCurrentYear, useSchoolId } from "@/features/academics/api";
@@ -38,6 +41,7 @@ import { useAuth, useIsStudent } from "@/lib/auth/context";
 import { useFormatDate } from "@/lib/dates";
 import { localeFor } from "@/lib/format";
 import { toNumberOrNull, useUrlState } from "@/lib/useUrlState";
+import type { Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 import { BarList, ChartCard, ColumnChart, EmptyChart, RateLineChart, SplitBar } from "./charts";
@@ -54,7 +58,8 @@ const DEFAULTS = { term: "", level: "", class: "", payment: "" };
 
 function Kpi({
   label,
-  icon: Icon,
+  icon,
+  tone,
   value,
   caption,
   loading,
@@ -62,21 +67,24 @@ function Kpi({
 }: {
   label: string;
   icon: LucideIcon;
+  tone?: Tone;
   value: ReactNode;
   caption: ReactNode;
   loading?: boolean;
   to?: string;
 }) {
   const body = (
-    <Card className="hover:border-primary/40 h-full gap-3 py-5 transition-colors">
-      <CardHeader className="flex flex-row items-center justify-between px-5">
+    <Card className="hover:border-primary/40 h-full gap-2 py-4 transition-colors sm:gap-3 sm:py-5">
+      <CardHeader className="flex flex-row items-start justify-between gap-2 px-4 sm:items-center sm:px-5">
         <CardDescription className="text-sm font-medium">{label}</CardDescription>
-        <span className="bg-accent text-accent-foreground flex size-9 items-center justify-center rounded-lg">
-          <Icon className="size-4" />
-        </span>
+        <ToneIcon icon={icon} tone={tone} className="size-8 sm:size-9" />
       </CardHeader>
-      <CardContent className="px-5">
-        {loading ? <Skeleton className="h-9 w-20" /> : <p className="text-3xl font-semibold">{value}</p>}
+      <CardContent className="px-4 sm:px-5">
+        {loading ? (
+          <Skeleton className="h-9 w-20" />
+        ) : (
+          <p className="text-xl font-semibold tracking-tight sm:text-3xl">{value}</p>
+        )}
         <p className="text-muted-foreground mt-1 text-xs">{caption}</p>
       </CardContent>
     </Card>
@@ -101,9 +109,9 @@ function AlertRow({
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
       <Icon className={cn("size-4 shrink-0", tone)} aria-hidden />
-      <span className="min-w-0 flex-1">{children}</span>
+      <span className="min-w-0 flex-1 basis-[calc(100%-2rem)] sm:basis-0">{children}</span>
       {to && action && (
-        <Link to={to} className="text-primary text-sm font-medium whitespace-nowrap hover:underline">
+        <Link to={to} className="text-primary ml-7 text-sm font-medium whitespace-nowrap hover:underline sm:ml-0">
           {action} →
         </Link>
       )}
@@ -126,6 +134,9 @@ function StaffDashboard() {
   const formatDate = useFormatDate();
   const year = useCurrentYear();
   const [filters, setFilters] = useUrlState(DEFAULTS);
+  // On a phone the filters stay folded: the figures come first.
+  const [showFilters, setShowFilters] = useState(false);
+  const activeFilters = Object.values(filters).filter(Boolean).length;
   const params: Query = {
     academic_year: year?.id ?? undefined,
     term: filters.term || undefined,
@@ -269,7 +280,23 @@ function StaffDashboard() {
       )}
 
       {can("dashboard.view") && !noYear && (
-        <div className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label={t("dashboard.filters.label")}>
+        <Button
+          variant="outline"
+          size="sm"
+          className="mb-3 sm:hidden"
+          aria-expanded={showFilters}
+          onClick={() => setShowFilters(!showFilters)}
+        >
+          <SlidersHorizontal /> {t("common.filters")}
+          {activeFilters > 0 && ` (${activeFilters})`}
+        </Button>
+      )}
+      {can("dashboard.view") && !noYear && (
+        <div
+          className={cn("mb-4 grid-cols-2 gap-2 sm:grid lg:grid-cols-4", showFilters ? "grid" : "hidden")}
+          role="group"
+          aria-label={t("dashboard.filters.label")}
+        >
           <OptionSelect
             aria-label={t("grades.term")}
             value={filters.term || (data?.filters?.term ? String(data.filters.term) : null)}
@@ -313,7 +340,7 @@ function StaffDashboard() {
       )}
 
       {can("dashboard.view") && (
-        <div className={cn("grid gap-4 sm:grid-cols-2 xl:grid-cols-4", summary.isFetching && !loading && "opacity-70")}>
+        <div className={cn("grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4", summary.isFetching && !loading && "opacity-70")}>
           <Kpi
             label={t(mine ? "dashboard.kpi.myStudents" : "dashboard.kpi.students")}
             icon={GraduationCap}
@@ -325,6 +352,7 @@ function StaffDashboard() {
           <Kpi
             label={t(mine ? "dashboard.kpi.myClasses" : "dashboard.kpi.classes")}
             icon={School}
+            tone="gold"
             loading={loading}
             value={number.format(data?.classes ?? 0)}
             caption={
@@ -335,6 +363,7 @@ function StaffDashboard() {
           <Kpi
             label={t("dashboard.kpi.teachers")}
             icon={Users}
+            tone="gold"
             loading={loading}
             value={number.format(data?.teachers ?? 0)}
             caption={t("dashboard.staffTotal", { count: data?.staff ?? 0 })}
@@ -364,6 +393,7 @@ function StaffDashboard() {
               <Kpi
                 label={t("dashboard.kpi.expected")}
                 icon={ReceiptText}
+                tone="green"
                 loading={loading}
                 value={compactMoney(finance.expected)}
                 caption={money(finance.expected)}
@@ -372,6 +402,7 @@ function StaffDashboard() {
               <Kpi
                 label={t("dashboard.kpi.collected")}
                 icon={Wallet}
+                tone="green"
                 loading={loading}
                 value={compactMoney(finance.collected)}
                 caption={t("dashboard.collectionRate", { rate: percent(finance.collection_rate) })}
@@ -380,6 +411,7 @@ function StaffDashboard() {
               <Kpi
                 label={t("dashboard.kpi.outstanding")}
                 icon={ReceiptText}
+                tone="green"
                 loading={loading}
                 value={compactMoney(finance.outstanding)}
                 caption={t("dashboard.studentsOwing", { count: finance.students_with_balance })}
@@ -388,6 +420,7 @@ function StaffDashboard() {
               <Kpi
                 label={t("dashboard.kpi.overdue")}
                 icon={TriangleAlert}
+                tone="red"
                 loading={loading}
                 value={compactMoney(finance.overdue)}
                 caption={t("dashboard.studentsLate", { count: finance.students_overdue })}

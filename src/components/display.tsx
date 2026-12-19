@@ -20,7 +20,7 @@ export function PersonAvatar({
   return (
     <Avatar className={cn("size-9", className)}>
       {photoUrl && <AvatarImage src={photoUrl} alt="" className="object-cover" />}
-      <AvatarFallback className="bg-primary/10 text-primary text-xs font-medium">{initials(name)}</AvatarFallback>
+      <AvatarFallback aria-hidden className="bg-primary/10 text-primary text-xs font-medium">{initials(name)}</AvatarFallback>
     </Avatar>
   );
 }

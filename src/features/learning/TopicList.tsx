@@ -28,12 +28,12 @@ export function TopicList({ items, showCourse = true }: { items: Topic[]; showCo
                 )}
                 <Link
                   to={`/forum/${topic.id}`}
-                  className="focus-visible:after:ring-ring truncate font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-2"
+                  className="focus-visible:after:ring-ring min-w-0 font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-2"
                 >
                   {topic.title}
                 </Link>
               </p>
-              <p className="text-muted-foreground truncate text-xs">
+              <p className="text-muted-foreground text-xs">
                 {[author, showCourse && where, ago(topic.last_activity_at)].filter(Boolean).join(" · ")}
               </p>
             </div>

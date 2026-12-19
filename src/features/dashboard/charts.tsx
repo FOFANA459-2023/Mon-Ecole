@@ -107,7 +107,7 @@ export function BarList({
     <ul className="grid items-center gap-x-3 gap-y-2.5 text-sm" style={{ gridTemplateColumns: `${labelWidth} 1fr auto` }}>
       {items.map((item) => (
         <li key={item.key} className="contents">
-          <span className="truncate" title={item.hint ? `${item.label} — ${item.hint}` : item.label}>
+          <span className="line-clamp-2 leading-tight" title={item.hint ? `${item.label} — ${item.hint}` : item.label}>
             {item.label}
           </span>
           <span className="bg-muted h-2.5 overflow-hidden rounded-full">

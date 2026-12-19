@@ -21,7 +21,7 @@ describe("PaymentDetailPage", () => {
   it("shows the payment, what it paid and the credit it left", async () => {
     paymentApi();
     renderPayment(["finance.view"]);
-    expect(await screen.findByText("REC-2026-000009")).toBeInTheDocument();
+    expect(await screen.findAllByText("REC-2026-000009")).not.toHaveLength(0);
     expect(screen.getByText("Mobile money")).toBeInTheDocument();
     expect(screen.getByText("Fatoumata Sylla")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "INV-2026-000005" })).toHaveAttribute("href", "/finance/invoices/5");
@@ -74,8 +74,8 @@ describe("PaymentsPage", () => {
       }),
     );
     renderPage(<PaymentsPage />, { permissions: ["finance.view"] });
-    expect(await screen.findByText("REC-2026-000010")).toBeInTheDocument();
-    expect(screen.getByText("Reversed")).toBeInTheDocument();
+    expect(await screen.findAllByText("REC-2026-000010")).not.toHaveLength(0);
+    expect(screen.getAllByText("Reversed")).not.toHaveLength(0);
     expect(screen.queryByRole("button", { name: /Record a payment/ })).not.toBeInTheDocument();
     await userEvent.type(screen.getByLabelText("From"), "2026-09-01");
     await waitFor(() => expect(requests.at(-1)?.searchParams.get("date__gte")).toBe("2026-09-01"));

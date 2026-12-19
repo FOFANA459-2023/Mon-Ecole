@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useAuth } from "@/lib/auth/context";
 import { useFormatDate } from "@/lib/dates";
-import { openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 
 import { useInvoice, useMoney } from "./api";
@@ -52,7 +52,7 @@ export function InvoiceDetailPage() {
           )}
           <Button
             variant="outline"
-            onClick={() => openPdf(`/invoices/${invoice.id}/pdf/`).catch((e) => toast.error(errorMessage(e, t)))}
+            onClick={() => downloadFile(`/invoices/${invoice.id}/pdf/`).catch((e) => toast.error(errorMessage(e, t)))}
           >
             <Printer /> {t("common.print")}
           </Button>
@@ -75,7 +75,7 @@ export function InvoiceDetailPage() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-3">
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <CardTitle className="font-mono">{invoice.number}</CardTitle>
             <StatusBadge status={invoice.payment_status} />
           </CardHeader>

@@ -71,7 +71,7 @@ export function PromotePage() {
     <>
       <PageHeader title={t("enrollments.promote")} description={t("enrollments.promoteSubtitle")} />
       <Card className="mb-6">
-        <CardContent className="grid items-end gap-4 md:grid-cols-[1fr_auto_1fr]">
+        <CardContent className="grid items-end gap-4 lg:grid-cols-[1fr_auto_1fr]">
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t("enrollments.fromYear")} htmlFor="p-from-year">
               <YearSelect id="p-from-year" value={effectiveFromYear} onChange={(v) => { setFromYear(v); setFromClass(null); setResult(null); }} />

@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
+import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError, api as client } from "@/lib/api/client";
@@ -177,6 +178,25 @@ describe("Writing a message", () => {
     const sent = formFields(post.mock.calls.find(([path]) => path === "/messages/")?.[1]);
     expect(sent.reply_to).toBe("12");
     expect(JSON.parse(sent.to)).toEqual([{ kind: "user", id: 5 }]);
+  });
+
+  it("leaves the reader in the folder opened while the message was going", async () => {
+    let arrive: (value: unknown) => void = () => {};
+    const told = vi.spyOn(toast, "success");
+    vi.spyOn(client, "post").mockReturnValue(new Promise((resolve) => (arrive = resolve)));
+    const { router } = show("/messages?compose=5");
+    await userEvent.type(await screen.findByLabelText("Subject"), "Bonjour");
+    await userEvent.type(screen.getByLabelText("Message"), "Salut");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(screen.getAllByRole("button", { name: /Sent/ })[0]);
+    expect(router.state.location.search).toBe("?box=sent");
+    const moves = vi.fn();
+    router.subscribe(moves);
+    arrive({ id: 9 });
+    await waitFor(() => expect(told).toHaveBeenCalledWith("Message sent"));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(moves).not.toHaveBeenCalled();
+    expect(router.state.location.search).toBe("?box=sent");
   });
 
   it("quotes the original when forwarding", async () => {

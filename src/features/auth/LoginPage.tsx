@@ -75,7 +75,15 @@ export function LoginPage() {
           </Alert>
         )}
         <Field label={t("auth.login")} htmlFor="login" error={errors.login?.message}>
-          <Input id="login" autoComplete="username" autoFocus {...form.register("login")} />
+          <Input
+            id="login"
+            autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            autoFocus
+            {...form.register("login")}
+          />
         </Field>
         <Field label={t("auth.password")} htmlFor="password" error={errors.password?.message}>
           <PasswordInput id="password" autoComplete="current-password" {...form.register("password")} />

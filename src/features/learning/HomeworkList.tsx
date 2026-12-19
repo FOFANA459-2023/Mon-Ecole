@@ -39,7 +39,7 @@ export function HomeworkList({ items, showCourse = true }: { items: Homework[]; 
   return (
     <ul className="divide-y">
       {items.map((h) => (
-        <li key={h.id} className="hover:bg-muted/50 relative flex items-center gap-3 px-4 py-3 transition-colors">
+        <li key={h.id} className="hover:bg-muted/50 relative flex items-start gap-3 px-4 py-3 transition-colors sm:items-center">
           <span
             className={cn(
               "flex w-11 shrink-0 flex-col items-center rounded-md border py-1 leading-tight",
@@ -51,22 +51,27 @@ export function HomeworkList({ items, showCourse = true }: { items: Homework[]; 
             <span className="text-base font-semibold tabular-nums">{due.dayNumber(h.due_at)}</span>
             <span className="text-[10px] uppercase">{due.monthShort(h.due_at)}</span>
           </span>
-          <span className="min-w-0 flex-1">
-            <Link
-              to={`/courses/${h.class_subject}/homework/${h.id}`}
-              className="focus-visible:after:ring-ring block truncate font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-2"
-            >
-              {h.title}
-            </Link>
-            <span className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs">
-              <span className="truncate">
-                {showCourse && `${h.subject_name}${h.status === null ? ` · ${h.class_name}` : ""} · `}
-                {t("learning.dueAt", { date: due.full(h.due_at) })}
+          {/* On a phone, where it stands goes under the title. */}
+          <div className="flex min-w-0 flex-1 flex-col gap-x-3 gap-y-1.5 sm:flex-row sm:items-center">
+            <span className="min-w-0 flex-1">
+              <Link
+                to={`/courses/${h.class_subject}/homework/${h.id}`}
+                className="focus-visible:after:ring-ring block font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-2"
+              >
+                {h.title}
+              </Link>
+              <span className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs">
+                <span className="min-w-0">
+                  {showCourse && `${h.subject_name}${h.status === null ? ` · ${h.class_name}` : ""} · `}
+                  {t("learning.dueAt", { date: due.full(h.due_at) })}
+                </span>
+                {h.attachment_name && <Paperclip className="size-3 shrink-0" aria-label={t("learning.hasFile")} />}
               </span>
-              {h.attachment_name && <Paperclip className="size-3 shrink-0" aria-label={t("learning.hasFile")} />}
             </span>
-          </span>
-          <HomeworkState homework={h} />
+            <span className="shrink-0">
+              <HomeworkState homework={h} />
+            </span>
+          </div>
         </li>
       ))}
     </ul>

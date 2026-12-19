@@ -63,8 +63,8 @@ export function StaffListPage() {
           )
         }
       />
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_12rem_12rem_11rem]">
-        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} />
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-[1fr_11rem_15rem_9rem]">
+        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} className="col-span-2 lg:col-span-1" />
         <OptionSelect
           value={(filters.type || null) as (typeof TYPES)[number] | null}
           onChange={(v) => setFilters({ type: v ?? "" })}
@@ -77,6 +77,7 @@ export function StaffListPage() {
           onChange={(v) => setFilters({ department: v ?? "", page: "1" })}
           allLabel={t("staff.allDepartments")}
           options={(departments.data ?? []).map((d) => ({ value: String(d.id), label: d.name }))}
+          className="max-sm:order-last max-sm:col-span-2"
           aria-label={t("staff.department")}
         />
         <OptionSelect
@@ -123,7 +124,7 @@ export function StaffListPage() {
                           <div className="flex items-center gap-3">
                             <PersonAvatar name={s.full_name} photoUrl={s.photo_url} className="size-8" />
                             <div className="min-w-0">
-                              <p className="truncate font-medium">
+                              <p className="font-medium">
                                 {s.full_name} {s.status === "archived" && <StatusBadge status="archived" />}
                               </p>
                               <p className="text-muted-foreground text-xs">

@@ -180,7 +180,7 @@ export function SubjectsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-24">{t("subjects.code")}</TableHead>
+                    <TableHead className="hidden w-24 sm:table-cell">{t("subjects.code")}</TableHead>
                     <TableHead>{t("subjects.name")}</TableHead>
                     <TableHead className="hidden sm:table-cell">{t("subjects.level")}</TableHead>
                     <TableHead className="text-right">{t("subjects.defaultCoefficient")}</TableHead>
@@ -191,8 +191,13 @@ export function SubjectsPage() {
                 <TableBody>
                   {subjects.data.results.map((s) => (
                     <TableRow key={s.id}>
-                      <TableCell className="font-mono text-xs">{s.code}</TableCell>
-                      <TableCell className="font-medium">{s.name}</TableCell>
+                      <TableCell className="hidden font-mono text-xs sm:table-cell">{s.code}</TableCell>
+                      <TableCell className="font-medium">
+                        {s.name}
+                        <span className="text-muted-foreground block text-xs font-normal sm:hidden">
+                          {s.code} · {s.level_name || t("subjects.allLevels")}
+                        </span>
+                      </TableCell>
                       <TableCell className="text-muted-foreground hidden sm:table-cell">
                         {s.level_name || t("subjects.allLevels")}
                       </TableCell>

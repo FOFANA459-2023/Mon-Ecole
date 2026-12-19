@@ -251,15 +251,19 @@ function ScheduleDialog({
             <Input id="f-amount" type="number" min={0} step="any" {...form.register("amount", { valueAsNumber: true })} />
           </Field>
           <div className="grid gap-2">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-2">
               <p className="text-sm font-medium">{t("finance.installments")}</p>
               <Button type="button" variant="ghost" size="sm" onClick={splitEqually} disabled={!amount}>
                 {t("finance.splitEqually")}
               </Button>
             </div>
             {installments.fields.map((item, index) => (
-              <div key={item.id} className="grid grid-cols-[1fr_9.5rem_8rem_auto] items-start gap-2">
+              <div
+                key={item.id}
+                className="grid grid-cols-[1fr_1fr_auto] items-start gap-2 max-sm:border-b max-sm:pb-3 sm:grid-cols-[1fr_9.5rem_8rem_auto]"
+              >
                 <Input
+                  className="max-sm:col-span-3"
                   placeholder={t("finance.installmentLabel", { n: index + 1 })}
                   aria-label={t("finance.installmentLabel", { n: index + 1 })}
                   {...form.register(`installments.${index}.label`)}
@@ -347,8 +351,8 @@ export function FeesPage() {
   return (
     <div className="grid gap-6">
       <Card>
-        <CardHeader className="flex flex-row items-start justify-between gap-3">
-          <div>
+        <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
+          <div className="min-w-56 flex-1">
             <CardTitle>{t("finance.categories")}</CardTitle>
             <CardDescription>{t("finance.categoriesHint")}</CardDescription>
           </div>

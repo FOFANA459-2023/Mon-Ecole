@@ -19,6 +19,7 @@ import { printLogins } from "@/features/students/printLogins";
 import { api } from "@/lib/api/client";
 import type { NewPassword, SignIn, SignInClass } from "@/lib/api/types";
 import { errorMessage } from "@/lib/forms";
+import { roleName } from "@/lib/roles";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { cn } from "@/lib/utils";
 
@@ -191,10 +192,10 @@ export function SignInDesk() {
                               <p className="text-muted-foreground text-xs">
                                 {person.is_student
                                   ? [t("people.roles.student"), person.class_name].filter(Boolean).join(" · ")
-                                  : person.roles.join(", ")}
+                                  : person.roles.map((role) => roleName(role, t)).join(", ")}
                               </p>
                               {/* The columns that do not fit on a small screen. */}
-                              <p className="font-mono text-xs break-all md:hidden">{person.login}</p>
+                              <p className="font-mono text-xs !whitespace-normal break-all md:hidden">{person.login}</p>
                               {person.status !== "active" && (
                                 <p className="text-muted-foreground text-xs sm:hidden">
                                   {t(`signIns.status.${person.status}`)}
@@ -222,7 +223,7 @@ export function SignInDesk() {
                               aria-label={t("signIns.newPasswordFor", { name: person.name })}
                               onClick={() => setAsking(person)}
                             >
-                              <KeyRound /> {t("studentLogin.newPassword")}
+                              <KeyRound /> <span className="hidden sm:inline">{t("studentLogin.newPassword")}</span>
                             </Button>
                           )}
                         </TableCell>

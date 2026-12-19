@@ -86,7 +86,7 @@ export function StudentFinanceTab({ student }: { student: { id: number; full_nam
       </div>
 
       <Card className="gap-0 overflow-hidden py-0">
-        <CardHeader className="flex flex-row items-center justify-between gap-3 border-b py-3">
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b py-3">
           <CardTitle className="text-base">{t("finance.tabs.payments")}</CardTitle>
           {can("finance.payment.record") && (
             <Button size="sm" onClick={() => setPaying(true)}>
@@ -168,7 +168,7 @@ export function StudentFinanceTab({ student }: { student: { id: number; full_nam
       )}
 
       <Card className="gap-0 overflow-hidden py-0">
-        <CardHeader className="flex flex-row items-center justify-between gap-3 border-b py-3">
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b py-3">
           <CardTitle className="text-base">{t("finance.tabs.invoices")}</CardTitle>
           {can("finance.invoice.create") && (
             <Button variant="outline" size="sm" onClick={() => setInvoicing(true)}>
@@ -215,7 +215,7 @@ export function StudentFinanceTab({ student }: { student: { id: number; full_nam
       </Card>
 
       <Card className="gap-0 overflow-hidden py-0">
-        <CardHeader className="flex flex-row items-center justify-between gap-3 border-b py-3">
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b py-3">
           <CardTitle className="text-base">{t("finance.tabs.discounts")}</CardTitle>
           {can("finance.fees.manage") && (
             <Button variant="outline" size="sm" onClick={() => setDiscountDialog({})}>

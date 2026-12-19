@@ -53,8 +53,8 @@ export function PaymentsPage() {
           </Button>
         )}
       </div>
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_11rem_10rem_10rem_10rem]">
-        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} placeholder={t("finance.searchPayments")} />
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-[1fr_11rem_10rem_10rem_10rem]">
+        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} placeholder={t("finance.searchPayments")} className="col-span-2 lg:col-span-4 xl:col-span-1" />
         <OptionSelect<PaymentMethod>
           value={(filters.method || null) as PaymentMethod | null}
           onChange={(v) => setFilters({ method: v ?? "" })}
@@ -99,13 +99,13 @@ export function PaymentsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>{t("finance.receiptNumber")}</TableHead>
+                    <TableHead className="hidden sm:table-cell">{t("finance.receiptNumber")}</TableHead>
                     <TableHead className="hidden sm:table-cell">{t("finance.paymentDate")}</TableHead>
                     <TableHead>{t("finance.student")}</TableHead>
                     <TableHead className="hidden md:table-cell">{t("finance.method")}</TableHead>
                     <TableHead className="text-right">{t("finance.amount")}</TableHead>
                     <TableHead className="hidden lg:table-cell">{t("finance.receivedBy")}</TableHead>
-                    <TableHead>{t("common.status")}</TableHead>
+                    <TableHead className="hidden sm:table-cell">{t("common.status")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -115,14 +115,14 @@ export function PaymentsPage() {
                       className="cursor-pointer"
                       onClick={() => navigate(`/finance/payments/${payment.id}`)}
                     >
-                      <TableCell>
-                        <span className="block font-mono text-xs">{payment.number}</span>
-                        <span className="text-muted-foreground block text-xs sm:hidden">{formatDate(payment.date)}</span>
-                      </TableCell>
+                      <TableCell className="hidden font-mono text-xs sm:table-cell">{payment.number}</TableCell>
                       <TableCell className="text-muted-foreground hidden sm:table-cell">{formatDate(payment.date)}</TableCell>
                       <TableCell>
                         <span className="block font-medium">{payment.student_name}</span>
                         <span className="text-muted-foreground block text-xs">{payment.student_number}</span>
+                        <span className="text-muted-foreground block text-xs sm:hidden">
+                          <span className="font-mono">{payment.number}</span> · {formatDate(payment.date)}
+                        </span>
                       </TableCell>
                       <TableCell className="text-muted-foreground hidden md:table-cell">
                         {t(`finance.methods.${payment.method}`)}
@@ -135,11 +135,14 @@ export function PaymentsPage() {
                         }
                       >
                         {money.format(payment.amount)}
+                        <span className="mt-1 block sm:hidden">
+                          <StatusBadge status={payment.status} />
+                        </span>
                       </TableCell>
                       <TableCell className="text-muted-foreground hidden lg:table-cell">
                         {payment.received_by_name ?? "—"}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden sm:table-cell">
                         <StatusBadge status={payment.status} />
                       </TableCell>
                     </TableRow>

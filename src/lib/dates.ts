@@ -6,7 +6,10 @@ export function useFormatDate() {
   const { i18n } = useTranslation();
   return (value: string | null | undefined) =>
     value
-      ? new Intl.DateTimeFormat(localeFor(i18n.language), { dateStyle: "medium" }).format(new Date(`${value}T00:00:00`))
+      ? new Intl.DateTimeFormat(localeFor(i18n.language), { dateStyle: "medium" })
+          .format(new Date(`${value}T00:00:00`))
+          // A date stays on one line.
+          .replace(/ /g, "\u00a0")
       : "";
 }
 

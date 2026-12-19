@@ -30,7 +30,7 @@ export function GradebooksPage() {
   return (
     <>
       <PageHeader title={t("grades.title")} description={t("grades.subtitle")} />
-      <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_16rem_auto] sm:items-center">
+      <div className="mb-4 grid gap-3 md:grid-cols-[1fr_16rem_auto] md:items-center">
         <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} placeholder={t("grades.searchGradebooks")} />
         <TermSelect value={termId} onChange={(id) => setFilters({ term: String(id) })} />
         <label className="flex items-center gap-2 text-sm">

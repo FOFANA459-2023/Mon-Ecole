@@ -25,6 +25,7 @@ import { api } from "@/lib/api/client";
 import type { Announcement, AnnouncementPriority } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
 import { applyApiErrors, errorMessage } from "@/lib/forms";
+import { roleName } from "@/lib/roles";
 import { useUrlState } from "@/lib/useUrlState";
 
 import { ADMIN_KEY, isoDate, useAnnouncements } from "./api";
@@ -140,7 +141,7 @@ export function AnnouncementCard({
               {dateTime(item.publish_at)}
               {item.author_name && ` · ${item.author_name}`}
               {" · "}
-              {item.role_names.length ? item.role_names.join(", ") : t("administration.announcements.everyone")}
+              {item.role_names.length ? item.role_names.map((role) => roleName(role, t)).join(", ") : t("administration.announcements.everyone")}
               {manager && item.for_students && ` + ${t("administration.announcements.students")}`}
             </p>
           </div>
@@ -308,7 +309,7 @@ function AnnouncementDialog({ item, onClose }: { item: Announcement | null; onCl
                           field.onChange(checked ? [...field.value, role.id] : field.value.filter((id) => id !== role.id))
                         }
                       />
-                      {role.name}
+                      {roleName(role.name, t)}
                     </label>
                   ))}
                 </div>

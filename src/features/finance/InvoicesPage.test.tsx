@@ -31,16 +31,16 @@ describe("InvoicesPage", () => {
   it("lists invoices with amounts in the school currency and their payment status", async () => {
     invoicesApi();
     renderInvoices(["finance.view"]);
-    expect(await screen.findByText("INV-2026-000005")).toBeInTheDocument();
+    expect(await screen.findAllByText("INV-2026-000005")).not.toHaveLength(0);
     expect(screen.getByText("Awa Diallo")).toBeInTheDocument();
     expect(screen.getAllByText(/GNF\s810,000/)).toHaveLength(2); // total and balance
-    expect(screen.getByText("Overdue")).toBeInTheDocument();
+    expect(screen.getAllByText("Overdue")).not.toHaveLength(0);
   });
 
   it("sends the filters from the address bar to the API, for the current year", async () => {
     const requests = invoicesApi();
     renderInvoices(["finance.view"], "/finance/invoices?status=overdue&q=awa");
-    await screen.findByText("INV-2026-000005");
+    await screen.findAllByText("INV-2026-000005");
     await waitFor(() => expect(requests.at(-1)?.searchParams.get("search")).toBe("awa"));
     const last = requests.at(-1)!;
     expect(last.searchParams.get("payment_status")).toBe("overdue");
@@ -50,7 +50,7 @@ describe("InvoicesPage", () => {
   it("opens an invoice from the list", async () => {
     invoicesApi();
     renderInvoices(["finance.view"]);
-    await userEvent.click(await screen.findByText("INV-2026-000005"));
+    await userEvent.click((await screen.findAllByText("INV-2026-000005"))[0]);
     expect(await screen.findByText("Invoice page")).toBeInTheDocument();
   });
 
@@ -63,7 +63,7 @@ describe("InvoicesPage", () => {
   it("hides the invoicing actions from read-only users", async () => {
     invoicesApi();
     renderInvoices(["finance.view"]);
-    await screen.findByText("INV-2026-000005");
+    await screen.findAllByText("INV-2026-000005");
     expect(screen.queryByRole("button", { name: /Issue missing invoices/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /New invoice/ })).not.toBeInTheDocument();
   });

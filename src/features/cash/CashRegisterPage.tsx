@@ -67,7 +67,7 @@ export function CashRegisterPage() {
             const session = register.open_session;
             return (
               <Card key={register.id}>
-                <CardHeader className="flex flex-row items-center justify-between gap-3">
+                <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-3">
                   <CardTitle className="flex items-center gap-2">
                     <Landmark className="text-muted-foreground size-5" /> {register.name}
                   </CardTitle>
@@ -153,7 +153,7 @@ export function CashRegisterPage() {
                   <TableHead className="text-right">{t("cash.expected")}</TableHead>
                   <TableHead className="hidden text-right sm:table-cell">{t("cash.counted")}</TableHead>
                   <TableHead className="text-right">{t("cash.difference")}</TableHead>
-                  <TableHead>{t("common.status")}</TableHead>
+                  <TableHead className="hidden sm:table-cell">{t("common.status")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -168,6 +168,9 @@ export function CashRegisterPage() {
                       <TableCell>
                         <span className="block">{dateTime(session.opened_at)}</span>
                         <span className="text-muted-foreground block text-xs sm:hidden">{session.register_name}</span>
+                        <span className="mt-1 block sm:hidden">
+                          <StatusBadge status={session.status} />
+                        </span>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">{session.register_name}</TableCell>
                       <TableCell className="text-muted-foreground hidden md:table-cell">
@@ -188,7 +191,7 @@ export function CashRegisterPage() {
                       >
                         {session.difference !== null ? money.format(session.difference) : "—"}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="hidden sm:table-cell">
                         <StatusBadge status={session.status} />
                       </TableCell>
                     </TableRow>

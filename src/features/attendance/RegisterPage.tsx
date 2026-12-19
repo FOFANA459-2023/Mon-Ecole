@@ -159,7 +159,7 @@ export function RegisterPage() {
               )}
             >
               <div className="min-w-0">
-                <p className="truncate font-medium">{student.student_name}</p>
+                <p className="font-medium">{student.student_name}</p>
                 <p className="text-muted-foreground text-xs">{student.student_number}</p>
               </div>
               <div
@@ -223,7 +223,7 @@ export function RegisterPage() {
       </Card>
 
       {editable && (
-        <div className="bg-background/95 fixed inset-x-0 bottom-0 z-20 border-t p-3 backdrop-blur lg:left-64">
+        <div className="bg-background/95 fixed inset-x-0 bottom-(--bottom-bar) z-20 border-t p-3 backdrop-blur lg:left-64">
           <div className="mx-auto flex max-w-7xl items-center justify-end gap-2">
             {unmarked > 0 && (
               <span className="text-muted-foreground mr-auto text-sm">{t("attendance.toMark", { count: unmarked })}</span>

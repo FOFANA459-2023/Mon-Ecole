@@ -54,7 +54,10 @@
     "total": "Total",
     "required": "required",
     "photoHint": "PNG, JPEG or WebP photo — 2 MB maximum.",
-    "deleted": "Deleted"
+    "deleted": "Deleted",
+    "filters": "Filters",
+    "more": "More",
+    "less": "Less"
   },
   "languages": {
     "fr": "Français",
@@ -86,7 +89,7 @@
       "office": "School office",
       "learning": "Classroom"
     },
-    "ownerView": "You are in {{school}} as the platform administrator: you can do everything its Director can, and also manage its Directors.",
+    "ownerView": "Platform administrator in {{school}}",
     "backToPlatform": "All schools",
     "messages": "Mail",
     "courses": "Courses",
@@ -94,7 +97,17 @@
     "forum": "Forum",
     "agenda": "Calendar",
     "myResults": "My results",
-    "signIns": "Sign-ins"
+    "signIns": "Sign-ins",
+    "main": "Main pages",
+    "short": {
+      "dashboard": "Home",
+      "messages": "Mail",
+      "cashRegister": "Cash",
+      "signIns": "Sign-ins",
+      "assessments": "Marks",
+      "enrollments": "Enrolments"
+    },
+    "leaveSchool": "Leave"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -256,7 +269,8 @@
       "cash": "Cash register",
       "staff": "Add a teacher or staff",
       "announce": "Post an announcement",
-      "message": "Write to a group"
+      "message": "Write to a group",
+      "more": "More actions"
     }
   },
   "modules": {
@@ -410,7 +424,17 @@
         "password_change": "Password changed",
         "password_reset": "Password reset",
         "password_reset_request": "Reset requested",
-        "invite_sent": "Invitation sent"
+        "invite_sent": "Invitation sent",
+        "cancel": "Cancelled",
+        "reverse": "Reversed",
+        "close": "Closed",
+        "open": "Opened",
+        "export": "Exported",
+        "import": "Imported",
+        "archive": "Archived",
+        "restore": "Restored",
+        "promote": "Promoted",
+        "apply_credit": "Credit used"
       }
     }
   },
@@ -875,7 +899,8 @@
     "staff": "Staff",
     "classes": "Classes",
     "receipts": "Receipts",
-    "invoices": "Invoices"
+    "invoices": "Invoices",
+    "pages": "Pages"
   },
   "finance": {
     "title": "Finance",
@@ -1840,7 +1865,10 @@
     "replace": "Change the file",
     "remove": "Remove the file",
     "hint": "PDF, image, Word, Excel or PowerPoint, 10 MB at most",
-    "tooLarge": "This file is larger than 10 MB."
+    "tooLarge": "This file is larger than 10 MB.",
+    "preparing": "Preparing the document…",
+    "saved": "“{{name}}” is saved in your downloads.",
+    "open": "Open"
   },
   "people": {
     "former": "Former member",
@@ -2228,5 +2256,15 @@
     "classesTitle": "Students without a sign-in",
     "classesHint": "Choose a class to create the missing ones and print the list.",
     "missing": "{{count}} of {{total}}"
+  },
+  "roleNames": {
+    "director": "School Director / Principal",
+    "admin_staff": "Administrative Staff",
+    "accountant": "Accountant",
+    "teacher": "Teacher",
+    "it_staff": "IT Staff",
+    "student": "Student",
+    "parent": "Parent / Guardian",
+    "platform_admin": "Platform administrator"
   }
 }

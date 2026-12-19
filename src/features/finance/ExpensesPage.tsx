@@ -54,13 +54,14 @@ export function ExpensesPage() {
           </Button>
         )}
       </div>
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_12rem_10rem_9rem_9rem_9rem]">
-        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} placeholder={t("finance.searchExpenses")} />
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <SearchInput value={filters.q} onChange={(q) => setFilters({ q })} placeholder={t("finance.searchExpenses")} className="col-span-2 lg:col-span-5" />
         <OptionSelect<ExpenseCategory>
           value={(filters.category || null) as ExpenseCategory | null}
           onChange={(v) => setFilters({ category: v ?? "" })}
           options={EXPENSE_CATEGORIES.map((c) => ({ value: c, label: t(`finance.expenseCategories.${c}`) }))}
           allLabel={t("finance.allCategoriesFilter")}
+          className="max-sm:col-span-2"
           aria-label={t("finance.expenseCategory")}
         />
         <OptionSelect<PaymentMethod>
@@ -107,13 +108,13 @@ export function ExpensesPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>{t("finance.number")}</TableHead>
+                    <TableHead className="hidden sm:table-cell">{t("finance.number")}</TableHead>
                     <TableHead className="hidden sm:table-cell">{t("finance.expenseDate")}</TableHead>
                     <TableHead>{t("finance.description")}</TableHead>
                     <TableHead className="hidden md:table-cell">{t("finance.expenseCategory")}</TableHead>
                     <TableHead className="hidden lg:table-cell">{t("finance.method")}</TableHead>
                     <TableHead className="text-right">{t("finance.amount")}</TableHead>
-                    <TableHead>{t("common.status")}</TableHead>
+                    <TableHead className="hidden sm:table-cell">{t("common.status")}</TableHead>
                     {canRecord && <TableHead className="w-10" />}
                   </TableRow>
                 </TableHeader>
@@ -122,13 +123,13 @@ export function ExpensesPage() {
                     const cancelled = expense.status === "cancelled";
                     return (
                       <TableRow key={expense.id}>
-                        <TableCell>
-                          <span className="block font-mono text-xs">{expense.number}</span>
-                          <span className="text-muted-foreground block text-xs sm:hidden">{formatDate(expense.date)}</span>
-                        </TableCell>
+                        <TableCell className="hidden font-mono text-xs sm:table-cell">{expense.number}</TableCell>
                         <TableCell className="text-muted-foreground hidden sm:table-cell">{formatDate(expense.date)}</TableCell>
                         <TableCell>
                           <span className="block">{expense.description}</span>
+                          <span className="text-muted-foreground block text-xs sm:hidden">
+                            <span className="font-mono">{expense.number}</span> · {formatDate(expense.date)}
+                          </span>
                           <span className="text-muted-foreground block text-xs">
                             {[expense.payee, cancelled && expense.cancel_reason].filter(Boolean).join(" — ")}
                           </span>
@@ -147,8 +148,11 @@ export function ExpensesPage() {
                           }
                         >
                           {money.format(expense.amount)}
+                          <span className="mt-1 block sm:hidden">
+                            <StatusBadge status={expense.status} />
+                          </span>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="hidden sm:table-cell">
                           <StatusBadge status={expense.status} />
                         </TableCell>
                         {canRecord && (

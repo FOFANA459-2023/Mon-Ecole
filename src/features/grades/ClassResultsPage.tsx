@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { toast } from "sonner";
 
 import { EmptyState, PageHeader, QueryError, Spinner } from "@/components/common";
+import { SidewaysScroll } from "@/components/SidewaysScroll";
 import { useClass } from "@/features/academics/api";
 import { ClassSelect } from "@/components/pickers";
 import { Badge } from "@/components/ui/badge";
@@ -90,7 +91,7 @@ export function ClassResultsPage() {
           <p className="text-muted-foreground text-sm">{t("grades.unpublishedNote", { count: unpublished })}</p>
         )}
         <Card className="gap-0 overflow-hidden py-0">
-          <div className="overflow-x-auto">
+          <SidewaysScroll>
             <table className="w-full border-collapse text-sm">
               <thead className="bg-muted/50">
                 <tr className="border-b">
@@ -209,7 +210,7 @@ export function ClassResultsPage() {
                 </tr>
               </tfoot>
             </table>
-          </div>
+          </SidewaysScroll>
         </Card>
         <p className="text-muted-foreground text-xs">
           {t("grades.statsLine", {

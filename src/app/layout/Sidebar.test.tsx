@@ -1,4 +1,5 @@
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
@@ -6,7 +7,11 @@ import { studentAuth } from "@/test/learning";
 import { renderPage } from "@/test/render";
 import { api, server } from "@/test/server";
 
+import { NAV_ITEMS } from "../nav";
 import { SidebarContent } from "./Sidebar";
+
+/** What a Director may do, as far as the menu is concerned. */
+const ALL = [...new Set(NAV_ITEMS.flatMap((item) => item.anyOf))];
 
 const menu = () => within(screen.getByRole("navigation")).getAllByRole("link").map((a) => a.textContent ?? "");
 
@@ -32,6 +37,25 @@ describe("Sidebar", () => {
     for (const name of ["Dashboard", "Mail", "Courses", "Homework", "Forum", "Calendar", "My results"])
       expect(items).toContain(name);
     expect(items).not.toMatch(/Students|Classes|Assessments|Finance|Settings/);
+  });
+
+  it("folds a long menu into sections, and remembers what was opened", async () => {
+    localStorage.removeItem("monecole:menu");
+    const permissions = ALL;
+    const { unmount } = renderPage(<SidebarContent />, { permissions });
+    expect(menu().join(" | ")).toMatch(/Students/);
+    expect(menu().join(" | ")).not.toMatch(/Settings/);
+    await userEvent.click(screen.getByRole("button", { name: "School office" }));
+    expect(menu().join(" | ")).toMatch(/Settings/);
+    unmount();
+    renderPage(<SidebarContent />, { permissions });
+    expect(menu().join(" | ")).toMatch(/Settings/);
+    localStorage.removeItem("monecole:menu");
+  });
+
+  it("always shows the section of the page that is open", () => {
+    renderPage(<SidebarContent />, { permissions: ALL, path: "/finance/invoices" });
+    expect(screen.getByRole("link", { name: "Finance" })).toHaveAttribute("aria-current", "page");
   });
 
   it("shows settings to user administrators", () => {

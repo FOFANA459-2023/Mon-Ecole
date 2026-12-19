@@ -13,9 +13,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { api, apiFile } from "@/lib/api/client";
+import { api } from "@/lib/api/client";
 import type { SchoolDocument } from "@/lib/api/types";
-import { saveBlob } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { localeFor } from "@/lib/format";
 import { errorMessage } from "@/lib/forms";
 
@@ -141,19 +141,10 @@ export function DocumentsPanel({
   const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState<SchoolDocument | null>(null);
 
-  const open = async (doc: SchoolDocument) => {
-    const tab = window.open("", "_blank");
-    try {
-      const { blob } = await apiFile(`/documents/${doc.id}/download/`);
-      const url = URL.createObjectURL(blob);
-      if (tab) tab.location.href = url;
-      else saveBlob(blob, doc.title);
-      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } catch (error) {
-      tab?.close();
-      toast.error(errorMessage(error, t));
-    }
-  };
+  const open = (doc: SchoolDocument) =>
+    downloadFile(`/documents/${doc.id}/download/`, undefined, doc.title).catch((error) =>
+      toast.error(errorMessage(error, t)),
+    );
 
   return (
     <>
@@ -175,7 +166,7 @@ export function DocumentsPanel({
               <li key={doc.id} className="flex items-center gap-3 px-4 py-3">
                 <FileText className="text-primary size-5 shrink-0" />
                 <button type="button" className="min-w-0 flex-1 text-left" onClick={() => void open(doc)}>
-                  <p className="truncate text-sm font-medium hover:underline">{doc.title}</p>
+                  <p className="text-sm font-medium break-words hover:underline">{doc.title}</p>
                   <p className="text-muted-foreground text-xs">
                     {formatDate(doc.created_at.slice(0, 10))} · {formatSize(doc.size ?? 0, i18n.language)}
                     {doc.uploaded_by_name ? ` · ${doc.uploaded_by_name}` : ""}

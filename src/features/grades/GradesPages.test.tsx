@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import { classResults, gradebookItem, yearWithTerms } from "@/test/grades";
 import { renderPage } from "@/test/render";
@@ -44,6 +44,12 @@ describe("GradebooksPage", () => {
 });
 
 describe("ClassResultsPage", () => {
+  beforeEach(() =>
+    server.use(
+      http.get(api("/classes/3/"), () => HttpResponse.json({ id: 3, name: "7ème A", level: 2, level_name: "7ème" })),
+    ),
+  );
+
   it("shows each subject's mark, the average, the rank and the decision", async () => {
     withTerms();
     server.use(http.get(api("/class-results/"), () => HttpResponse.json(classResults)));

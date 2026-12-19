@@ -9,7 +9,7 @@ import { FINANCE_KEY } from "@/features/finance/api";
 import { api, type Paginated, type Query } from "@/lib/api/client";
 import type { CashRegister, CashSession, CashSessionDetail } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
-import { openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { formatDateTime, localeFor } from "@/lib/format";
 import { errorMessage } from "@/lib/forms";
 
@@ -83,5 +83,5 @@ export function useCashChoice(isCash: boolean) {
 
 /** Print a session's cash journal (a new tab with the PDF). */
 export function printJournal(sessionId: number, t: TFunction) {
-  openPdf(`/cash-sessions/${sessionId}/journal/`).catch((error) => toast.error(errorMessage(error, t)));
+  downloadFile(`/cash-sessions/${sessionId}/journal/`).catch((error) => toast.error(errorMessage(error, t)));
 }

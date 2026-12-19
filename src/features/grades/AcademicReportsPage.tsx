@@ -12,7 +12,7 @@ import { ReportSectionCard } from "@/features/finance/ReportSectionCard";
 import { api, type Query } from "@/lib/api/client";
 import type { AcademicReport } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
-import { downloadFile, openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 import { toNumberOrNull, useUrlState } from "@/lib/useUrlState";
 import { cn } from "@/lib/utils";
@@ -62,10 +62,7 @@ export function AcademicReportsPage() {
   const query = useAcademicReport(report, params, ready);
   const path = `/reports/academic/${report}/`;
   const download = (format: "pdf" | "xlsx" | "csv") => {
-    const request =
-      format === "pdf"
-        ? openPdf(path, { ...params, export: format })
-        : downloadFile(path, { ...params, export: format }, `${report}.${format}`);
+    const request = downloadFile(path, { ...params, export: format }, `${report}.${format}`);
     request.catch((error) => toast.error(errorMessage(error, t)));
   };
 
@@ -92,7 +89,7 @@ export function AcademicReportsPage() {
       </div>
 
       <Card className="mb-4">
-        <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <CardContent className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field label={t("grades.term")} htmlFor="ar-term">
             <TermSelect
               id="ar-term"
@@ -104,10 +101,11 @@ export function AcademicReportsPage() {
             />
           </Field>
           <div className="grid content-start gap-1.5">
-            <span className="text-sm font-medium">{t("grades.reports.period")}</span>
-            <div className="flex gap-2" role="group" aria-label={t("grades.reports.period")}>
+            <span className="text-sm leading-none font-medium">{t("grades.reports.period")}</span>
+            <div className="flex flex-wrap gap-1" role="group" aria-label={t("grades.reports.period")}>
               <Button
                 size="sm"
+                className="h-9 px-2"
                 variant={annual ? "outline" : "default"}
                 aria-pressed={!annual}
                 onClick={() => setFilters({ period: "term" })}
@@ -116,6 +114,7 @@ export function AcademicReportsPage() {
               </Button>
               <Button
                 size="sm"
+                className="h-9 px-2"
                 variant={annual ? "default" : "outline"}
                 aria-pressed={annual}
                 onClick={() => setFilters({ period: "year" })}

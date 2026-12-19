@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/common";
+import { SidewaysScroll } from "@/components/SidewaysScroll";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -113,7 +114,7 @@ export function MarksGrid({ gradebook, sheet }: { gradebook: GradebookDetail; sh
       {editable && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-muted-foreground text-sm">{t("grades.gridHelp", { code: EXCUSED_CODE })}</p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {changes.length > 0 && (
               <span className="text-sm font-medium" role="status">
                 {t("grades.unsaved", { count: changes.length })}
@@ -129,7 +130,8 @@ export function MarksGrid({ gradebook, sheet }: { gradebook: GradebookDetail; sh
         </div>
       )}
       <Card className="gap-0 overflow-hidden py-0">
-        <div ref={gridRef} className="overflow-x-auto">
+        <SidewaysScroll>
+          <div ref={gridRef}>
           <table className="w-full border-collapse text-sm">
             <thead className="bg-muted/50">
               <tr className="border-b">
@@ -286,7 +288,8 @@ export function MarksGrid({ gradebook, sheet }: { gradebook: GradebookDetail; sh
               </tr>
             </tfoot>
           </table>
-        </div>
+          </div>
+        </SidewaysScroll>
       </Card>
       <p className="text-muted-foreground text-xs">
         {t("grades.statsLine", {

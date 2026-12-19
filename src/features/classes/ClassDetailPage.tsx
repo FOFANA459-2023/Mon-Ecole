@@ -33,7 +33,7 @@ import { ClassLoginsDialog } from "@/features/students/ClassLoginsDialog";
 import { api } from "@/lib/api/client";
 import type { ClassGroup, ClassSubject } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
-import { openPdf } from "@/lib/files";
+import { downloadFile } from "@/lib/files";
 import { applyApiErrors, errorMessage } from "@/lib/forms";
 
 import { ClassFormDialog } from "./ClassFormDialog";
@@ -188,7 +188,7 @@ export function ClassDetailPage() {
   const c = classQuery.data;
   const totalCoefficients = (subjects.data ?? []).reduce((sum, s) => sum + Number(s.coefficient), 0);
 
-  const printCards = () => openPdf(`/classes/${c.id}/cards/`).catch((e) => toast.error(errorMessage(e, t)));
+  const printCards = () => downloadFile(`/classes/${c.id}/cards/`).catch((e) => toast.error(errorMessage(e, t)));
 
   return (
     <>
@@ -291,7 +291,7 @@ export function ClassDetailPage() {
                         <div className="flex items-center gap-3">
                           <PersonAvatar name={s.full_name} photoUrl={s.photo_url} className="size-8" />
                           <div className="min-w-0">
-                            <p className="truncate font-medium">
+                            <p className="font-medium">
                               {s.last_name.toUpperCase()} {s.first_name}
                             </p>
                             <p className="text-muted-foreground text-xs">{s.student_number}</p>

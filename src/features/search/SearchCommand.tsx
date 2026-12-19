@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
+import { useNavItems } from "@/app/layout/useNavItems";
 import { Button } from "@/components/ui/button";
 import {
   CommandDialog,
@@ -16,6 +17,7 @@ import {
 import { useSchoolId } from "@/features/academics/api";
 import { api } from "@/lib/api/client";
 import type { SearchHit, SearchResults } from "@/lib/api/types";
+import { TONE_TEXT } from "@/lib/tones";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 
 const GROUPS = [
@@ -27,7 +29,13 @@ const GROUPS = [
   { key: "invoices", icon: FileText, to: (hit: SearchHit) => `/finance/invoices/${hit.id}` },
 ] as const;
 
-/** One search box for the whole school (Ctrl/⌘ + K). */
+const plain = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+
+/** One search box for the whole school and its pages (Ctrl/⌘ + K). */
 export function SearchCommand() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -64,19 +72,20 @@ export function SearchCommand() {
   const data = results.data;
   // An older API may not return every group yet (receipts and invoices came later).
   const hits = (key: (typeof GROUPS)[number]["key"]) => data?.[key] ?? [];
+  const wanted = plain(query.trim());
+  const pages = useNavItems().filter((item) => plain(t(`nav.${item.key}`)).includes(wanted));
   const total = GROUPS.reduce((n, g) => n + hits(g.key).length, 0);
 
   return (
     <>
       <Button
         variant="outline"
-        className="text-muted-foreground h-9 w-9 justify-start gap-2 px-0 sm:w-64 sm:px-3"
+        className="text-muted-foreground h-9 w-9 justify-start gap-2 px-0 sm:w-auto sm:max-w-64 sm:min-w-0 sm:flex-1 sm:px-3"
         onClick={() => setOpen(true)}
-        aria-label={t("search.button")}
       >
         <Search className="mx-auto sm:mx-0" />
-        <span className="hidden flex-1 truncate text-left text-sm font-normal sm:inline">{t("search.button")}…</span>
-        <kbd className="bg-muted hidden rounded px-1.5 font-mono text-[10px] sm:inline">Ctrl K</kbd>
+        <span className="flex-1 truncate text-left text-sm font-normal max-sm:sr-only">{t("search.button")}…</span>
+        <kbd aria-hidden="true" className="bg-muted hidden rounded px-1.5 font-mono text-[10px] lg:inline">Ctrl K</kbd>
       </Button>
       <CommandDialog
         open={open}
@@ -85,15 +94,25 @@ export function SearchCommand() {
         description={t("search.placeholder")}
         shouldFilter={false}
       >
-        <CommandInput value={query} onValueChange={setQuery} placeholder={t("search.placeholder")} />
+        <CommandInput className="pr-8" value={query} onValueChange={setQuery} placeholder={t("search.placeholder")} />
         <CommandList>
+          {pages.length > 0 && (
+            <CommandGroup heading={t("search.pages")}>
+              {pages.map((page) => (
+                <CommandItem key={page.key} value={`page-${page.key}`} onSelect={() => go(page.to)}>
+                  <page.icon className={TONE_TEXT[page.tone]} />
+                  {t(`nav.${page.key}`)}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          )}
           {q.length < 2 ? (
             <p className="text-muted-foreground px-4 py-6 text-center text-sm">{t("search.typeMore")}</p>
           ) : results.isFetching && !data ? (
             <p className="text-muted-foreground px-4 py-6 text-center text-sm">{t("common.loading")}</p>
           ) : (
             <>
-              {total === 0 && <CommandEmpty>{t("search.noResults")}</CommandEmpty>}
+              {total === 0 && pages.length === 0 && <CommandEmpty>{t("search.noResults")}</CommandEmpty>}
               {data &&
                 GROUPS.map(
                   (group) =>

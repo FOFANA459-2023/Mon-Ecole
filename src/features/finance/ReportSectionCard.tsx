@@ -1,3 +1,4 @@
+import { SidewaysScroll } from "@/components/SidewaysScroll";
 import { useTranslation } from "react-i18next";
 
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -25,7 +26,7 @@ export function ReportSectionCard({ section }: { section: ReportSection }) {
       {section.rows.length === 0 ? (
         <p className="text-muted-foreground px-4 py-4 text-sm">{t("reports.nothing")}</p>
       ) : (
-        <div className="overflow-x-auto">
+        <SidewaysScroll>
           <Table>
             <TableHeader>
               <TableRow>
@@ -57,7 +58,7 @@ export function ReportSectionCard({ section }: { section: ReportSection }) {
               )}
             </TableBody>
           </Table>
-        </div>
+        </SidewaysScroll>
       )}
       {section.truncated && (
         <p className="text-muted-foreground border-t px-4 py-2 text-xs">

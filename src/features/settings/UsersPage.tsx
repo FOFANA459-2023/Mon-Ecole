@@ -27,6 +27,7 @@ import type { Member } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
 import { formatDateTime, initials } from "@/lib/format";
 import { errorMessage } from "@/lib/forms";
+import { roleName } from "@/lib/roles";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 
 import { useMembers } from "./api";
@@ -160,8 +161,8 @@ export function UsersPage() {
                               <AvatarFallback className="text-xs">{initials(member.user.full_name)}</AvatarFallback>
                             </Avatar>
                             <div className="min-w-0">
-                              <p className="truncate font-medium">{member.user.full_name}</p>
-                              <p className="text-muted-foreground truncate text-xs">{member.user.email}</p>
+                              <p className="font-medium">{member.user.full_name}</p>
+                              <p className="text-muted-foreground text-xs break-all">{member.user.email}</p>
                             </div>
                           </div>
                         </TableCell>
@@ -169,7 +170,7 @@ export function UsersPage() {
                           <div className="flex flex-wrap gap-1">
                             {member.roles.map((role) => (
                               <Badge key={role.id} variant="secondary">
-                                {role.name}
+                                {roleName(role.name, t)}
                               </Badge>
                             ))}
                           </div>

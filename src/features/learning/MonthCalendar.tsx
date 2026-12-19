@@ -129,7 +129,6 @@ export function MonthCalendar({ large = false }: { large?: boolean }) {
               onClick={() => setSelected(iso)}
               aria-pressed={iso === selected}
               aria-current={iso === today ? "date" : undefined}
-              aria-label={`${due.long(day)}${items.length ? `, ${t("learning.agenda.items", { count: items.length })}` : ""}`}
               className={cn(
                 "focus-visible:ring-ring flex min-w-0 flex-col items-center gap-0.5 text-sm outline-none focus-visible:z-10 focus-visible:ring-2",
                 large
@@ -139,7 +138,12 @@ export function MonthCalendar({ large = false }: { large?: boolean }) {
                 outside && "text-muted-foreground",
               )}
             >
+              <span className="sr-only">
+                {due.long(day)}
+                {items.length > 0 && `, ${t("learning.agenda.items", { count: items.length })}`}
+              </span>
               <span
+                aria-hidden="true"
                 className={cn(
                   "flex size-6 items-center justify-center rounded-full tabular-nums",
                   iso === today && "bg-primary text-primary-foreground font-semibold",
