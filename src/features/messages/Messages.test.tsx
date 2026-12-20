@@ -199,6 +199,35 @@ describe("Writing a message", () => {
     expect(router.state.location.search).toBe("?box=sent");
   });
 
+  it("shows the message just sent in a folder that was still loading", async () => {
+    let gone = false;
+    let arrive: (value: unknown) => void = () => {};
+    let release: () => void = () => {};
+    const early = new Promise<void>((resolve) => (release = resolve));
+    let asked = 0;
+    server.use(
+      http.get(api("/messages/"), async ({ request }) => {
+        if (new URL(request.url).searchParams.get("box") !== "sent") return HttpResponse.json(page([]));
+        asked += 1;
+        const list = page(gone ? [{ ...outing, subject: "Bonjour" }] : []);
+        if (asked === 1) await early; // Read before the message had gone, received after.
+        return HttpResponse.json(list);
+      }),
+    );
+    vi.spyOn(client, "post").mockReturnValue(new Promise((resolve) => (arrive = resolve)));
+    show("/messages?compose=5");
+    await userEvent.type(await screen.findByLabelText("Subject"), "Bonjour");
+    await userEvent.type(screen.getByLabelText("Message"), "Salut");
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
+    await userEvent.click(screen.getAllByRole("button", { name: /Sent/ })[0]);
+    await waitFor(() => expect(asked).toBe(1));
+    gone = true;
+    arrive({ id: 9 });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    release();
+    expect(await screen.findByRole("link", { name: /Bonjour/ })).toBeInTheDocument();
+  });
+
   it("quotes the original when forwarding", async () => {
     show("/messages/12?compose=forward:12");
     expect(await screen.findByLabelText("Subject")).toHaveValue("Fw: School outing");
