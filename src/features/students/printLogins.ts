@@ -1,12 +1,15 @@
 import type { NewLogin } from "@/lib/api/types";
 
+/** What a slip says: a student's new sign-in, a parent's or a colleague's. */
+export type LoginSlip = Pick<NewLogin, "full_name" | "username" | "temporary_password">;
+
 type Labels = { title: string; address: string; username: string; password: string; note: string };
 
 /**
- * One slip per student, to cut out and hand over. The page is built from text nodes (a name is never read as
+ * One slip per person, to cut out and hand over. The page is built from text nodes (a name is never read as
  * HTML) and styled through the DOM, which the site's content security policy allows.
  */
-export function printLogins(logins: NewLogin[], labels: Labels): boolean {
+export function printLogins(logins: LoginSlip[], labels: Labels): boolean {
   const page = window.open("", "_blank");
   if (!page) return false;
   const { document: doc } = page;

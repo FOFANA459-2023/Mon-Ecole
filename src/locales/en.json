@@ -107,7 +107,9 @@
       "assessments": "Marks",
       "enrollments": "Enrolments"
     },
-    "leaveSchool": "Leave"
+    "leaveSchool": "Leave",
+    "myChildren": "My children",
+    "myCard": "My ID card"
   },
   "auth": {
     "signInTitle": "Sign in",
@@ -394,7 +396,8 @@
       "editTitle": "Edit role",
       "createTitle": "New role",
       "directorLocked": "The Director always has every permission.",
-      "studentFixed": "Fixed: a student sees only their own space."
+      "studentFixed": "Fixed: a student sees only their own space.",
+      "parentFixed": "Parents only see their own children. Their access is given from the student's page, under Parents."
     },
     "audit": {
       "title": "Audit log",
@@ -435,6 +438,31 @@
         "restore": "Restored",
         "promote": "Promoted",
         "apply_credit": "Credit used"
+      },
+      "device": "Device",
+      "place": "Place (approx.)",
+      "browser": "What the browser declared",
+      "placeNote": "The place is worked out from the internet address: it is approximate, and mobile networks often show the operator's city.",
+      "modules": {
+        "auth": "Sign-ins",
+        "users": "Users and roles",
+        "students": "Students and parents",
+        "staff": "Teachers & staff",
+        "enrollments": "Enrolments",
+        "classes": "Classes",
+        "subjects": "Subjects",
+        "academics": "School year",
+        "attendance": "Attendance",
+        "grades": "Marks",
+        "learning": "Courses and homework",
+        "finance": "Finance",
+        "cash": "Cash register",
+        "reports": "Reports",
+        "documents": "Documents",
+        "administration": "Administration",
+        "settings": "Settings",
+        "schools": "School profile",
+        "platform": "Platform"
       }
     }
   },
@@ -1737,7 +1765,10 @@
       "deleteHint": "“{{title}}” will no longer be shown to anyone.",
       "students": "students",
       "forStudents": "Also show it to students",
-      "forStudentsHint": "Every student sees it on their dashboard."
+      "forStudentsHint": "Every student sees it on their dashboard.",
+      "parents": "parents",
+      "forParents": "Also show it to parents",
+      "forParentsHint": "Every parent who has a sign-in sees it on their home page."
     },
     "calendar": {
       "new": "Add a date",
@@ -2255,7 +2286,8 @@
     "slipNote": "Personal: you will choose your own password when you sign in.",
     "classesTitle": "Students without a sign-in",
     "classesHint": "Choose a class to create the missing ones and print the list.",
-    "missing": "{{count}} of {{total}}"
+    "missing": "{{count}} of {{total}}",
+    "parents": "Parents"
   },
   "roleNames": {
     "director": "School Director / Principal",
@@ -2266,5 +2298,49 @@
     "student": "Student",
     "parent": "Parent / Guardian",
     "platform_admin": "Platform administrator"
+  },
+  "parentLogin": {
+    "title": "Parent's sign-in",
+    "none": "No sign-in yet: they cannot follow their child online.",
+    "giveTo": "Give a sign-in to {{name}}",
+    "staffAccount": "Works here: uses their staff account and password.",
+    "staffReady": "{{name}} now sees their children with their staff account",
+    "suspendHint": "{{name}} will be signed out and can no longer follow any of their children, until you reactivate the sign-in.",
+    "suspendStaffHint": "{{name}} will no longer see their children. Their staff account keeps working.",
+    "once": "Print or copy the password now: it cannot be shown again. The parent chooses their own at the first sign-in, within 30 days."
+  },
+  "family": {
+    "hint": "Attendance, published results and homework of your own children.",
+    "none": "No child to show",
+    "noneHint": "Ask the school office to link you to your child's record.",
+    "notYours": "This page is not about one of your children.",
+    "thisYear": "Attendance this year",
+    "noAbsence": "No absence or lateness",
+    "noRegister": "No register taken yet this year",
+    "results": "Results",
+    "averageOf": "Average, {{term}}",
+    "homeworkDue_zero": "Nothing due this week",
+    "homeworkDue_one": "{{count}} to do this week",
+    "homeworkDue_other": "{{count}} to do this week",
+    "noHomework": "No homework at the moment",
+    "noClass": "Not enrolled in a class this year",
+    "homeworkUnknown": "Your child has no sign-in yet, so the platform cannot say which homework is done.",
+    "tabs": {
+      "attendance": "Attendance",
+      "results": "Results",
+      "homework": "Homework",
+      "card": "ID card"
+    },
+    "card": {
+      "title": "School ID card",
+      "hint": "Your number and class at the school.",
+      "number": "ID number",
+      "class": "Class",
+      "born": "Born on",
+      "year": "School year",
+      "print": "Save the card to print"
+    },
+    "homeworkLate_one": "{{count}} late",
+    "homeworkLate_other": "{{count}} late"
   }
 }

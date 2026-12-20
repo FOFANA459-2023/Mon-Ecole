@@ -107,7 +107,9 @@
       "assessments": "Notes",
       "enrollments": "Inscriptions"
     },
-    "leaveSchool": "Quitter"
+    "leaveSchool": "Quitter",
+    "myChildren": "Mes enfants",
+    "myCard": "Ma carte d'élève"
   },
   "auth": {
     "signInTitle": "Connexion",
@@ -394,7 +396,8 @@
       "editTitle": "Modifier le rôle",
       "createTitle": "Nouveau rôle",
       "directorLocked": "Le directeur dispose toujours de toutes les permissions.",
-      "studentFixed": "Fixe : un élève ne voit que son propre espace."
+      "studentFixed": "Fixe : un élève ne voit que son propre espace.",
+      "parentFixed": "Les parents ne voient que leurs enfants. Leur accès se donne depuis la fiche de l'élève, à l'onglet des parents."
     },
     "audit": {
       "title": "Journal d'audit",
@@ -435,6 +438,31 @@
         "restore": "Restauration",
         "promote": "Passage de classe",
         "apply_credit": "Avoir utilisé"
+      },
+      "device": "Appareil",
+      "place": "Lieu (approx.)",
+      "browser": "Ce que le navigateur a déclaré",
+      "placeNote": "Le lieu est déduit de l'adresse internet : il est approximatif, et les réseaux mobiles indiquent souvent la ville de l'opérateur.",
+      "modules": {
+        "auth": "Connexions",
+        "users": "Utilisateurs et rôles",
+        "students": "Élèves et parents",
+        "staff": "Enseignants et personnel",
+        "enrollments": "Inscriptions",
+        "classes": "Classes",
+        "subjects": "Matières",
+        "academics": "Année scolaire",
+        "attendance": "Présences",
+        "grades": "Notes",
+        "learning": "Cours et devoirs",
+        "finance": "Finances",
+        "cash": "Caisse",
+        "reports": "Rapports",
+        "documents": "Documents",
+        "administration": "Administration",
+        "settings": "Paramètres",
+        "schools": "Fiche de l'établissement",
+        "platform": "Plateforme"
       }
     }
   },
@@ -1737,7 +1765,10 @@
       "deleteHint": "« {{title}} » ne sera plus affichée à personne.",
       "students": "élèves",
       "forStudents": "L'afficher aussi aux élèves",
-      "forStudentsHint": "Tous les élèves la voient sur leur tableau de bord."
+      "forStudentsHint": "Tous les élèves la voient sur leur tableau de bord.",
+      "parents": "parents",
+      "forParents": "L'afficher aussi aux parents",
+      "forParentsHint": "Tous les parents qui ont un accès la voient sur leur page d'accueil."
     },
     "calendar": {
       "new": "Ajouter une date",
@@ -2255,7 +2286,8 @@
     "slipNote": "Personnel : vous choisirez votre propre mot de passe à la connexion.",
     "classesTitle": "Élèves sans accès",
     "classesHint": "Choisissez une classe pour créer les accès manquants et imprimer la liste.",
-    "missing": "{{count}} sur {{total}}"
+    "missing": "{{count}} sur {{total}}",
+    "parents": "Parents"
   },
   "roleNames": {
     "director": "Direction",
@@ -2266,5 +2298,49 @@
     "student": "Élève",
     "parent": "Parent / tuteur",
     "platform_admin": "Administrateur de la plateforme"
+  },
+  "parentLogin": {
+    "title": "Accès du parent",
+    "none": "Pas encore d'accès : impossible de suivre son enfant en ligne.",
+    "giveTo": "Donner un accès à {{name}}",
+    "staffAccount": "Travaille ici : utilise son compte et son mot de passe du personnel.",
+    "staffReady": "{{name}} voit maintenant ses enfants avec son compte du personnel",
+    "suspendHint": "{{name}} sera déconnecté et ne pourra plus suivre aucun de ses enfants, jusqu'à ce que vous réactiviez l'accès.",
+    "suspendStaffHint": "{{name}} ne verra plus ses enfants. Son compte du personnel continue de fonctionner.",
+    "once": "Imprimez ou notez le mot de passe maintenant : il ne pourra plus être affiché. Le parent choisit le sien à la première connexion, dans les 30 jours."
+  },
+  "family": {
+    "hint": "Présences, résultats publiés et devoirs de vos enfants.",
+    "none": "Aucun enfant à afficher",
+    "noneHint": "Demandez au secrétariat de vous relier au dossier de votre enfant.",
+    "notYours": "Cette page ne concerne pas l'un de vos enfants.",
+    "thisYear": "Présences cette année",
+    "noAbsence": "Aucune absence ni retard",
+    "noRegister": "Aucun appel fait pour l'instant cette année",
+    "results": "Résultats",
+    "averageOf": "Moyenne, {{term}}",
+    "homeworkDue_zero": "Rien à rendre cette semaine",
+    "homeworkDue_one": "{{count}} à faire cette semaine",
+    "homeworkDue_other": "{{count}} à faire cette semaine",
+    "noHomework": "Aucun devoir en ce moment",
+    "noClass": "Aucune inscription dans une classe cette année",
+    "homeworkUnknown": "Votre enfant n'a pas encore d'accès : la plateforme ne peut pas dire quels devoirs sont faits.",
+    "tabs": {
+      "attendance": "Présences",
+      "results": "Résultats",
+      "homework": "Devoirs",
+      "card": "Carte d'élève"
+    },
+    "card": {
+      "title": "Carte d'élève",
+      "hint": "Votre matricule et votre classe dans l'établissement.",
+      "number": "Matricule",
+      "class": "Classe",
+      "born": "Date de naissance",
+      "year": "Année scolaire",
+      "print": "Enregistrer la carte à imprimer"
+    },
+    "homeworkLate_one": "{{count}} en retard",
+    "homeworkLate_other": "{{count}} en retard"
   }
 }

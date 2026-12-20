@@ -6,24 +6,23 @@ import { useUnreadMail } from "@/features/messages/api";
 import { useAuth, useIsStudent } from "@/lib/auth/context";
 import { cn } from "@/lib/utils";
 
-import type { NavItem } from "../nav";
-import { useNavItems } from "./useNavItems";
+import { useNavItems, type MenuItem } from "./useNavItems";
 
 const ROOM = 4;
 
 /** The pages each kind of person opens all day. What they may not open is replaced by their next pages. */
-function useMainPages(): NavItem[] {
+function useMainPages(): MenuItem[] {
   const { can, canAny } = useAuth();
   const student = useIsStudent();
   const items = useNavItems();
-  const first: NavItem["key"][] = student
+  const first: MenuItem["key"][] = student
     ? ["dashboard", "courses", "homework", "messages"]
     : canAny(["staff.view", "students.create"])
       ? ["dashboard", "students", "attendance", "finance", "messages"]
       : can("learning.manage")
         ? ["dashboard", "courses", "attendance", "assessments"]
         : ["dashboard", "finance", "cashRegister", "students", "signIns", "messages"];
-  const rank = (item: NavItem) => (first.includes(item.key) ? first.indexOf(item.key) : first.length);
+  const rank = (item: MenuItem) => (first.includes(item.key) ? first.indexOf(item.key) : first.length);
   return [...items].sort((a, b) => rank(a) - rank(b)).slice(0, ROOM);
 }
 
@@ -62,7 +61,7 @@ export function BottomBar({ onOpenMenu }: { onOpenMenu: () => void }) {
             >
               <page.icon aria-hidden />
               <span className="max-w-full truncate leading-tight">
-                {t(`nav.short.${page.key}`, { defaultValue: t(`nav.${page.key}`) })}
+                {page.label ?? t(`nav.short.${page.key}`, { defaultValue: t(`nav.${page.key}`) })}
               </span>
               {page.key === "messages" && dot}
             </NavLink>

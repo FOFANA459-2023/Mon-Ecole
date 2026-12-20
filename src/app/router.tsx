@@ -2,11 +2,12 @@ import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 
 import { LoginPage } from "@/features/auth/LoginPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
+import { FamilyHome } from "@/features/family/FamilyHome";
 import { ComingSoonPage } from "@/features/modules/ComingSoonPage";
 import { NotFoundPage } from "@/features/modules/NotFoundPage";
 import { RouteErrorPage } from "@/features/modules/RouteErrorPage";
 
-import { PublicOnly, RequireAuth, RequirePermission, RequirePlatformOwner, RequireStudent } from "./guards";
+import { PublicOnly, RequireAuth, RequireParent, RequirePermission, RequirePlatformOwner, RequireStudent } from "./guards";
 import { AppLayout } from "./layout/AppLayout";
 import { NAV_ITEMS, SETTINGS_TABS } from "./nav";
 
@@ -255,6 +256,10 @@ const learningRoutes: RouteObject[] = [
           path: "my-results",
           lazy: () => import("@/features/learning/MyResultsPage").then((m) => ({ Component: m.MyResultsPage })),
         },
+        {
+          path: "my-card",
+          lazy: () => import("@/features/family/MyCardPage").then((m) => ({ Component: m.MyCardPage })),
+        },
       ],
     },
   ]),
@@ -268,6 +273,19 @@ const learningRoutes: RouteObject[] = [
       lazy: () => import("@/features/messages/MessagesPage").then((m) => ({ Component: m.MessagesPage })),
     },
   ]),
+];
+
+const familyRoutes: RouteObject[] = [
+  {
+    element: <RequireParent />,
+    children: [
+      { path: "my-children", element: <FamilyHome /> }, // also the home page of parents
+      {
+        path: "my-children/:id",
+        lazy: () => import("@/features/family/ChildPage").then((m) => ({ Component: m.ChildPage })),
+      },
+    ],
+  },
 ];
 
 const pages: RouteObject[] = [
@@ -300,6 +318,7 @@ const pages: RouteObject[] = [
           ...phase4Routes,
           ...phase5Routes,
           ...learningRoutes,
+          ...familyRoutes,
           {
             element: <RequirePlatformOwner />,
             children: [

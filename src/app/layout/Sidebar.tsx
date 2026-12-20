@@ -199,7 +199,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     <li key={item.key}>
                       <NavLink to={item.to} end={item.to === "/"} onClick={onNavigate} className={linkClass}>
                         <item.icon className={cn("size-4 shrink-0", TONE_TEXT[item.tone])} aria-hidden />
-                        <span className="flex-1 truncate">{t(`nav.${item.key}`)}</span>
+                        <span className="flex-1 truncate">{item.label ?? t(`nav.${item.key}`)}</span>
                         {item.key === "messages" && unreadMail > 0 && (
                           <span
                             className="bg-sidebar-primary text-sidebar-primary-foreground min-w-5 rounded-full px-1.5 py-0.5 text-center text-[11px] leading-none font-semibold tabular-nums"

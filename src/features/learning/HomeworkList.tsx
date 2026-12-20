@@ -14,16 +14,19 @@ const STYLES = {
   done: "bg-success/15 text-success",
 };
 
+export function HomeworkStatusBadge({ status }: { status: keyof typeof STYLES }) {
+  const { t } = useTranslation();
+  return (
+    <Badge variant="outline" className={cn("border-transparent", STYLES[status])}>
+      {t(`learning.status.${status}`)}
+    </Badge>
+  );
+}
+
 /** Where the signed-in student stands, or for the teacher how many have handed it in. */
 export function HomeworkState({ homework }: { homework: Homework }) {
   const { t } = useTranslation();
-  if (homework.status) {
-    return (
-      <Badge variant="outline" className={cn("border-transparent", STYLES[homework.status])}>
-        {t(`learning.status.${homework.status}`)}
-      </Badge>
-    );
-  }
+  if (homework.status) return <HomeworkStatusBadge status={homework.status} />;
   if (homework.handed_in === null) return null;
   return (
     <span className="text-muted-foreground text-xs tabular-nums">

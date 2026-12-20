@@ -266,3 +266,10 @@ export type NewLogin = Schemas["NewLogin"];
 export type SignIn = Schemas["SignIn"];
 export type SignInClass = Schemas["SignInClass"];
 export type NewPassword = Schemas["NewPassword"];
+export type NewGuardianLogin = Schemas["NewGuardianLogin"];
+
+// The parent portal, and the student's own ID card.
+export type Child = Schemas["Child"];
+export type ChildAttendance = Schemas["ChildAttendance"];
+export type ChildHomework = Schemas["ChildHomework"];
+export type StudentCard = Schemas["StudentCard"];

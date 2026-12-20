@@ -1,10 +1,11 @@
 import { useTranslation } from "react-i18next";
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { NewLogin } from "@/lib/api/types";
+
+import type { LoginSlip } from "./printLogins";
 
 /** New sign-ins with their temporary passwords: the only time they can be read. */
-export function LoginTable({ logins }: { logins: NewLogin[] }) {
+export function LoginTable({ logins }: { logins: LoginSlip[] }) {
   const { t } = useTranslation();
   return (
     <div className="max-h-[50svh] overflow-y-auto rounded-lg border">
@@ -18,7 +19,7 @@ export function LoginTable({ logins }: { logins: NewLogin[] }) {
         </TableHeader>
         <TableBody>
           {logins.map((login) => (
-            <TableRow key={login.student}>
+            <TableRow key={login.username}>
               <TableCell className="whitespace-normal">{login.full_name}</TableCell>
               <TableCell className="font-mono">{login.username}</TableCell>
               <TableCell className="font-mono font-semibold">{login.temporary_password}</TableCell>

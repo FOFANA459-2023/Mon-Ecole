@@ -1,3 +1,5 @@
+import { deviceHints } from "@/lib/device";
+
 export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? "/api/v1";
 
 export type ApiErrorBody = { code: string; message: string; fields: Record<string, string[]> };
@@ -88,11 +90,12 @@ function buildUrl(path: string, query?: Query): string {
   return qs ? `${url}?${qs}` : url;
 }
 
-function buildHeaders(body: unknown): HeadersInit {
+function buildHeaders(body: unknown, device: string): HeadersInit {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body !== undefined && !(body instanceof FormData)) headers["Content-Type"] = "application/json";
   if (state.accessToken) headers.Authorization = `Bearer ${state.accessToken}`;
   if (state.schoolId !== null) headers["X-School-ID"] = String(state.schoolId);
+  if (device) headers["X-Device"] = device;
   return headers;
 }
 
@@ -116,10 +119,11 @@ async function toApiError(res: Response): Promise<ApiError> {
 async function send(path: string, options: RequestOptions): Promise<Response> {
   const { method = "GET", body, query, signal, auth = true } = options;
   const url = buildUrl(path, query);
+  const device = await deviceHints();
   const attempt = () =>
     fetch(url, {
       method,
-      headers: buildHeaders(body),
+      headers: buildHeaders(body, device),
       body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
       credentials: "include",
       signal,

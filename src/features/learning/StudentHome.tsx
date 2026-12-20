@@ -1,4 +1,4 @@
-import { Award, BookOpenText, ClipboardPen, Mail, MessagesSquare, PartyPopper, Pin, type LucideIcon } from "lucide-react";
+import { Award, BookOpenText, ClipboardPen, Mail, MessagesSquare, PartyPopper, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -6,12 +6,11 @@ import { Link } from "react-router";
 import { EmptyState, PageHeader, QueryError, Spinner } from "@/components/common";
 import { ToneIcon } from "@/components/tone";
 import type { Tone } from "@/lib/tones";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useAnnouncements } from "@/features/administration/api";
+import { SchoolNews } from "@/features/administration/SchoolNews";
 import { useUnreadMail } from "@/features/messages/api";
 import { useAuth } from "@/lib/auth/context";
-import { useFormatDate } from "@/lib/dates";
 
 import { useCourses, useHomeworkList, useTopics } from "./api";
 import { CourseCard } from "./CourseCard";
@@ -68,36 +67,6 @@ function WeekReminder() {
       ) : (
         <HomeworkList items={items} />
       )}
-    </Card>
-  );
-}
-
-function News() {
-  const { t } = useTranslation();
-  const formatDate = useFormatDate();
-  const news = useAnnouncements({ page_size: 4 }).data?.results ?? [];
-  if (news.length === 0) return null;
-  return (
-    <Card className="gap-3 py-5">
-      <CardHeader className="px-5">
-        <CardTitle className="text-base">{t("learning.home.news")}</CardTitle>
-      </CardHeader>
-      <CardContent className="px-5">
-        <ul className="grid gap-4">
-          {news.map((item) => (
-            <li key={item.id}>
-              <p className="flex items-center gap-1.5 text-sm font-medium">
-                {item.pinned && (
-                  <Pin className="text-primary size-3.5 shrink-0" aria-label={t("administration.announcements.pinned")} />
-                )}
-                {item.title}
-              </p>
-              <p className="text-muted-foreground text-xs">{formatDate(item.publish_at?.slice(0, 10))}</p>
-              <p className="mt-1 text-sm whitespace-pre-line">{item.body}</p>
-            </li>
-          ))}
-        </ul>
-      </CardContent>
     </Card>
   );
 }
@@ -184,7 +153,7 @@ export function StudentHome() {
               <MonthCalendar />
             </CardContent>
           </Card>
-          <News />
+          <SchoolNews />
         </div>
       </div>
     </>

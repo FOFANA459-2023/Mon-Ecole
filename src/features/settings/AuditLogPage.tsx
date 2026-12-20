@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { EmptyState, Pagination, QueryError, Spinner } from "@/components/common";
+import { DetailGrid } from "@/components/display";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -12,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { AuditLogEntry } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth/context";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime, localeFor } from "@/lib/format";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 
 import { useAuditLogs } from "./api";
@@ -29,8 +30,38 @@ const ACTIONS = [
   "password_reset",
   "password_reset_request",
   "invite_sent",
+  "archive",
+  "restore",
+  "cancel",
+  "reverse",
+  "apply_credit",
+  "open",
+  "close",
+  "import",
+  "export",
+  "promote",
 ];
-const MODULES = ["auth", "users", "settings", "schools"];
+const MODULES = [
+  "auth",
+  "users",
+  "students",
+  "staff",
+  "enrollments",
+  "classes",
+  "subjects",
+  "academics",
+  "attendance",
+  "grades",
+  "learning",
+  "finance",
+  "cash",
+  "reports",
+  "documents",
+  "administration",
+  "settings",
+  "schools",
+  "platform",
+];
 
 function actionVariant(action: string): "default" | "secondary" | "destructive" | "outline" {
   if (action === "login_failed" || action === "delete") return "destructive";
@@ -45,9 +76,18 @@ function display(value: unknown): string {
   return String(value);
 }
 
+/** "Conakry, Guinea": roughly where the address is, in the reader's language. */
+function usePlace() {
+  const { i18n } = useTranslation();
+  const countries = new Intl.DisplayNames([localeFor(i18n.language)], { type: "region" });
+  return ({ city, country }: Pick<AuditLogEntry, "city" | "country">) =>
+    [city, country && (countries.of(country) ?? country)].filter(Boolean).join(", ");
+}
+
 function AuditDetail({ entry, onClose }: { entry: AuditLogEntry | null; onClose: () => void }) {
   const { t, i18n } = useTranslation();
   const { membership } = useAuth();
+  const place = usePlace();
   const oldValues = (entry?.old_values ?? {}) as Record<string, unknown>;
   const newValues = (entry?.new_values ?? {}) as Record<string, unknown>;
   const fields = [...new Set([...Object.keys(oldValues), ...Object.keys(newValues)])].sort();
@@ -61,9 +101,23 @@ function AuditDetail({ entry, onClose }: { entry: AuditLogEntry | null; onClose:
               <DialogTitle>{entry.summary || entry.action}</DialogTitle>
               <DialogDescription>
                 {formatDateTime(entry.created_at, i18n.language, membership?.school.timezone)} ·{" "}
-                {entry.user_name || t("settings.audit.system")} · {entry.ip ?? "—"}
+                {entry.user_name || t("settings.audit.system")}
               </DialogDescription>
             </DialogHeader>
+            <DetailGrid
+              className="sm:grid-cols-3 lg:grid-cols-3"
+              items={[
+                { label: t("settings.audit.device"), value: entry.device },
+                { label: t("settings.audit.place"), value: place(entry) },
+                { label: t("settings.audit.ip"), value: entry.ip },
+              ]}
+            />
+            {entry.user_agent && (
+              <details className="text-muted-foreground text-xs">
+                <summary className="w-fit cursor-pointer">{t("settings.audit.browser")}</summary>
+                <p className="mt-1 font-mono break-all">{entry.user_agent}</p>
+              </details>
+            )}
             <p className="text-sm font-medium">{t("settings.audit.changes")}</p>
             {fields.length === 0 ? (
               <p className="text-muted-foreground text-sm">{t("settings.audit.noChanges")}</p>
@@ -103,6 +157,7 @@ function AuditDetail({ entry, onClose }: { entry: AuditLogEntry | null; onClose:
 export function AuditLogPage() {
   const { t, i18n } = useTranslation();
   const { membership } = useAuth();
+  const place = usePlace();
   const [search, setSearch] = useState("");
   const [action, setAction] = useState("all");
   const [module, setModule] = useState("all");
@@ -167,7 +222,7 @@ export function AuditLogPage() {
             </SelectItem>
             {MODULES.map((m) => (
               <SelectItem key={m} value={m}>
-                {m}
+                {t(`settings.audit.modules.${m}`)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -215,7 +270,8 @@ export function AuditLogPage() {
                     <TableHead>{t("settings.audit.user")}</TableHead>
                     <TableHead>{t("settings.audit.action")}</TableHead>
                     <TableHead className="hidden md:table-cell">{t("settings.audit.summary")}</TableHead>
-                    <TableHead className="hidden lg:table-cell">{t("settings.audit.ip")}</TableHead>
+                    <TableHead className="hidden lg:table-cell">{t("settings.audit.device")}</TableHead>
+                    <TableHead className="hidden lg:table-cell">{t("settings.audit.place")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -233,8 +289,11 @@ export function AuditLogPage() {
                       <TableCell className="text-muted-foreground hidden text-sm md:table-cell">
                         {entry.summary}
                       </TableCell>
-                      <TableCell className="text-muted-foreground hidden font-mono text-xs lg:table-cell">
-                        {entry.ip ?? "—"}
+                      <TableCell className="text-muted-foreground hidden max-w-56 text-sm whitespace-normal lg:table-cell">
+                        {entry.device || "—"}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground hidden max-w-44 text-sm whitespace-normal lg:table-cell">
+                        {place(entry) || "—"}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -245,6 +304,13 @@ export function AuditLogPage() {
           )}
         </Card>
       )}
+      <p className="text-muted-foreground mt-3 text-xs">
+        {t("settings.audit.placeNote")}{" "}
+        {/* The licence of the location file asks for this link. */}
+        <a href="https://db-ip.com" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          IP Geolocation by DB-IP
+        </a>
+      </p>
       <AuditDetail entry={selected} onClose={() => setSelected(null)} />
     </>
   );

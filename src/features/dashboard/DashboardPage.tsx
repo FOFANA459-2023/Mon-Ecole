@@ -32,12 +32,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCurrentYear, useSchoolId } from "@/features/academics/api";
+import { FamilyHome } from "@/features/family/FamilyHome";
 import { StudentHome } from "@/features/learning/StudentHome";
 import { TeachingPanel } from "@/features/learning/TeachingPanel";
 import { SupportHome } from "@/features/signins/SupportHome";
 import { api, type Query } from "@/lib/api/client";
 import type { DashboardSummary } from "@/lib/api/types";
-import { useAuth, useIsStudent } from "@/lib/auth/context";
+import { useAuth, useIsParentOnly, useIsStudent } from "@/lib/auth/context";
 import { useFormatDate } from "@/lib/dates";
 import { localeFor } from "@/lib/format";
 import { toNumberOrNull, useUrlState } from "@/lib/useUrlState";
@@ -119,10 +120,13 @@ function AlertRow({
   );
 }
 
-/** Students land in their own space, everyone else on the school's figures. */
+/** Students land in their own space, parents on their children, everyone else on the school's figures. */
 export function DashboardPage() {
   const { can } = useAuth();
-  if (useIsStudent()) return <StudentHome />;
+  const student = useIsStudent();
+  const parentOnly = useIsParentOnly();
+  if (student) return <StudentHome />;
+  if (parentOnly) return <FamilyHome />;
   if (can("users.support") && !can("dashboard.view")) return <SupportHome />;
   return <StaffDashboard />;
 }

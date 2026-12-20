@@ -89,7 +89,6 @@ function UserMenu() {
   const { user, logout } = useAuth();
   const { resolvedTheme, setTheme } = useTheme();
   const changeLanguage = useChangeLanguage();
-  const student = useIsStudent();
   if (!user) return null;
   return (
     <DropdownMenu>
@@ -106,7 +105,7 @@ function UserMenu() {
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel className="font-normal">
           <p className="truncate font-medium">{user.full_name}</p>
-          <p className="text-muted-foreground truncate text-xs">{student ? user.username : user.email}</p>
+          <p className="text-muted-foreground truncate text-xs">{user.email || user.username}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>

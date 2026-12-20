@@ -33,3 +33,14 @@ export function useAuth(): AuthContextValue {
 export function useIsStudent(): boolean {
   return useAuth().membership?.roles.some((role) => role.key === "student") ?? false;
 }
+
+/** Has children at the school. Someone who also works there sees them next to their own pages. */
+export function useIsParent(): boolean {
+  return useAuth().membership?.roles.some((role) => role.key === "parent") ?? false;
+}
+
+/** A parent who does not work at the school: their children are all they see. */
+export function useIsParentOnly(): boolean {
+  const roles = useAuth().membership?.roles ?? [];
+  return roles.length > 0 && roles.every((role) => role.key === "parent");
+}
