@@ -57,6 +57,7 @@ import { downloadFile } from "@/lib/files";
 import { errorMessage } from "@/lib/forms";
 
 import { GuardianFields } from "./GuardianFields";
+import { GuardianLogin } from "./GuardianLogin";
 import { StudentLoginCard } from "./StudentLoginCard";
 import { useLastSignIn } from "./useLastSignIn";
 import { emptyGuardian, guardianErrors, guardianPayload, type GuardianDraft } from "./guardianDraft";
@@ -189,7 +190,9 @@ function GuardianDialog({
   );
 }
 
-function GuardiansTab({ studentId, canEdit }: { studentId: number; canEdit: boolean }) {
+function GuardiansTab({ student, canEdit }: { student: Student; canEdit: boolean }) {
+  const studentId = student.id;
+  const { can } = useAuth();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const links = useGuardianLinks(studentId);
@@ -273,6 +276,9 @@ function GuardiansTab({ studentId, canEdit }: { studentId: number; canEdit: bool
                         </span>
                       ))}
                     </p>
+                  )}
+                  {can("students.access") && (
+                    <GuardianLogin studentId={studentId} link={link} canGive={student.status === "active"} />
                   )}
                 </CardContent>
               </Card>
@@ -483,7 +489,7 @@ export function StudentDetailPage() {
         </TabsContent>
 
         <TabsContent value="guardians">
-          <GuardiansTab studentId={s.id} canEdit={can("students.update")} />
+          <GuardiansTab student={s} canEdit={can("students.update")} />
         </TabsContent>
 
         <TabsContent value="schooling">

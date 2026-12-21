@@ -635,6 +635,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/children/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The children of the signed-in parent. */
+        get: operations["children_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/attendance/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The children of the signed-in parent. */
+        get: operations["children_attendance_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/card/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The children of the signed-in parent. */
+        get: operations["children_card_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/homework/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The children of the signed-in parent. */
+        get: operations["children_homework_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/results/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Published marks only, as the student sees them. */
+        get: operations["children_results_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/class-results/": {
         parameters: {
             query?: never;
@@ -2254,6 +2339,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/my-card/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The signed-in student's ID card. */
+        get: operations["my_card_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/my-card/pdf/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The signed-in student's ID card, to print. */
+        get: operations["my_card_pdf_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/my-results/": {
         parameters: {
             query?: never;
@@ -3332,6 +3451,31 @@ export interface paths {
         patch: operations["students_guardians_partial_update"];
         trace?: never;
     };
+    "/api/v1/students/{id}/guardians/{link_id}/login/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Let this parent follow their children, or give them a new temporary password (shown only in this
+         *     answer). A parent who works at the school keeps their staff account and password.
+         */
+        post: operations["students_guardians_login_create"];
+        /**
+         * @description CRUD for school-owned records: scoped to the current school, audited on every write.
+         *
+         *     Subclasses set `queryset`, `serializer_class`, `required_permissions` and `audit_module`.
+         */
+        delete: operations["students_guardians_login_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/students/{id}/login/": {
         parameters: {
             query?: never;
@@ -3758,6 +3902,8 @@ export interface components {
             readonly role_names: string[];
             /** @description Students read it too. */
             for_students?: boolean;
+            /** @description Parents who sign in read it too. */
+            for_parents?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -3777,6 +3923,8 @@ export interface components {
             roles?: number[];
             /** @description Students read it too. */
             for_students?: boolean;
+            /** @description Parents who sign in read it too. */
+            for_parents?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -3877,6 +4025,11 @@ export interface components {
             readonly user_name: string;
             readonly ip: string | null;
             readonly user_agent: string;
+            readonly device: string;
+            /** @description Approximate, from the IP address. */
+            readonly city: string;
+            /** @description Two-letter country code. */
+            readonly country: string;
             readonly request_id: string;
             /** Format: date-time */
             readonly created_at: string;
@@ -4118,6 +4271,55 @@ export interface components {
         ChangePasswordRequest: {
             current_password?: string;
             new_password: string;
+        };
+        Child: {
+            id: number;
+            full_name: string;
+            first_name: string;
+            relationship: components["schemas"]["RelationshipEnum"];
+            level_name: string;
+            absent: number;
+            late: number;
+            excused: number;
+            /** @description Due within a week and not done yet. */
+            homework_due: number;
+            /** @description Not done, and due in the last two weeks. */
+            homework_late: number;
+            latest: components["schemas"]["LatestAverage"] | null;
+            card: components["schemas"]["StudentCard"];
+        };
+        ChildAttendance: {
+            present: number;
+            absent: number;
+            late: number;
+            excused: number;
+            days: number;
+            events: components["schemas"]["ChildEvent"][];
+        };
+        /** @description No `note`: those are written by the staff for the staff. */
+        ChildEvent: {
+            /** Format: date */
+            date: string;
+            class_name: string;
+            status: components["schemas"]["AttendanceStatusEnum"];
+            minutes_late: number | null;
+        };
+        ChildHomework: {
+            id: number;
+            subject_name: string;
+            teacher_name: string;
+            title: string;
+            instructions: string;
+            /** Format: date-time */
+            due_at: string;
+            /**
+             * @description Null: the student has no sign-in.
+             *
+             *     * `todo` - todo
+             *     * `late` - late
+             *     * `done` - done
+             */
+            status: (components["schemas"]["HomeworkStatusEnum"] | components["schemas"]["NullEnum"]) | null;
         };
         ClassGroup: {
             readonly id: number;
@@ -4848,6 +5050,7 @@ export interface components {
             is_primary?: boolean;
             /** @description Receives invoices and payment reminders. */
             is_financial_contact?: boolean;
+            readonly login: components["schemas"]["GuardianLogin"] | null;
         };
         GuardianLinkRequest: {
             relationship?: components["schemas"]["RelationshipEnum"];
@@ -4855,6 +5058,16 @@ export interface components {
             is_primary?: boolean;
             /** @description Receives invoices and payment reminders. */
             is_financial_contact?: boolean;
+        };
+        /** @description The parent's sign-in, as the school sees it. */
+        GuardianLogin: {
+            username: string;
+            is_active: boolean;
+            /** Format: date-time */
+            last_login: string | null;
+            must_change_password: boolean;
+            /** @description They work here and use their staff account. */
+            staff_account: boolean;
         };
         GuardianRequest: {
             first_name: string;
@@ -5128,6 +5341,14 @@ export interface components {
          * @enum {string}
          */
         LanguageEnum: "fr" | "en";
+        LatestAverage: {
+            term_name: string;
+            /** Format: decimal */
+            average: string | null;
+            /** Format: decimal */
+            out_of: string | null;
+            mention: string;
+        };
         Level: {
             readonly id: number;
             name: string;
@@ -5310,6 +5531,15 @@ export interface components {
             email: string;
             /** @default  */
             phone: string;
+        };
+        /** @description Shown once: the temporary password is not stored anywhere readable. */
+        NewGuardianLogin: {
+            guardian: number;
+            full_name: string;
+            username: string;
+            temporary_password: string;
+            /** @description They work here: they keep their own account and password, and none is given. */
+            existing_account: boolean;
         };
         /** @description Shown once: the temporary password is not stored anywhere readable. */
         NewLogin: {
@@ -5853,6 +6083,8 @@ export interface components {
             roles?: number[];
             /** @description Students read it too. */
             for_students?: boolean;
+            /** @description Parents who sign in read it too. */
+            for_parents?: boolean;
             /** Format: date-time */
             publish_at?: string;
             /** Format: date */
@@ -6942,6 +7174,15 @@ export interface components {
             academic_year: number;
             days: number;
             events: components["schemas"]["StudentEvent"][];
+        };
+        StudentCard: {
+            full_name: string;
+            student_number: string;
+            class_name: string;
+            academic_year_name: string;
+            /** Format: date */
+            date_of_birth: string | null;
+            readonly photo_url: string | null;
         };
         StudentDiscount: {
             readonly id: number;
@@ -8475,6 +8716,113 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CashMovement"];
+                };
+            };
+        };
+    };
+    children_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Child"][];
+                };
+            };
+        };
+    };
+    children_attendance_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this student. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChildAttendance"];
+                };
+            };
+        };
+    };
+    children_card_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this student. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+        };
+    };
+    children_homework_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this student. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChildHomework"][];
+                };
+            };
+        };
+    };
+    children_results_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this student. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyResults"];
                 };
             };
         };
@@ -11630,6 +11978,44 @@ export interface operations {
             };
         };
     };
+    my_card_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentCard"];
+                };
+            };
+        };
+    };
+    my_card_pdf_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+        };
+    };
     my_results_retrieve: {
         parameters: {
             query?: never;
@@ -12831,7 +13217,7 @@ export interface operations {
                 page_size?: number;
                 /** @description A search term. */
                 search?: string;
-                who?: "staff" | "students";
+                who?: "parents" | "staff" | "students";
             };
             header?: never;
             path?: never;
@@ -13646,6 +14032,51 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["GuardianLink"];
                 };
+            };
+        };
+    };
+    students_guardians_login_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this student. */
+                id: number;
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewGuardianLogin"];
+                };
+            };
+        };
+    };
+    students_guardians_login_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this student. */
+                id: number;
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

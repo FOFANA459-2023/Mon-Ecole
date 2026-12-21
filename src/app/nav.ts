@@ -7,6 +7,8 @@ import {
   CalendarDays,
   ClipboardPen,
   GraduationCap,
+  HeartHandshake,
+  IdCard,
   KeyRound,
   Landmark,
   LayoutDashboard,
@@ -41,6 +43,8 @@ export type ModuleKey =
   | "forum"
   | "agenda"
   | "myResults"
+  | "myCard"
+  | "myChildren"
   | "signIns";
 
 /** Menu sections, in order: the menu reads as the school's day rather than a list of modules. */
@@ -56,8 +60,9 @@ export type NavItem = {
   icon: LucideIcon;
   /** Visible when the user has any of these permissions. Empty = everyone. */
   anyOf: string[];
-  /** Only for students, or only for staff. Unset = both. */
-  only?: "student" | "staff";
+  /** Only for students, only for staff, or only for staff who have children here (a parent who does not work
+   * at the school has them on the home page). Unset = everyone. */
+  only?: "student" | "staff" | "parent";
   /** Delivery phase for modules that are not built yet. */
   phase?: number;
 };
@@ -65,12 +70,22 @@ export type NavItem = {
 // Every module of the Terms of Reference (§4), grouped by task.
 export const NAV_ITEMS: NavItem[] = [
   { key: "dashboard", group: "overview", tone: "navy", to: "/", icon: LayoutDashboard, anyOf: [] },
+  {
+    key: "myChildren",
+    group: "overview",
+    tone: "green",
+    to: "/my-children",
+    icon: HeartHandshake,
+    anyOf: [],
+    only: "parent",
+  },
   { key: "messages", group: "overview", tone: "red", to: "/messages", icon: Mail, anyOf: ["messages.send"] },
   { key: "courses", group: "learning", tone: "green", to: "/courses", icon: BookOpenText, anyOf: ["learning.view"] },
   { key: "homework", group: "learning", tone: "green", to: "/homework", icon: NotebookPen, anyOf: ["learning.view"] },
   { key: "forum", group: "learning", tone: "green", to: "/forum", icon: MessagesSquare, anyOf: ["learning.view"] },
   { key: "agenda", group: "learning", tone: "green", to: "/calendar", icon: CalendarDays, anyOf: ["learning.view"] },
   { key: "myResults", group: "learning", tone: "gold", to: "/my-results", icon: Award, anyOf: ["learning.view"], only: "student" },
+  { key: "myCard", group: "learning", tone: "navy", to: "/my-card", icon: IdCard, anyOf: ["learning.view"], only: "student" },
   { key: "enrollments", group: "schoolLife", tone: "navy", to: "/enrollments", icon: UserPlus, anyOf: ["enrollments.view"] },
   { key: "students", group: "schoolLife", tone: "navy", to: "/students", icon: GraduationCap, anyOf: ["students.view"] },
   {

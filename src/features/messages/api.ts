@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -10,6 +10,15 @@ import { errorMessage } from "@/lib/forms";
 
 /** Every mailbox query key starts with "mail", so one invalidation refreshes lists and the unread count. */
 export const MAIL_KEY = "mail";
+
+/**
+ * Reads the mailbox again after a change. A folder still on its first load is asked again too: the
+ * query library would otherwise keep that answer, which may have been read before the change.
+ */
+export async function refreshMail(queryClient: QueryClient) {
+  await queryClient.cancelQueries({ queryKey: [MAIL_KEY] });
+  await queryClient.invalidateQueries({ queryKey: [MAIL_KEY] });
+}
 
 export const BOXES = ["inbox", "flagged", "drafts", "sent", "archive", "deleted"] as const;
 export type Box = (typeof BOXES)[number];
@@ -76,7 +85,7 @@ export function useMailAction() {
   return async (action: MailAction, ids: number[]): Promise<boolean> => {
     try {
       await api.post("/messages/actions/", { action, ids });
-      await queryClient.invalidateQueries({ queryKey: [MAIL_KEY] });
+      await refreshMail(queryClient);
       return true;
     } catch (error) {
       toast.error(errorMessage(error, t));

@@ -246,8 +246,8 @@ export function RolesPage() {
               <span>{t("dashboard.permissionsCount", { count: role.permissions?.length ?? 0 })}</span>
             </CardContent>
             <CardFooter className="mt-auto gap-2">
-              {role.key === "student" ? (
-                <p className="text-muted-foreground text-xs">{t("settings.roles.studentFixed")}</p>
+              {role.key === "student" || role.key === "parent" ? (
+                <p className="text-muted-foreground text-xs">{t(`settings.roles.${role.key}Fixed`)}</p>
               ) : (
                 <Button variant="outline" size="sm" onClick={() => setDialog({ open: true, role })}>
                   <Pencil /> {t("common.edit")}

@@ -39,7 +39,7 @@ function NewPasswordDialog({ made, onClose }: { made: NewPassword; onClose: () =
   const { t } = useTranslation();
   const print = () =>
     printLogins(
-      [{ student: 0, full_name: made.name, username: made.login, temporary_password: made.temporary_password }],
+      [{ full_name: made.name, username: made.login, temporary_password: made.temporary_password }],
       {
         title: t("signIns.title"),
         address: t("studentLogin.address"),
@@ -144,6 +144,7 @@ export function SignInDesk() {
           <TabsList>
             <TabsTrigger value="all">{t("common.all")}</TabsTrigger>
             <TabsTrigger value="students">{t("signIns.students")}</TabsTrigger>
+            <TabsTrigger value="parents">{t("signIns.parents")}</TabsTrigger>
             <TabsTrigger value="staff">{t("signIns.staff")}</TabsTrigger>
           </TabsList>
           <div className="flex-1">

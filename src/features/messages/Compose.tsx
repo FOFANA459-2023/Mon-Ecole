@@ -12,7 +12,7 @@ import { ApiError, api } from "@/lib/api/client";
 import type { Draft, MessageDetail, ReplyAll, ThreadMessage } from "@/lib/api/types";
 import { errorMessage } from "@/lib/forms";
 
-import { asRecipients, MAIL_KEY, useAudienceLabel, useConversation, useDrafts, usePeople, type Recipient } from "./api";
+import { asRecipients, MAIL_KEY, refreshMail, useAudienceLabel, useConversation, useDrafts, usePeople, type Recipient } from "./api";
 import { useMailDates } from "./mailDates";
 import { MessageHeading } from "./ReadingPane";
 import { RecipientField } from "./RecipientField";
@@ -126,7 +126,7 @@ function ComposeForm({ start, onClose, onSent }: { start: Start; onClose: () => 
     if (file) data.set("file", file);
     try {
       const sent = await api.post<MessageDetail>("/messages/", data);
-      await queryClient.invalidateQueries({ queryKey: [MAIL_KEY] });
+      await refreshMail(queryClient);
       toast.success(t("messages.sent"));
       if (here.current) onSent(sent.id);
     } catch (err) {
@@ -148,7 +148,7 @@ function ComposeForm({ start, onClose, onSent }: { start: Start; onClose: () => 
     await saving.current;
     try {
       if (draft.current !== null) await api.delete(`/messages/drafts/${draft.current}/`);
-      await queryClient.invalidateQueries({ queryKey: [MAIL_KEY] });
+      await refreshMail(queryClient);
       onClose();
     } catch (err) {
       closed.current = false;

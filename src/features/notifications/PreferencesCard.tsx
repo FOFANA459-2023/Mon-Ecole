@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { api } from "@/lib/api/client";
 import type { NotificationPreference } from "@/lib/api/types";
-import { useIsStudent } from "@/lib/auth/context";
+import { useAuth } from "@/lib/auth/context";
 import { errorMessage } from "@/lib/forms";
 
 import { NOTIFICATIONS_KEY, usePreferences } from "./api";
@@ -19,7 +19,7 @@ export function PreferencesCard() {
   const queryClient = useQueryClient();
   const preferences = usePreferences();
 
-  const student = useIsStudent(); // students have no email address here
+  const noEmail = !useAuth().user?.email; // students and parents sign in with a username
 
   const change = async (row: NotificationPreference, field: "in_app" | "email", value: boolean) => {
     try {
@@ -49,7 +49,7 @@ export function PreferencesCard() {
               <TableRow>
                 <TableHead className="pl-6">{t("notifications.preferences.kind")}</TableHead>
                 <TableHead className="w-24 text-center">{t("notifications.preferences.inApp")}</TableHead>
-                {!student && <TableHead className="w-24 pr-6 text-center">{t("notifications.preferences.email")}</TableHead>}
+                {!noEmail && <TableHead className="w-24 pr-6 text-center">{t("notifications.preferences.email")}</TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -65,7 +65,7 @@ export function PreferencesCard() {
                         onCheckedChange={(value) => void change(row, "in_app", value)}
                       />
                     </TableCell>
-                    {!student && (
+                    {!noEmail && (
                       <TableCell className="pr-6 text-center">
                         <Switch
                           checked={row.email}

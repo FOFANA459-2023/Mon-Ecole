@@ -6,7 +6,7 @@ import { Navigate, Outlet, useLocation } from "react-router";
 import { BrandMark, FullPageSpinner } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { safeNext } from "@/features/auth/next";
-import { useAuth, useIsStudent } from "@/lib/auth/context";
+import { useAuth, useIsParent, useIsStudent } from "@/lib/auth/context";
 
 /** Signed-in area: sends visitors to /login and enforces a pending password change. */
 export function RequireAuth() {
@@ -55,9 +55,14 @@ export function RequirePermission({ anyOf }: { anyOf: string[] }) {
   return <Outlet />;
 }
 
-/** Pages about oneself as a student (my results). */
+/** Pages about oneself as a student (my results, my card). */
 export function RequireStudent() {
   return useIsStudent() ? <Outlet /> : <Navigate to="/" replace />;
+}
+
+/** The pages about one's own children. */
+export function RequireParent() {
+  return useIsParent() ? <Outlet /> : <Navigate to="/" replace />;
 }
 
 function NoSchoolAccess() {

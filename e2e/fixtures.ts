@@ -11,6 +11,7 @@ export const USERS = {
   teacher: "enseignant@monecole.test",
   it: "informatique@monecole.test",
   student: "eleve", // signs in with a username: students have no e-mail
+  parent: "parent", // the same for parents
 } as const;
 
 /** Sign in through the login form and wait for the dashboard (pass `expectSuccess: false` for failures). */

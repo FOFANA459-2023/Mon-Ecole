@@ -32,7 +32,7 @@ import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { useUrlState } from "@/lib/useUrlState";
 import { cn } from "@/lib/utils";
 
-import { BOXES, MAIL_KEY, useConversation, useDrafts, useMailAction, useMessages, type Box } from "./api";
+import { BOXES, refreshMail, useConversation, useDrafts, useMailAction, useMessages, type Box } from "./api";
 import { Compose } from "./Compose";
 import { FolderList } from "./FolderList";
 import { DraftList, MessageList } from "./MessageList";
@@ -161,7 +161,7 @@ export function MessagesPage() {
       void navigate(linkTo(null));
       if (confirm.what === "empty") await api.post("/messages/empty-deleted/");
       else await api.delete(`/messages/drafts/${confirm.ids[0]}/`);
-      await queryClient.invalidateQueries({ queryKey: [MAIL_KEY] });
+      await refreshMail(queryClient);
     } catch (error) {
       toast.error(errorMessage(error, t));
     }

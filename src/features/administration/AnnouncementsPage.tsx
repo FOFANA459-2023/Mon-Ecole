@@ -143,6 +143,7 @@ export function AnnouncementCard({
               {" · "}
               {item.role_names.length ? item.role_names.map((role) => roleName(role, t)).join(", ") : t("administration.announcements.everyone")}
               {manager && item.for_students && ` + ${t("administration.announcements.students")}`}
+              {manager && item.for_parents && ` + ${t("administration.announcements.parents")}`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -184,6 +185,7 @@ function AnnouncementDialog({ item, onClose }: { item: Announcement | null; onCl
         priority: z.enum(["normal", "important"]),
         roles: z.array(z.number()),
         for_students: z.boolean(),
+        for_parents: z.boolean(),
         publish_at: z.string().min(1, t("validation.required")),
         expires_on: z.string(),
         pinned: z.boolean(),
@@ -199,6 +201,7 @@ function AnnouncementDialog({ item, onClose }: { item: Announcement | null; onCl
       priority: item?.priority ?? "normal",
       roles: item?.roles ?? [],
       for_students: item?.for_students ?? false,
+      for_parents: item?.for_parents ?? false,
       publish_at: toLocalInput(item?.publish_at),
       expires_on: item?.expires_on ?? "",
       pinned: item?.pinned ?? false,
@@ -280,19 +283,24 @@ function AnnouncementDialog({ item, onClose }: { item: Announcement | null; onCl
               <Input id="an-expires" type="date" {...form.register("expires_on")} />
             </Field>
           </div>
-          <div className="flex items-start gap-3">
-            <Controller
-              control={form.control}
-              name="for_students"
-              render={({ field }) => (
-                <Switch id="an-students" checked={field.value} onCheckedChange={field.onChange} />
-              )}
-            />
-            <div className="grid gap-0.5">
-              <Label htmlFor="an-students">{t("administration.announcements.forStudents")}</Label>
-              <p className="text-muted-foreground text-xs">{t("administration.announcements.forStudentsHint")}</p>
+          {(
+            [
+              ["for_students", "an-students", "forStudents"],
+              ["for_parents", "an-parents", "forParents"],
+            ] as const
+          ).map(([name, id, label]) => (
+            <div key={name} className="flex items-start gap-3">
+              <Controller
+                control={form.control}
+                name={name}
+                render={({ field }) => <Switch id={id} checked={field.value} onCheckedChange={field.onChange} />}
+              />
+              <div className="grid gap-0.5">
+                <Label htmlFor={id}>{t(`administration.announcements.${label}`)}</Label>
+                <p className="text-muted-foreground text-xs">{t(`administration.announcements.${label}Hint`)}</p>
+              </div>
             </div>
-          </div>
+          ))}
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-sm font-medium">{t("administration.announcements.audience")}</legend>
             <p className="text-muted-foreground text-xs">{t("administration.announcements.audienceHint")}</p>
